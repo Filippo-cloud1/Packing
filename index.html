@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#221811">
+<meta name="theme-color" content="#F1F6FA">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -647,7 +647,7 @@ if(!S.look2){S.look2=1;if(S.set.accent==='azzurro')S.set.accent='arancione';if(!
 if(!THEMES[S.atmos]){S.atmos=({azzurro:'cielo',verde:'pino',rosa:'rosa'})[S.set.accent]||'tramonto';S.set.accent=THEMES[S.atmos].defaultAccent}
 const cfg=()=>S.set;
 const ACCENTS=window.ACCENTS; /* global: shared with the pre-paint in the head */
-const APP_VERSION='2.1.1';
+const APP_VERSION='2.1.2';
 let view={folds:{tot:true},tab:'conta',day:today(),range:'day',editing:null,adding:false,confirm:null,importOpen:false,calMonth:today().slice(0,7),calSel:today()};
 
 const clientById=id=>S.clients.find(c=>c.id===id);
