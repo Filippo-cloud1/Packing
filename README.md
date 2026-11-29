@@ -23,6 +23,7 @@ Packing helps you keep track of how many parachutes you pack, for whom, and how 
 - **Notes** – Permanent notes per client (canopy, preferences, agreements), shown on their band while you pack.
 - **Italian & English** – Switch language anytime in Settings; dates and currency follow the chosen language.
 - **Atmospheres** – Five styles to choose from: Sunset («Tramonto»), Starry sky, Forest, Ink and Rosa, each with its own colours, light and dark theme, small drawings and an end-of-day celebration when all clients are done.
+- **Weekend celebration** – Close every client from Friday to Sunday and the celebration gets richer, with a count of full weekends in a row; a small star marks those Sundays in the Calendar.
 - **Settings** – Your name, default price, payment methods, atmosphere, light/dark theme, vibration, double-tap protection and backup reminders.
 - **Backup & restore** – Send a backup file to yourself by email or save it to Drive, and restore it on a new phone.
 
