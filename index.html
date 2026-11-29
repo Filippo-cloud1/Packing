@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}html.boot body{visibility:hidden}</style>
 <title>Packing</title>
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
@@ -52,6 +52,8 @@ var THEMES={
     dark:{bg:'#1D1017',panel:'#2A1822',panel2:'#35202C',line:'#553348',fg:'#F7EAF0',muted:'#C7A3B2',warn:'#FFB36B',ok:'#5BC98F',danger:'#FF8B7D',bar:'#180D13',accent:'#FF7AB6',accentInk:'#3A0A20',accentSoft:'rgba(255,122,182,.16)'}}
 };
 /* Before the first paint: apply the saved theme and atmosphere so the page never flashes the wrong one, and match the status bar. */
+/* 2.1.2: keep the page empty (only its background) until the fonts are in and the date is sized, so the first frame is the final one */
+document.documentElement.classList.add('boot');
 (function(){try{
   var d=JSON.parse(localStorage.getItem('ripiegamenti.v1')||'null'),m=d&&d.theme,r=document.documentElement,s=r.style;
   if(m==='light'||m==='dark')r.dataset.skin=m;
@@ -1319,6 +1321,8 @@ document.documentElement.lang=cfg().lang||'it';
 closePast();
 applySkin();
 render();
+(function(){var r=document.documentElement,done=false;function show(){if(done)return;done=true;fitNumbers();requestAnimationFrame(function(){r.classList.remove('boot')})}
+  try{document.fonts.ready.then(show)}catch(e){show()}setTimeout(show,700)})();
 })();
 </script>
 
