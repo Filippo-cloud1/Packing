@@ -137,7 +137,7 @@ button{cursor:pointer}
 
 .totals{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden}
 .totals>div{background:var(--panel);padding:var(--s-3) var(--s-4);min-width:0}
-.totals .k{font-size:var(--fs-label);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.totals .k{font-size:var(--fs-label);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .totals .v{font-family:var(--display);font-weight:700;font-size:var(--fs-num-l);line-height:1.05;font-variant-numeric:tabular-nums;white-space:nowrap}
 .totals .v.eur{color:var(--accent)}
 .totals .v.due{color:var(--warn)}
@@ -307,8 +307,8 @@ a.btn{text-decoration:none;display:inline-block;color:var(--accent)}
 .dayhead{position:sticky;top:env(safe-area-inset-top,0px);z-index:2;background:var(--bg);display:flex;flex-direction:column;gap:var(--s-2);padding-bottom:10px;border-bottom:1px solid var(--line);margin-inline:-16px;padding-inline:var(--s-4)}
 .dayhead .daybar{position:static;padding-block:var(--s-1) 0}
 .totals.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.totals.t3>div{padding:var(--s-25) var(--s-3)}
-.totals.t3 .k{font-size:var(--fs-micro);letter-spacing:.1em}
+.totals.t3>div{padding:var(--s-25) var(--s-25)}
+.totals.t3 .k{font-size:var(--fs-micro);letter-spacing:.05em}
 .totals.t3 .v{font-size:var(--fs-num-m)}
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--s-1)}
 .wd7{display:flex;flex-direction:column;align-items:center;gap:var(--s-05);padding:var(--s-1) 0 var(--s-15);border-radius:var(--r-s);border:1px solid transparent;background:none;color:var(--muted);font-size:var(--fs-micro);min-height:44px}
@@ -345,8 +345,9 @@ a.btn{text-decoration:none;display:inline-block;color:var(--accent)}
 .fold+.foldbody{display:flex;flex-direction:column;gap:var(--s-3);margin-top:-4px}
 /* owed badge on tiles, day log, client ledger line */
 .tile .tdue{align-self:flex-start;margin-top:var(--s-1);font-size:var(--fs-small)}
-.logrow{padding-block:var(--s-15)}
-.logrow .lt{min-width:44px;text-align:left;font-size:var(--fs-meta)}
+.logrow{padding-block:var(--s-15);gap:var(--s-2);padding-right:var(--s-15)}
+.logrow .minus{width:38px;margin-left:calc(-1 * var(--s-05))} /* the × keeps its 44px height; narrower so client names have room on small phones */
+.logrow .lt{min-width:40px;text-align:left;font-size:var(--fs-meta)}
 .logrow .grow{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .logrow .lp{font-weight:500;font-size:var(--fs-note);color:var(--muted)}
 .logmore{width:100%;background:none;border:0;border-top:1px solid var(--line);justify-content:center;color:var(--accent);font-weight:600;min-height:44px}
@@ -385,7 +386,7 @@ h2.first{margin-top:0}
 /* ===================== Atmospheres 2.2 ===================== */
 /* One fixed layer behind the app: the decorations of the five worlds.
    #deco sits under every card and every text (z-index:-1); it only shows through the page background. */
-#deco{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+#deco{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;--edge:max(0px,calc((100vw - 560px) / 2))}
 #deco i{position:absolute;pointer-events:none;display:none;background-repeat:no-repeat}
 .aband{display:none}
 /* Typography: Fraunces changes personality per atmosphere; Cielo stellato gets Space Grotesk. */
@@ -401,8 +402,8 @@ html[data-atmos=tramonto][data-mode=dark] #deco i:first-child{display:block;inse
 /* CIELO STELLATO: four soft clouds drifting very slowly by day (still under prefers-reduced-motion);
    stars, Milky Way and moon at night; static rain only on the Calendar page. */
 html[data-atmos=cielo][data-mode=light] #deco i{display:block;width:80px;height:34px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='34'><g fill='%23ffffff'><circle cx='16' cy='22' r='10'/><circle cx='30' cy='15' r='13'/><circle cx='47' cy='14' r='11'/><circle cx='61' cy='21' r='9'/><rect x='12' y='20' width='53' height='14' rx='7'/></g></svg>");filter:drop-shadow(0 3px 6px rgba(22,35,46,.08));animation:drift 16s ease-in-out infinite alternate}
-html[data-atmos=cielo][data-mode=light] #deco i:first-child{--sc:.85;right:84px;top:14px;opacity:.95}
-html[data-atmos=cielo][data-mode=light] #deco i:nth-child(2){--sc:.55;right:150px;top:32px;opacity:.8;animation-duration:22s;animation-delay:-7s}
+html[data-atmos=cielo][data-mode=light] #deco i:first-child{--sc:.85;right:calc(var(--edge) + 84px);top:14px;opacity:.95}
+html[data-atmos=cielo][data-mode=light] #deco i:nth-child(2){--sc:.55;right:calc(var(--edge) + 64px);top:32px;opacity:.8;animation-duration:22s;animation-delay:-7s}
 html[data-atmos=cielo][data-mode=light] #deco i:nth-child(3){display:none}
 html[data-atmos=cielo][data-mode=light] #deco i:nth-child(4){display:none}
 @keyframes drift{from{transform:scale(var(--sc,1)) translateX(0)}to{transform:scale(var(--sc,1)) translateX(14px)}}
@@ -428,8 +429,8 @@ html[data-atmos=cielo][data-mode=dark] #deco i:first-child{display:block;inset:0
  radial-gradient(1px 1px at 58% 82%,#cfe8ff 40%,transparent 60%),
  radial-gradient(1.4px 1.4px at 88% 74%,#fff 40%,transparent 60%),
  radial-gradient(120% 50% at 50% 108%,rgba(69,195,232,.10),transparent 60%)}
-html[data-atmos=cielo][data-mode=dark] #deco i:nth-child(2){display:block;width:26px;height:26px;right:96px;top:22px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='26'><circle cx='13' cy='13' r='12' fill='rgba(159,214,232,.10)'/><circle cx='13' cy='13' r='7.5' fill='rgba(234,242,248,.92)'/><circle cx='10.6' cy='11' r='1.6' fill='rgba(21,38,52,.14)'/><circle cx='15.4' cy='15.2' r='1.2' fill='rgba(21,38,52,.10)'/></svg>")}
-html[data-atmos=cielo][data-mode=dark] #deco i:nth-child(3){display:block;width:80px;height:34px;right:120px;top:24px;transform:scale(.55);opacity:.9;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='34'><g fill='rgb(159,183,200)' fill-opacity='.16'><circle cx='16' cy='22' r='10'/><circle cx='30' cy='15' r='13'/><circle cx='47' cy='14' r='11'/><circle cx='61' cy='21' r='9'/><rect x='12' y='20' width='53' height='14' rx='7'/></g></svg>")}
+html[data-atmos=cielo][data-mode=dark] #deco i:nth-child(2){display:block;width:26px;height:26px;right:calc(var(--edge) + 96px);top:22px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='26'><circle cx='13' cy='13' r='12' fill='rgba(159,214,232,.10)'/><circle cx='13' cy='13' r='7.5' fill='rgba(234,242,248,.92)'/><circle cx='10.6' cy='11' r='1.6' fill='rgba(21,38,52,.14)'/><circle cx='15.4' cy='15.2' r='1.2' fill='rgba(21,38,52,.10)'/></svg>")}
+html[data-atmos=cielo][data-mode=dark] #deco i:nth-child(3){display:block;width:80px;height:34px;right:calc(var(--edge) + 112px);top:26px;transform:scale(.55);opacity:.9;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='34'><g fill='rgb(159,183,200)' fill-opacity='.16'><circle cx='16' cy='22' r='10'/><circle cx='30' cy='15' r='13'/><circle cx='47' cy='14' r='11'/><circle cx='61' cy='21' r='9'/><rect x='12' y='20' width='53' height='14' rx='7'/></g></svg>")}
 html[data-atmos=cielo][data-mode=dark] #deco i:nth-child(4){display:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='34'><g fill='rgb(159,183,200)' fill-opacity='.16'><circle cx='16' cy='22' r='10'/><circle cx='30' cy='15' r='13'/><circle cx='47' cy='14' r='11'/><circle cx='61' cy='21' r='9'/><rect x='12' y='20' width='53' height='14' rx='7'/></g></svg>")}
 /* Cielo stellato, rain on the Calendar page: static, two layers of streaks and drops. */
 html[data-atmos=cielo] body[data-tab=cal] #deco i{display:none;animation:none;filter:none;transform:none;width:auto;height:auto;inset:0;opacity:.6;-webkit-mask-image:linear-gradient(180deg,#000,transparent 22%);mask-image:linear-gradient(180deg,#000,transparent 22%)}
@@ -440,7 +441,7 @@ html[data-atmos=cielo][data-mode=dark] body[data-tab=cal] #deco i:nth-child(2){b
 /* FORESTA: mountains in the mist over a two-storey wood on the bottom edge; two birds by day, fireflies at night. */
 html[data-atmos=pino] #deco i:first-child{display:block;inset:0;opacity:.09;background-repeat:repeat-x;background-size:300px 90px;background-position:left bottom;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='90'><path d='M0 90 V58 L34 32 L62 54 L96 36 L128 58 L156 40 L186 60 L214 38 L246 56 L272 42 L300 52 V90 Z' fill='%231A271E' fill-opacity='.6'/><g transform='translate(0,34)'><path d='M0 56 V50 L1 34 L11 50 L22 28 L32 50 L43 34 L53 50 L64 28 L74 50 L85 34 L95 50 L106 28 L116 50 L127 34 L137 50 L148 28 L158 50 L169 34 L179 50 L190 28 L200 50 L211 34 L221 50 L232 28 L242 50 L253 34 L263 50 L274 28 L284 50 L295 34 L305 50 L316 28 L326 50 V56 Z' fill='%231A271E' fill-opacity='.55'/><path d='M0 56 V48 L6 22 L18 48 L30 14 L42 48 L54 22 L66 48 L78 14 L90 48 L102 22 L114 48 L126 14 L138 48 L150 22 L162 48 L174 14 L186 48 L198 22 L210 48 L222 14 L234 48 L246 22 L258 48 L270 14 L282 48 L294 22 L306 48 L318 14 L330 48 V56 Z' fill='%231A271E'/></g></svg>")}
 html[data-atmos=pino][data-mode=dark] #deco i:first-child{opacity:.1;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='90'><path d='M0 90 V58 L34 32 L62 54 L96 36 L128 58 L156 40 L186 60 L214 38 L246 56 L272 42 L300 52 V90 Z' fill='%23EAF4EC' fill-opacity='.6'/><g transform='translate(0,34)'><path d='M0 56 V50 L1 34 L11 50 L22 28 L32 50 L43 34 L53 50 L64 28 L74 50 L85 34 L95 50 L106 28 L116 50 L127 34 L137 50 L148 28 L158 50 L169 34 L179 50 L190 28 L200 50 L211 34 L221 50 L232 28 L242 50 L253 34 L263 50 L274 28 L284 50 L295 34 L305 50 L316 28 L326 50 V56 Z' fill='%23EAF4EC' fill-opacity='.55'/><path d='M0 56 V48 L6 22 L18 48 L30 14 L42 48 L54 22 L66 48 L78 14 L90 48 L102 22 L114 48 L126 14 L138 48 L150 22 L162 48 L174 14 L186 48 L198 22 L210 48 L222 14 L234 48 L246 22 L258 48 L270 14 L282 48 L294 22 L306 48 L318 14 L330 48 V56 Z' fill='%23EAF4EC'/></g></svg>")}
-html[data-atmos=pino][data-mode=light] #deco i:nth-child(2){display:block;width:44px;height:18px;right:92px;top:22px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='18'><path d='M2 9 q5 -7 10 0 q5 -7 10 0 M26 13 q4 -5 8 0 q4 -5 8 0' stroke='%231A271E' stroke-opacity='.45' stroke-width='1.4' fill='none' stroke-linecap='round'/></svg>")}
+html[data-atmos=pino][data-mode=light] #deco i:nth-child(2){display:block;width:44px;height:18px;right:calc(var(--edge) + 92px);top:22px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='18'><path d='M2 9 q5 -7 10 0 q5 -7 10 0 M26 13 q4 -5 8 0 q4 -5 8 0' stroke='%231A271E' stroke-opacity='.45' stroke-width='1.4' fill='none' stroke-linecap='round'/></svg>")}
 html[data-atmos=pino][data-mode=dark] #deco i:nth-child(2){display:block;inset:0;background-position:right 10px bottom 40px;background-size:300px 150px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='150'><g fill='%23E8FF9C'><circle cx='30' cy='120' r='6' opacity='.14'/><circle cx='30' cy='120' r='1.4' opacity='.85'/><circle cx='80' cy='95' r='6' opacity='.12'/><circle cx='80' cy='95' r='1.3' opacity='.8'/><circle cx='140' cy='120' r='6' opacity='.15'/><circle cx='140' cy='120' r='1.5' opacity='.9'/><circle cx='190' cy='80' r='6' opacity='.12'/><circle cx='190' cy='80' r='1.3' opacity='.8'/><circle cx='245' cy='105' r='6' opacity='.14'/><circle cx='245' cy='105' r='1.4' opacity='.85'/><circle cx='275' cy='60' r='6' opacity='.1'/><circle cx='275' cy='60' r='1.2' opacity='.75'/><circle cx='110' cy='55' r='6' opacity='.1'/><circle cx='110' cy='55' r='1.2' opacity='.7'/></g></svg>")}
 html[data-atmos=pino][data-mode=light] #deco i:nth-child(3){display:block;inset:0;background:linear-gradient(180deg,rgba(79,212,154,.07),transparent 38%)}
 html[data-atmos=pino][data-mode=dark] #deco i:nth-child(3){display:block;inset:0;background:linear-gradient(180deg,rgba(79,212,154,.05),transparent 38%)}
@@ -455,10 +456,15 @@ html[data-atmos=inchiostro] .toast,html[data-atmos=inchiostro] .updbar{box-shado
 /* ROSA: three five-petal flowers up top, rose→peach gradient on primaries, pill buttons, coloured + shadow. */
 html[data-atmos=rosa] #deco i{display:block;width:30px;height:30px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='30' height='30'><g fill='rgba(182,48,115,.45)'><circle cx='15' cy='8.5' r='4.6'/><circle cx='21.4' cy='13.1' r='4.6'/><circle cx='19' cy='21' r='4.6'/><circle cx='11' cy='21' r='4.6'/><circle cx='8.6' cy='13.1' r='4.6'/></g><circle cx='15' cy='15' r='3' fill='rgba(182,48,115,.8)'/></svg>")}
 html[data-atmos=rosa][data-mode=dark] #deco i{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='30' height='30'><g fill='rgba(255,122,182,.4)'><circle cx='15' cy='8.5' r='4.6'/><circle cx='21.4' cy='13.1' r='4.6'/><circle cx='19' cy='21' r='4.6'/><circle cx='11' cy='21' r='4.6'/><circle cx='8.6' cy='13.1' r='4.6'/></g><circle cx='15' cy='15' r='3' fill='rgba(255,122,182,.75)'/></svg>")}
-html[data-atmos=rosa] #deco i:first-child{right:84px;top:22px}
-html[data-atmos=rosa] #deco i:nth-child(2){right:118px;top:12px;transform:scale(.7) rotate(18deg);opacity:.8}
-html[data-atmos=rosa] #deco i:nth-child(3){right:140px;top:36px;transform:scale(.55) rotate(-14deg);opacity:.7}
+html[data-atmos=rosa] #deco i:first-child{right:calc(var(--edge) + 84px);top:22px}
+html[data-atmos=rosa] #deco i:nth-child(2){right:calc(var(--edge) + 118px);top:12px;transform:scale(.7) rotate(18deg);opacity:.8}
+html[data-atmos=rosa] #deco i:nth-child(3){right:calc(var(--edge) + 140px);top:36px;transform:scale(.55) rotate(-14deg);opacity:.7}
 html[data-atmos=rosa] #deco i:nth-child(4){display:none}
+/* very narrow phones: fewer, smaller header decorations so they never touch the title */
+@media (max-width:350px){
+html[data-atmos=cielo][data-mode=light] body:not([data-tab=cal]) #deco i:first-child{--sc:.7;right:calc(var(--edge) + 70px)}
+html[data-atmos=cielo][data-mode=light] #deco i:nth-child(2),html[data-atmos=cielo][data-mode=dark] #deco i:nth-child(3),html[data-atmos=rosa] #deco i:nth-child(3){display:none}
+}
 html[data-atmos=rosa] .btn{border-radius:var(--r-pill)}
 html[data-atmos=rosa] .btn.primary,html[data-atmos=rosa] .tile .plus,html[data-atmos=rosa] .chip .cp{background:linear-gradient(180deg,#B63073,#D4508F)}
 html[data-atmos=rosa][data-mode=dark] .btn.primary,html[data-atmos=rosa][data-mode=dark] .tile .plus,html[data-atmos=rosa][data-mode=dark] .chip .cp{background:linear-gradient(180deg,#FF7AB6,#FFB1D3)}
@@ -524,7 +530,7 @@ const EN={
 'Backup, prezzo per i nuovi clienti e metodi di pagamento sono nelle Impostazioni (ingranaggio in alto).':'Backup, price for new clients and payment methods are in Settings (gear icon at the top).',
 'Bonifico':'Bank transfer','Calendario':'Calendar','Cancella e inizia':'Clear and start','Cancella tutti i dati':'Delete all data','Cancella tutto':'Delete everything','Cancella nota':'Delete note',
 'Cancellare tutti i clienti, ripiegamenti, pagamenti e note?':'Delete all clients, packs, payments and notes?','Chiaro':'Light','Classifica clienti':'Client ranking','Cliente':'Client','Clienti':'Clients',
-'Clienti e prezzo standard':'Clients and standard price','Clienti in debito':'Clients owing','Colore principale':'Accent color','Compare nel riepilogo che copi e mandi ai clienti.':'Shown in the summary you copy and send to clients.',
+'Clienti e prezzo standard':'Clients and standard price','Clienti in debito':'Clients owing','In debito':'Owing','Colore principale':'Accent color','Compare nel riepilogo che copi e mandi ai clienti.':'Shown in the summary you copy and send to clients.',
 'Conferma':'Confirm','Conta':'Count','Contanti':'Cash','Contatore':'Counter','Copia come testo':'Copy as text','Copia di sicurezza':'Backup','Copia riepilogo':'Copy summary',
 'Da incassare':'To collect','Guadagno':'Earnings','Da pagare':'To pay','Dati':'Data','Dati cancellati':'Data deleted','Dettaglio giornata':'Day details','Elimina':'Delete','Finito':'Done','Vai al cliente':'Go to client','Eliminare':'Delete',
 'Esporta tutti (.ics)':'Export all (.ics)','Fatto':'Done','Giornata':'Day','Giornata di oggi':'Today','Giorni':'Days','Giorno di lavoro segnato':'Working day','Giorno di lavoro':'Working day',
@@ -641,7 +647,7 @@ if(!S.look2){S.look2=1;if(S.set.accent==='azzurro')S.set.accent='arancione';if(!
 if(!THEMES[S.atmos]){S.atmos=({azzurro:'cielo',verde:'pino',rosa:'rosa'})[S.set.accent]||'tramonto';S.set.accent=THEMES[S.atmos].defaultAccent}
 const cfg=()=>S.set;
 const ACCENTS=window.ACCENTS; /* global: shared with the pre-paint in the head */
-const APP_VERSION='2.1';
+const APP_VERSION='2.1.1';
 let view={folds:{tot:true},tab:'conta',day:today(),range:'day',editing:null,adding:false,confirm:null,importOpen:false,calMonth:today().slice(0,7),calSel:today()};
 
 const clientById=id=>S.clients.find(c=>c.id===id);
@@ -1128,7 +1134,7 @@ function renderPag(){
   const hist=[...S.payments].sort((a,b)=>b.ts-a.ts).slice(0,30).map(p=>{const c=clientById(p.clientId);
     return `<div class="row"><span class="grow"><span${c?' data-u':''}>${esc(c?c.name:'Cliente eliminato')}</span><br><span class="muted small">${fmtDay(p.day)} · ${esc(tm(p.method))}${p.tip?` · <span class="tipc">${p.tip===p.amount?'mancia':'di cui mancia '+eur(p.tip)}</span>`:''}</span></span><span class="num">${eur(p.amount)}</span>
     <button class="minus inline" data-act="delPay" data-id="${p.id}" aria-label="Elimina pagamento">×</button></div>`}).join('');
-  return `<div class="totals"><div><div class="k">Da incassare</div><div class="v due">${eur(totDue)}</div></div><div><div class="k">Clienti in debito</div><div class="v">${debtors}</div></div></div>
+  return `<div class="totals"><div><div class="k">Da incassare</div><div class="v due">${eur(totDue)}</div></div><div><div class="k">In debito</div><div class="v">${debtors}</div></div></div>
   <h2>Lista nera</h2>
   <p class="muted small hint">Il saldo considera tutti i ripiegamenti segnati meno i pagamenti ricevuti.</p>
   ${list.length?`<div class="card">${rows}</div>`:`<div class="empty">Nessuno ti deve soldi. Tutti i clienti sono in pari.</div>`}
@@ -1152,7 +1158,11 @@ function render(){
   fitNumbers();
 }
 function fitNumbers(){document.querySelectorAll('.totals .v,.tips .tipgrid b').forEach(el=>{el.style.fontSize='';let f=parseFloat(getComputedStyle(el).fontSize);
-  while(el.scrollWidth>el.clientWidth+1&&f>16){f-=2;el.style.fontSize=f+'px'}})}
+  while(el.scrollWidth>el.clientWidth+1&&f>16){f-=2;el.style.fontSize=f+'px'}});
+  /* long dates and card labels shrink a little before they would be cut */
+  const rg=document.createRange(),wide=el=>{rg.selectNodeContents(el);return rg.getBoundingClientRect().width>el.clientWidth+.1};
+  document.querySelectorAll('.daybar .daylabel .date,.totals .k').forEach(el=>{el.style.fontSize='';let f=parseFloat(getComputedStyle(el).fontSize),min=el.classList.contains('k')?8.5:15;
+  while(wide(el)&&f>min){f-=.5;el.style.fontSize=f+'px'}})}
 window.addEventListener('resize',()=>fitNumbers());
 try{document.fonts.ready.then(()=>fitNumbers());document.fonts.addEventListener('loadingdone',()=>fitNumbers())}catch(e){}
 
