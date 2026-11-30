@@ -1,10 +1,20 @@
-# Packing
+<p align="center"><img src="icon-192.png" width="96" alt="Packing icon"></p>
 
-**A simple counter app for parachute riggers and packers.**
+<h1 align="center">Packing</h1>
+
+<p align="center"><b>A simple counter app for parachute riggers and packers.</b><br>
+Version 2.2.1 · works offline · Italian &amp; English</p>
 
 Packing helps you keep track of how many parachutes you pack, for whom, and how much each client owes you — right from your phone, even without an internet connection.
 
 👉 **Open the app:** https://filippo-cloud1.github.io/Packing/
+
+<p align="center">
+  <img src="docs/count.png" width="250" alt="Count: today's clients with a +1 button each">
+  <img src="docs/money.png" width="250" alt="Money: what you are owed, client by client">
+  <img src="docs/calendar.png" width="250" alt="Calendar: working days and packs per day">
+</p>
+<p align="center"><sub>Count · Money · Calendar (sample data)</sub></p>
 
 ---
 
@@ -45,6 +55,19 @@ Because data lives on the phone, remember to make a backup from **Settings → S
 ## Updates
 
 When a new version is published here, the app updates itself the next time you open it with an internet connection. The current version is shown at the bottom of the Settings page.
+
+## Versions
+
+| Version | Date | What changed |
+|---|---|---|
+| **2.2.1** | 30 Nov 2026 | Safer restore (undo within 7 days), no more blank screen on startup, damaged backups repaired; lighter Count header, client shortcuts, clearer Money and Clients pages |
+| 2.2 «Festa del weekend» | 29 Nov 2026 | Bigger celebration when every client is closed Friday to Sunday, weekend streaks, star on full weekends in the Calendar; smooth light launch |
+| 2.1.1 | 29 Nov 2026 | Header, speech bubbles and card labels fixed on narrow phones |
+| 2.1 «Atmosfere» | 28 Nov 2026 | Five styles (Tramonto, Starry sky, Forest, Ink, Rosa) in light and dark, with drawings and an end-of-day celebration; fonts stored offline |
+| 2.0 «Tramonto» | 27 Nov 2026 | New warm look, Money tab, day log, quick +1, new watercolour icon |
+| 1.10 | 26 Nov 2026 | Light-theme contrast, safer tile buttons, offline fonts |
+
+Earlier versions (October 2026) were uploaded by hand and have no notes.
 
 ## Tech
 
