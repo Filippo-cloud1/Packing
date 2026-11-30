@@ -54,6 +54,8 @@ var THEMES={
 /* Before the first paint: apply the saved theme and atmosphere so the page never flashes the wrong one, and match the status bar. */
 /* 2.1.2: keep the page empty (only its background) until the fonts are in and the date is sized, so the first frame is the final one */
 document.documentElement.classList.add('boot');
+/* 2.2.1 safety net: the page is shown even if the app script below never gets to its last line */
+setTimeout(function(){document.documentElement.classList.remove('boot')},1200);
 (function(){try{
   var d=JSON.parse(localStorage.getItem('ripiegamenti.v1')||'null'),m=d&&d.theme,r=document.documentElement,s=r.style;
   if(m==='light'||m==='dark')r.dataset.skin=m;
@@ -479,7 +481,7 @@ html[data-atmos=tramonto][data-mode=dark] .fest{background-image:url("data:image
 html[data-atmos=cielo][data-mode=dark] .fest{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='130'><g stroke='rgba(159,214,232,.4)' stroke-width='1' fill='none'><path d='M55 28 L88 62 M145 32 L112 70 M88 62 L100 66 L112 70 M88 62 L78 108 M112 70 L150 100 M55 28 L100 10 L145 32'/></g><g><circle cx='55' cy='28' r='6' fill='%23FFB36B' opacity='.14'/><circle cx='55' cy='28' r='2' fill='%23FFBE8A'/><circle cx='145' cy='32' r='5' fill='%23EAF2F8' opacity='.12'/><circle cx='145' cy='32' r='1.7' fill='%23EAF2F8'/><circle cx='150' cy='100' r='6' fill='%23BFE3FF' opacity='.16'/><circle cx='150' cy='100' r='2.2' fill='%23D6ECFF'/><circle cx='88' cy='62' r='4.5' fill='%23EAF2F8' opacity='.10'/><circle cx='88' cy='62' r='1.6' fill='%23EAF2F8'/><circle cx='100' cy='66' r='4.5' fill='%23EAF2F8' opacity='.10'/><circle cx='100' cy='66' r='1.6' fill='%23EAF2F8'/><circle cx='112' cy='70' r='4.5' fill='%23EAF2F8' opacity='.10'/><circle cx='112' cy='70' r='1.6' fill='%23EAF2F8'/><circle cx='78' cy='108' r='5' fill='%23EAF2F8' opacity='.12'/><circle cx='78' cy='108' r='1.7' fill='%23EAF2F8'/><circle cx='100' cy='10' r='1.2' fill='%23EAF2F8' opacity='.5'/><circle cx='101' cy='86' r='5' fill='rgba(159,214,232,.10)'/><circle cx='101' cy='86' r='2' fill='rgba(159,214,232,.16)'/></g></svg>")}
 html[data-atmos=cielo][data-mode=light] .fest{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='130'><g stroke='rgba(8,110,148,.45)' stroke-width='1' fill='none'><path d='M55 28 L88 62 M145 32 L112 70 M88 62 L100 66 L112 70 M88 62 L78 108 M112 70 L150 100 M55 28 L100 10 L145 32'/></g><g><circle cx='55' cy='28' r='6' fill='%23B45E27' opacity='.15'/><circle cx='55' cy='28' r='2' fill='%23B45E27'/><circle cx='145' cy='32' r='5' fill='%2316232E' opacity='.10'/><circle cx='145' cy='32' r='1.7' fill='%2316232E'/><circle cx='150' cy='100' r='6' fill='%23086E94' opacity='.16'/><circle cx='150' cy='100' r='2.2' fill='%23086E94'/><circle cx='88' cy='62' r='4.5' fill='%2316232E' opacity='.10'/><circle cx='88' cy='62' r='1.6' fill='%2316232E'/><circle cx='100' cy='66' r='4.5' fill='%2316232E' opacity='.10'/><circle cx='100' cy='66' r='1.6' fill='%2316232E'/><circle cx='112' cy='70' r='4.5' fill='%2316232E' opacity='.10'/><circle cx='112' cy='70' r='1.6' fill='%2316232E'/><circle cx='78' cy='108' r='5' fill='%2316232E' opacity='.12'/><circle cx='78' cy='108' r='1.7' fill='%2316232E'/><circle cx='100' cy='10' r='1.2' fill='%2316232E' opacity='.5'/><circle cx='101' cy='86' r='5' fill='rgba(8,110,148,.10)'/><circle cx='101' cy='86' r='2' fill='rgba(8,110,148,.2)'/></g></svg>")}
 html[data-atmos=pino][data-mode=dark] .fest{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='130'><g fill='%23E8FF9C'><circle cx='100' cy='40' r='9' opacity='.14'/><circle cx='100' cy='40' r='1.8' opacity='.9'/><circle cx='70' cy='70' r='7' opacity='.12'/><circle cx='70' cy='70' r='1.4' opacity='.8'/><circle cx='135' cy='65' r='7' opacity='.13'/><circle cx='135' cy='65' r='1.5' opacity='.85'/><circle cx='95' cy='95' r='8' opacity='.12'/><circle cx='95' cy='95' r='1.6' opacity='.8'/><circle cx='150' cy='100' r='6' opacity='.11'/><circle cx='150' cy='100' r='1.3' opacity='.75'/><circle cx='55' cy='45' r='6' opacity='.1'/><circle cx='55' cy='45' r='1.2' opacity='.7'/></g></svg>")}
-html[data-atmos=pino][data-mode=light] .fest{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='130'><g fill='%235F8A2E'><circle cx='100' cy='40' r='9' opacity='.14'/><circle cx='100' cy='40' r='1.8' opacity='.9'/><circle cx='70' cy='70' r='7' opacity='.12'/><circle cx='70' cy='70' r='1.4' opacity='.8'/><circle cx='135' cy='65' r='7' opacity='.13'/><circle cx='135' cy='65' r='1.5' opacity='.85'/><circle cx='95' cy='95' r='8' opacity='.12'/><circle cx='95' cy='95' r='1.6' opacity='.8'/><circle cx='150' cy='100' r='6' opacity='.11'/><circle cx='150' cy='100' r='1.3' opacity='.75'/><circle cx='55' cy='45' r='6' opacity='.1'/><circle cx='55' cy='45' r='1.2' opacity='.7'/></g></svg>")}
+html[data-atmos=pino][data-mode=light] .fest{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='130'><g fill='%23C9D84A'><circle cx='100' cy='40' r='10' opacity='.55'/><circle cx='100' cy='40' r='2.7' fill='%233E6B1C'/><circle cx='70' cy='70' r='8' opacity='.55'/><circle cx='70' cy='70' r='2.1' fill='%233E6B1C'/><circle cx='135' cy='65' r='8' opacity='.55'/><circle cx='135' cy='65' r='2.2' fill='%233E6B1C'/><circle cx='95' cy='95' r='9' opacity='.55'/><circle cx='95' cy='95' r='2.4' fill='%233E6B1C'/><circle cx='150' cy='100' r='7' opacity='.55'/><circle cx='150' cy='100' r='2.0' fill='%233E6B1C'/><circle cx='55' cy='45' r='7' opacity='.55'/><circle cx='55' cy='45' r='1.8' fill='%233E6B1C'/></g></svg>")}
 html[data-atmos=inchiostro][data-mode=light] .fest{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='130'><g transform='rotate(-8 100 62)'><rect x='40' y='42' width='120' height='40' rx='6' fill='none' stroke='rgba(51,82,122,.65)' stroke-width='2'/><rect x='46' y='48' width='108' height='28' rx='4' fill='none' stroke='rgba(51,82,122,.4)' stroke-width='1'/><text x='100' y='67' font-family='Georgia,serif' font-size='10.5' letter-spacing='1.2' textLength='100' lengthAdjust='spacingAndGlyphs' text-anchor='middle' fill='rgba(51,82,122,.75)'>GIORNATA CHIUSA</text></g></svg>")}
 html[data-atmos=inchiostro][data-mode=dark] .fest{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='130'><g transform='rotate(-8 100 62)'><rect x='40' y='42' width='120' height='40' rx='6' fill='none' stroke='rgba(143,180,232,.65)' stroke-width='2'/><rect x='46' y='48' width='108' height='28' rx='4' fill='none' stroke='rgba(143,180,232,.4)' stroke-width='1'/><text x='100' y='67' font-family='Georgia,serif' font-size='10.5' letter-spacing='1.2' textLength='100' lengthAdjust='spacingAndGlyphs' text-anchor='middle' fill='rgba(143,180,232,.8)'>GIORNATA CHIUSA</text></g></svg>")}
 html[data-atmos=rosa][data-mode=light] .fest{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='130'><rect x='48' y='38' width='7' height='3' fill='%23C74F86' transform='rotate(-25 51 39)'/><rect x='152' y='28' width='7' height='3' fill='%23FF7AB6' transform='rotate(35 155 29)'/><rect x='66' y='102' width='7' height='3' fill='%23FFB1D3' transform='rotate(45 69 103)'/><rect x='138' y='96' width='7' height='3' fill='%23C74F86' transform='rotate(-40 141 97)'/><rect x='100' y='18' width='7' height='3' fill='%23C9A85A' transform='rotate(15 103 19)'/><circle cx='78' cy='26' r='2' fill='%23FF7AB6'/><circle cx='128' cy='52' r='2.2' fill='%23C9A85A'/><circle cx='42' cy='66' r='2' fill='%23FFB1D3'/><circle cx='158' cy='72' r='2.4' fill='%23C74F86'/><circle cx='88' cy='108' r='2' fill='%23FF7AB6'/><path d='M70 50 q8 -8 16 -2 q8 6 16 0' stroke='%23FFB1D3' stroke-width='1.5' fill='none' stroke-linecap='round'/><path d='M118 80 q-8 8 -16 3' stroke='%23C9A85A' stroke-width='1.5' fill='none' stroke-linecap='round'/><g transform='translate(56,82) scale(.8)'><g fill='rgba(199,79,134,.5)'><circle cx='0' cy='-6.5' r='4.4'/><circle cx='6.2' cy='2' r='4.4'/><circle cx='3.8' cy='5.6' r='4.4'/><circle cx='-3.8' cy='5.6' r='4.4'/><circle cx='-6.2' cy='2' r='4.4'/></g><circle r='2.8' fill='rgba(199,79,134,.8)'/></g><g transform='translate(146,58) scale(.6)'><g fill='rgba(199,79,134,.5)'><circle cx='0' cy='-6.5' r='4.4'/><circle cx='6.2' cy='2' r='4.4'/><circle cx='3.8' cy='5.6' r='4.4'/><circle cx='-3.8' cy='5.6' r='4.4'/><circle cx='-6.2' cy='2' r='4.4'/></g><circle r='2.8' fill='rgba(199,79,134,.8)'/></g></svg>")}
@@ -490,7 +492,7 @@ html[data-atmos=cielo][data-mode=light] .fest.week{background-image:url("data:im
 html[data-atmos=inchiostro][data-mode=dark] .fest.week{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 130'><g transform='rotate(-8 100 62)'><rect x='40' y='42' width='120' height='40' rx='6' fill='none' stroke='rgba(143,180,232,.65)' stroke-width='2'/><rect x='46' y='48' width='108' height='28' rx='4' fill='none' stroke='rgba(143,180,232,.4)' stroke-width='1'/><text x='100' y='67' font-family='Georgia,serif' font-size='10.5' letter-spacing='1.2' textLength='100' lengthAdjust='spacingAndGlyphs' text-anchor='middle' fill='rgba(143,180,232,.8)'>WEEKEND CHIUSO</text></g></svg>")}
 html[data-atmos=inchiostro][data-mode=light] .fest.week{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 130'><g transform='rotate(-8 100 62)'><rect x='40' y='42' width='120' height='40' rx='6' fill='none' stroke='rgba(51,82,122,.65)' stroke-width='2'/><rect x='46' y='48' width='108' height='28' rx='4' fill='none' stroke='rgba(51,82,122,.4)' stroke-width='1'/><text x='100' y='67' font-family='Georgia,serif' font-size='10.5' letter-spacing='1.2' textLength='100' lengthAdjust='spacingAndGlyphs' text-anchor='middle' fill='rgba(51,82,122,.75)'>WEEKEND CHIUSO</text></g></svg>")}
 html[data-atmos=pino][data-mode=dark] .fest.week{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 130'><g fill='%23E8FF9C'><circle cx='100' cy='40' r='9' opacity='.14'/><circle cx='100' cy='40' r='1.8' opacity='.9'/><circle cx='70' cy='70' r='7' opacity='.12'/><circle cx='70' cy='70' r='1.4' opacity='.8'/><circle cx='135' cy='65' r='7' opacity='.13'/><circle cx='135' cy='65' r='1.5' opacity='.85'/><circle cx='95' cy='95' r='8' opacity='.12'/><circle cx='95' cy='95' r='1.6' opacity='.8'/><circle cx='150' cy='100' r='6' opacity='.11'/><circle cx='150' cy='100' r='1.3' opacity='.75'/><circle cx='55' cy='45' r='6' opacity='.1'/><circle cx='55' cy='45' r='1.2' opacity='.7'/><circle cx='30' cy='75' r='7' opacity='.12'/><circle cx='30' cy='75' r='1.4' opacity='.8'/><circle cx='120' cy='28' r='6' opacity='.11'/><circle cx='120' cy='28' r='1.2' opacity='.75'/><circle cx='170' cy='55' r='6' opacity='.1'/><circle cx='170' cy='55' r='1.2' opacity='.7'/><circle cx='45' cy='108' r='6' opacity='.1'/><circle cx='45' cy='108' r='1.2' opacity='.7'/><circle cx='80' cy='58' r='5' opacity='.1'/><circle cx='80' cy='58' r='1' opacity='.65'/></g><g fill='%23E8FF9C' opacity='.6'><path d='M55 16 l1.4 4 4 1.4 -4 1.4 -1.4 4 -1.4 -4 -4 -1.4 4 -1.4 Z'/><path d='M150 20 l1.2 3.4 3.4 1.2 -3.4 1.2 -1.2 3.4 -1.2 -3.4 -3.4 -1.2 3.4 -1.2 Z'/></g></svg>")}
-html[data-atmos=pino][data-mode=light] .fest.week{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 130'><g fill='%235F8A2E'><circle cx='100' cy='40' r='9' opacity='.14'/><circle cx='100' cy='40' r='1.8' opacity='.9'/><circle cx='70' cy='70' r='7' opacity='.12'/><circle cx='70' cy='70' r='1.4' opacity='.8'/><circle cx='135' cy='65' r='7' opacity='.13'/><circle cx='135' cy='65' r='1.5' opacity='.85'/><circle cx='95' cy='95' r='8' opacity='.12'/><circle cx='95' cy='95' r='1.6' opacity='.8'/><circle cx='150' cy='100' r='6' opacity='.11'/><circle cx='150' cy='100' r='1.3' opacity='.75'/><circle cx='55' cy='45' r='6' opacity='.1'/><circle cx='55' cy='45' r='1.2' opacity='.7'/><circle cx='30' cy='75' r='7' opacity='.12'/><circle cx='30' cy='75' r='1.4' opacity='.8'/><circle cx='120' cy='28' r='6' opacity='.11'/><circle cx='120' cy='28' r='1.2' opacity='.75'/><circle cx='170' cy='55' r='6' opacity='.1'/><circle cx='170' cy='55' r='1.2' opacity='.7'/><circle cx='45' cy='108' r='6' opacity='.1'/><circle cx='45' cy='108' r='1.2' opacity='.7'/><circle cx='80' cy='58' r='5' opacity='.1'/><circle cx='80' cy='58' r='1' opacity='.65'/></g><g fill='%235F8A2E' opacity='.55'><path d='M55 16 l1.4 4 4 1.4 -4 1.4 -1.4 4 -1.4 -4 -4 -1.4 4 -1.4 Z'/><path d='M150 20 l1.2 3.4 3.4 1.2 -3.4 1.2 -1.2 3.4 -1.2 -3.4 -3.4 -1.2 3.4 -1.2 Z'/></g></svg>")}
+html[data-atmos=pino][data-mode=light] .fest.week{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 130'><g fill='%23C9D84A'><circle cx='100' cy='40' r='10' opacity='.55'/><circle cx='100' cy='40' r='2.7' fill='%233E6B1C'/><circle cx='70' cy='70' r='8' opacity='.55'/><circle cx='70' cy='70' r='2.1' fill='%233E6B1C'/><circle cx='135' cy='65' r='8' opacity='.55'/><circle cx='135' cy='65' r='2.2' fill='%233E6B1C'/><circle cx='95' cy='95' r='9' opacity='.55'/><circle cx='95' cy='95' r='2.4' fill='%233E6B1C'/><circle cx='150' cy='100' r='7' opacity='.55'/><circle cx='150' cy='100' r='2.0' fill='%233E6B1C'/><circle cx='55' cy='45' r='7' opacity='.55'/><circle cx='55' cy='45' r='1.8' fill='%233E6B1C'/><circle cx='30' cy='75' r='8' opacity='.55'/><circle cx='30' cy='75' r='2.1' fill='%233E6B1C'/><circle cx='120' cy='28' r='7' opacity='.55'/><circle cx='120' cy='28' r='1.8' fill='%233E6B1C'/><circle cx='170' cy='55' r='7' opacity='.55'/><circle cx='170' cy='55' r='1.8' fill='%233E6B1C'/><circle cx='45' cy='108' r='7' opacity='.55'/><circle cx='45' cy='108' r='1.8' fill='%233E6B1C'/><circle cx='80' cy='58' r='6' opacity='.55'/><circle cx='80' cy='58' r='1.6' fill='%233E6B1C'/></g><g fill='%235F8A2E' opacity='.55'><path d='M55 16 l1.4 4 4 1.4 -4 1.4 -1.4 4 -1.4 -4 -4 -1.4 4 -1.4 Z'/><path d='M150 20 l1.2 3.4 3.4 1.2 -3.4 1.2 -1.2 3.4 -1.2 -3.4 -3.4 -1.2 3.4 -1.2 Z'/></g></svg>")}
 html[data-atmos=rosa][data-mode=dark] .fest.week{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 130'><rect x='48' y='38' width='7' height='3' fill='%23FF7AB6' transform='rotate(-25 51 39)'/><rect x='152' y='28' width='7' height='3' fill='%23FFB1D3' transform='rotate(35 155 29)'/><rect x='66' y='102' width='7' height='3' fill='%23FFD3E6' transform='rotate(45 69 103)'/><rect x='138' y='96' width='7' height='3' fill='%23FF7AB6' transform='rotate(-40 141 97)'/><rect x='100' y='18' width='7' height='3' fill='%23C9A85A' transform='rotate(15 103 19)'/><rect x='26' y='52' width='7' height='3' fill='%23FFD3E6' transform='rotate(-15 29 53)'/><rect x='86' y='64' width='7' height='3' fill='%23FF7AB6' transform='rotate(20 89 65)'/><rect x='118' y='112' width='7' height='3' fill='%23C9A85A' transform='rotate(-10 121 113)'/><rect x='168' y='92' width='7' height='3' fill='%23FFB1D3' transform='rotate(30 171 93)'/><circle cx='78' cy='26' r='2' fill='%23FFB1D3'/><circle cx='128' cy='52' r='2.2' fill='%23C9A85A'/><circle cx='42' cy='66' r='2' fill='%23FFD3E6'/><circle cx='158' cy='72' r='2.4' fill='%23FF7AB6'/><circle cx='88' cy='108' r='2' fill='%23FFB1D3'/><circle cx='58' cy='92' r='2' fill='%23C9A85A'/><circle cx='112' cy='18' r='2' fill='%23FFD3E6'/><circle cx='172' cy='46' r='2.2' fill='%23FF7AB6'/><circle cx='30' cy='112' r='2' fill='%23FFB1D3'/><path d='M70 50 q8 -8 16 -2 q8 6 16 0' stroke='%23FFD3E6' stroke-width='1.5' fill='none' stroke-linecap='round'/><path d='M118 80 q-8 8 -16 3' stroke='%23C9A85A' stroke-width='1.5' fill='none' stroke-linecap='round'/><path d='M28 78 q8 -8 16 -2' stroke='%23FFD3E6' stroke-width='1.5' fill='none' stroke-linecap='round'/><g transform='translate(56,82) scale(.8)'><g fill='rgba(255,122,182,.5)'><circle cx='0' cy='-6.5' r='4.4'/><circle cx='6.2' cy='2' r='4.4'/><circle cx='3.8' cy='5.6' r='4.4'/><circle cx='-3.8' cy='5.6' r='4.4'/><circle cx='-6.2' cy='2' r='4.4'/></g><circle r='2.8' fill='rgba(255,122,182,.8)'/></g><g transform='translate(146,58) scale(.6)'><g fill='rgba(255,122,182,.5)'><circle cx='0' cy='-6.5' r='4.4'/><circle cx='6.2' cy='2' r='4.4'/><circle cx='3.8' cy='5.6' r='4.4'/><circle cx='-3.8' cy='5.6' r='4.4'/><circle cx='-6.2' cy='2' r='4.4'/></g><circle r='2.8' fill='rgba(255,122,182,.8)'/></g><g transform='translate(30,40) scale(.5)'><g fill='rgba(255,122,182,.45)'><circle cx='0' cy='-6.5' r='4.4'/><circle cx='6.2' cy='2' r='4.4'/><circle cx='3.8' cy='5.6' r='4.4'/><circle cx='-3.8' cy='5.6' r='4.4'/><circle cx='-6.2' cy='2' r='4.4'/></g><circle r='2.8' fill='rgba(255,122,182,.7)'/></g><g transform='translate(172,106) scale(.55)'><g fill='rgba(255,122,182,.5)'><circle cx='0' cy='-6.5' r='4.4'/><circle cx='6.2' cy='2' r='4.4'/><circle cx='3.8' cy='5.6' r='4.4'/><circle cx='-3.8' cy='5.6' r='4.4'/><circle cx='-6.2' cy='2' r='4.4'/></g><circle r='2.8' fill='rgba(255,122,182,.8)'/></g></svg>")}
 html[data-atmos=rosa][data-mode=light] .fest.week{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 130'><rect x='48' y='38' width='7' height='3' fill='%23C74F86' transform='rotate(-25 51 39)'/><rect x='152' y='28' width='7' height='3' fill='%23FF7AB6' transform='rotate(35 155 29)'/><rect x='66' y='102' width='7' height='3' fill='%23FFB1D3' transform='rotate(45 69 103)'/><rect x='138' y='96' width='7' height='3' fill='%23C74F86' transform='rotate(-40 141 97)'/><rect x='100' y='18' width='7' height='3' fill='%23C9A85A' transform='rotate(15 103 19)'/><rect x='26' y='52' width='7' height='3' fill='%23FFB1D3' transform='rotate(-15 29 53)'/><rect x='86' y='64' width='7' height='3' fill='%23C74F86' transform='rotate(20 89 65)'/><rect x='118' y='112' width='7' height='3' fill='%23C9A85A' transform='rotate(-10 121 113)'/><rect x='168' y='92' width='7' height='3' fill='%23FF7AB6' transform='rotate(30 171 93)'/><circle cx='78' cy='26' r='2' fill='%23FF7AB6'/><circle cx='128' cy='52' r='2.2' fill='%23C9A85A'/><circle cx='42' cy='66' r='2' fill='%23FFB1D3'/><circle cx='158' cy='72' r='2.4' fill='%23C74F86'/><circle cx='88' cy='108' r='2' fill='%23FF7AB6'/><circle cx='58' cy='92' r='2' fill='%23C9A85A'/><circle cx='112' cy='18' r='2' fill='%23FFB1D3'/><circle cx='172' cy='46' r='2.2' fill='%23C74F86'/><circle cx='30' cy='112' r='2' fill='%23FF7AB6'/><path d='M70 50 q8 -8 16 -2 q8 6 16 0' stroke='%23FFB1D3' stroke-width='1.5' fill='none' stroke-linecap='round'/><path d='M118 80 q-8 8 -16 3' stroke='%23C9A85A' stroke-width='1.5' fill='none' stroke-linecap='round'/><path d='M28 78 q8 -8 16 -2' stroke='%23FFB1D3' stroke-width='1.5' fill='none' stroke-linecap='round'/><g transform='translate(56,82) scale(.8)'><g fill='rgba(199,79,134,.5)'><circle cx='0' cy='-6.5' r='4.4'/><circle cx='6.2' cy='2' r='4.4'/><circle cx='3.8' cy='5.6' r='4.4'/><circle cx='-3.8' cy='5.6' r='4.4'/><circle cx='-6.2' cy='2' r='4.4'/></g><circle r='2.8' fill='rgba(199,79,134,.8)'/></g><g transform='translate(146,58) scale(.6)'><g fill='rgba(199,79,134,.5)'><circle cx='0' cy='-6.5' r='4.4'/><circle cx='6.2' cy='2' r='4.4'/><circle cx='3.8' cy='5.6' r='4.4'/><circle cx='-3.8' cy='5.6' r='4.4'/><circle cx='-6.2' cy='2' r='4.4'/></g><circle r='2.8' fill='rgba(199,79,134,.8)'/></g><g transform='translate(30,40) scale(.5)'><g fill='rgba(199,79,134,.45)'><circle cx='0' cy='-6.5' r='4.4'/><circle cx='6.2' cy='2' r='4.4'/><circle cx='3.8' cy='5.6' r='4.4'/><circle cx='-3.8' cy='5.6' r='4.4'/><circle cx='-6.2' cy='2' r='4.4'/></g><circle r='2.8' fill='rgba(199,79,134,.7)'/></g><g transform='translate(172,106) scale(.55)'><g fill='rgba(199,79,134,.5)'><circle cx='0' cy='-6.5' r='4.4'/><circle cx='6.2' cy='2' r='4.4'/><circle cx='3.8' cy='5.6' r='4.4'/><circle cx='-3.8' cy='5.6' r='4.4'/><circle cx='-6.2' cy='2' r='4.4'/></g><circle r='2.8' fill='rgba(199,79,134,.8)'/></g></svg>")}
 html[data-atmos=tramonto][data-mode=dark] .fest.week{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 130'><defs><linearGradient id='gw2' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23FFB36B'/><stop offset='1' stop-color='%23F2924D'/></linearGradient></defs><path d='M20 78 H180' stroke='rgba(242,146,77,.5)' stroke-width='1.5' fill='none'/><path d='M66 78 A34 34 0 0 1 134 78 Z' fill='url(%23gw2)'/><g fill='rgba(242,146,77,.22)'><ellipse cx='40' cy='64' rx='16' ry='6'/><ellipse cx='50' cy='59' rx='10' ry='5'/></g><g fill='rgba(242,146,77,.16)'><ellipse cx='158' cy='60' rx='14' ry='5.5'/><ellipse cx='166' cy='55' rx='8' ry='4'/></g><g stroke='rgba(242,146,77,.4)' stroke-width='1.5' stroke-linecap='round' fill='none'><path d='M100 30 v-10'/><path d='M64 42 l-7 -7'/><path d='M136 42 l7 -7'/><path d='M44 56 l-10 -5'/><path d='M156 56 l10 -5'/></g></svg>")}
@@ -498,6 +500,53 @@ html[data-atmos=tramonto][data-mode=light] .fest.week{background-image:url("data
 .party .weekline{display:block;margin-top:var(--s-2);color:var(--accent);font-weight:700;text-wrap:balance}
 .banner>span{flex:1 1 12em}
 .cal .d .star{position:absolute;top:2px;right:2px;width:12px;height:12px;line-height:0;pointer-events:none}
+/* ===================== 2.2.1 · graphic review ===================== */
+/* Conta: a lower day head, only today's numbers (the total owed lives in Soldi) */
+.totals.t2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.totals.t2>div{padding:var(--s-15) var(--s-3) var(--s-1)}
+.totals.t2 .k{font-size:var(--fs-micro);letter-spacing:.08em}
+.totals.t2 .v{font-size:24px;line-height:1.15}
+.totals.t2 .v.eur{color:var(--fg)}
+.dayhead{gap:var(--s-15);padding-bottom:var(--s-2)}
+.dayhead .daylabel .eyebrow{font-size:var(--fs-micro);line-height:1.2}
+.wd7{padding:var(--s-05) 0 var(--s-1)}
+/* shortcuts: initials a touch darker so they read as well as the rest */
+.chip .ini{color:color-mix(in srgb,var(--accent) 80%,var(--fg))}
+/* day closed: the add button shrinks to a link under the party */
+.linkbtn{display:block;margin:var(--s-2) auto 0;background:none;border:0;color:var(--accent);font-weight:600;font-size:var(--fs-meta);min-height:44px;padding:0 var(--s-3)}
+/* Monday notice: the weekend party in small */
+.banner.wk{flex-wrap:nowrap;gap:var(--s-25);background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 35%,var(--line));color:var(--fg);padding-block:var(--s-15)}
+.banner>.fest.mini{flex:none;width:56px;height:38px;margin:0;background-size:contain}
+.banner .wkt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:var(--s-05)}
+.banner .wkt b{font-family:var(--display);font-size:var(--fs-body);color:var(--accent);line-height:1.25;text-wrap:balance}
+.banner.wk button{flex:none;padding-inline:var(--s-1)}
+/* segmented controls with few choices: one line, equal widths */
+.seg.fill{flex-wrap:nowrap}
+.seg.fill button{flex:1 1 0;min-width:0;padding-inline:var(--s-1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Soldi: two lines per client, the payment button on the right */
+.row.payrow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--s-15) var(--s-3)}
+.payrow .pn{overflow-wrap:anywhere}
+.payrow .pd{display:flex;flex-direction:column;line-height:1.3}
+.payrow .pd>span{white-space:nowrap}
+.payrow .pill{justify-self:end}
+.payrow .btn{justify-self:end;padding:var(--s-15) var(--s-3);font-size:var(--fs-meta)}
+/* Calendar: counts in the atmosphere colour, a legend for every mark */
+.cal .d .n{color:var(--accent)}
+.cal .d.plan .n{color:var(--fg)}
+.legend .lgn{font-size:var(--fs-small);font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+/* Clienti: new client at the top, filter for long lists */
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);margin-top:var(--s-2)}
+.hrow h2{margin:0}
+.cli-q{width:100%;-webkit-appearance:none;appearance:none;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-s);padding:var(--s-25) var(--s-3);color:var(--fg);font:inherit}
+.cli-q:focus{border-color:var(--accent);outline:none}
+/* header decorations scroll away with the header instead of floating over the cards */
+html[data-atmos=cielo][data-mode=light] body:not([data-tab=cal]) #deco i,
+html[data-atmos=cielo][data-mode=dark] body:not([data-tab=cal]) #deco i:nth-child(n+2),
+html[data-atmos=pino][data-mode=light] #deco i:nth-child(2),
+html[data-atmos=inchiostro] #deco i:nth-child(2),
+html[data-atmos=rosa] #deco i{margin-top:calc(-1 * var(--sy,0px))}
+/* Rosa light: the bottom of the gradient a little deeper, white text stays above 4.5:1 */
+html[data-atmos=rosa][data-mode=light] .btn.primary,html[data-atmos=rosa][data-mode=light] .tile .plus,html[data-atmos=rosa][data-mode=light] .chip .cp{background:linear-gradient(180deg,#B63073,#C2407F)}
 @media (prefers-reduced-motion:reduce){.tile{transition:none}.tile:active{transform:none}.tile .fly,.tile .count.pop{animation:none}.tile .fly{display:none}*{transition-duration:0s!important}.btn:active,.iconbtn:active,.navbtn:active,.themebtn:active,.minus:active,.pickbtn:active,.seg button:active,.chip:active{transform:none}#deco i{animation:none!important}}
 </style>
 </head>
@@ -585,7 +634,12 @@ const EN={
 'Riepilogo copiato':'Summary copied','Backup copiato':'Backup copied','Backup inviato':'Backup sent','Backup salvato nei Download':'Backup saved to Downloads','Backup ripristinato':'Backup restored',
 'Pagamento registrato':'Payment recorded','Inserisci un importo':'Enter an amount','Scegli il cliente':'Choose the client','Doppio tocco ignorato':'Double tap ignored','File calendario creato':'Calendar file created',
 'Esportazione non disponibile qui':'Export not available here','Salvataggio non disponibile qui':'Saving not available here','Copia non riuscita':'Copy failed',
-'Testo non valido: incolla il backup completo':'Invalid text: paste the full backup','File non valido: scegli un backup di Packing':'Invalid file: choose a Packing backup','Lingua: italiano':'Lingua: italiano','Language: English':'Language: English'
+'Testo non valido: incolla il backup completo':'Invalid text: paste the full backup','File non valido: scegli un backup di Packing':'Invalid file: choose a Packing backup','Lingua: italiano':'Lingua: italiano','Language: English':'Language: English',
+'Pagamento eliminato':'Payment deleted','Clienti in debito':'Clients owing','Ripiegamenti del giorno':'Packs that day','Weekend chiuso intero':'Full weekend closed','Lo scorso weekend':'Last weekend',
+'+ Aggiungi cliente':'+ Add client','Nessun cliente trovato.':'No client found.',
+'Questa pagina non si apre: qualcosa non va nei dati salvati.':'This page can’t open: something is wrong in the saved data.',
+'I dati non sono stati cancellati. Per sicurezza invia subito un backup; poi puoi ripristinarne uno dalle Impostazioni (ingranaggio in alto).':'Your data has not been deleted. To be safe, send a backup now; then you can restore one from Settings (gear icon at the top).',
+'I dati di adesso vengono messi da parte: se cambi idea, li riprendi con lo stesso tasto.':'Your current data is set aside: if you change your mind, get it back with the same button.'
 };
 const ENP=[
 [/^1 cliente · qui registri un anticipo$/,'1 client · record an advance here'],[/^(\d+) clienti · qui registri un anticipo$/,'$1 clients · record an advance here'],
@@ -594,7 +648,7 @@ const ENP=[
 [/^(\d+) ripiegamenti · media (.+)$/,'$1 packs · avg $2'],[/^1 ripiegamento · media (.+)$/,'1 pack · avg $1'],
 [/^(\d+) pagamento · (.+) incassati in totale$/,'$1 payment · $2 received in total'],[/^(\d+) pagamenti · (.+) incassati in totale$/,'$1 payments · $2 received in total'],
 [/^(\d+) ripiegamenti · orari e prezzi singoli$/,'$1 packs · times and single prices'],[/^(\d+) ripiegamenti segnati$/,'$1 packs recorded'],[/^(\d+) ripiegamenti · (.+)$/,'$1 packs · $2'],[/^(\d+) ripiegamenti$/,'$1 packs'],
-[/^(\d+) giorni$/,'$1 days'],[/^Vai a (.+)$/,'Go to $1'],[/^in (\d+) giorni$/,'in $1 days'],[/^in 1 giorno$/,'in 1 day'],[/^Deve (.+)$/,'Owes $1'],[/^Anticipo (.+)$/,'Advance $1'],[/^In pari$/,'Settled'],[/^Lavoro (.+) · Pagato (.+)$/,'Work $1 · Paid $2'],
+[/^(\d+) giorni$/,'$1 days'],[/^Vai a (.+)$/,'Go to $1'],[/^in (\d+) giorni$/,'in $1 days'],[/^in 1 giorno$/,'in 1 day'],[/^Deve (.+)$/,'Owes $1'],[/^Anticipo (.+)$/,'Advance $1'],[/^In pari$/,'Settled'],[/^Lavoro (.+) · Pagato (.+)$/,'Work $1 · Paid $2'],[/^Lavoro (.+)$/,'Work $1'],[/^Pagato (.+)$/,'Paid $1'],
 [/^Packing · versione (.+)$/,'Packing · version $1'],[/^Mettere (.+) a tutti i (\d+) clienti\? I ripiegamenti già segnati non cambiano\.$/,'Set $1 for all $2 clients? Packs already recorded won’t change.'],
 [/^Nota fissa: ([\s\S]*)$/,'Permanent note: $1'],[/^Questo mese · (\d+) ripiegamenti$/,'This month · $1 packs'],[/^Mese scorso · (\d+) ripiegamenti$/,'Last month · $1 packs'],
 [/^Se ricevi più di (.+), la differenza va nelle mance\. Se era un anticipo, metti 0\.$/,'If you receive more than $1, the difference goes to tips. If it was an advance, set 0.'],
@@ -613,7 +667,8 @@ const ENP=[
 [/^Elimina ripiegamento delle (.+)$/,'Delete pack from $1'],
 [/^Weekend chiuso intero: (\d+) weekend di fila$/,(m,n)=>'Full weekend closed: '+n+(n==='1'?' weekend':' weekends')+' in a row'],
 [/^Lo scorso weekend è chiuso per intero: (\d+) weekend di fila\.$/,(m,n)=>'Last weekend was fully closed: '+n+(n==='1'?' weekend':' weekends')+' in a row.'],
-[/^(.+), weekend chiuso intero$/,'$1, full weekend closed'],[/^Cliente eliminato$/,'Deleted client']
+[/^(.+), weekend chiuso intero$/,'$1, full weekend closed'],[/^Tornare ai dati del (.+)\?$/,'Go back to the data from $1?'],
+[/^Chiuso intero · (\d+) di fila$/,(m,n)=>'Fully closed · '+n+' in a row'],[/^Cliente eliminato$/,'Deleted client']
 ];
 function tr(s){if(!isEN()||!s)return s;const k=s.replace(/\s+/g,' ').trim();const put=x=>s.includes(k)?s.replace(k,x):x;
   if(Object.prototype.hasOwnProperty.call(EN,k))return put(EN[k]);
@@ -651,21 +706,51 @@ function sample(){
   return {clients:c,entries:e,payments:[{id:uid(),clientId:c[0].id,day:d,ts:Date.now(),amount:12,method:'Contanti'}],sample:true};
 }
 let S=load()||sample();
-S.planned=S.planned||{};
-S.payments=S.payments||[];
-delete S.dayNotes; // day notes removed in 2.0 (old backups that contain them still import fine)
-S.dayDone=S.dayDone||{};
-if(!S.dayClients){S.dayClients={};S.entries.forEach(e=>{const l=S.dayClients[e.day]||(S.dayClients[e.day]=[]);if(!l.includes(e.clientId))l.push(e.clientId)})}
 const METHODS=['Contanti','Bonifico','PayPal','Satispay','Altro'];
 const SET_DEFAULTS={lang:((navigator.language||'it').toLowerCase().startsWith('it')?'it':'en'),name:'',price:DEFAULT_PRICE,methods:METHODS,defMethod:'Contanti',accent:'arancione',vibrate:true,guard:true,backupDays:7};
-S.set=Object.assign({},SET_DEFAULTS,S.set||{});
+/* 2.2.1: saved data and backups are brought back to the shapes the screens expect (old versions, hand-edited or damaged backups),
+   so one odd value can no longer stop the app. Valid data is never dropped. */
+const isDay=k=>typeof k==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(k);
+const isObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+const fin=(v,d)=>{if(v===null||v===''||typeof v==='boolean')return d;const n=Number(v);return isFinite(n)?n:d};
+const noon=k=>parseDay(k).setHours(12,0,0,0);
+function idMap(m){const o={};if(isObj(m))for(const k in m)if(isDay(k)&&Array.isArray(m[k])){const l=[...new Set(m[k].filter(x=>typeof x==='string'||typeof x==='number').map(String))];if(l.length)o[k]=l}return o}
+function fixSet(s,base){const r=Object.assign({},SET_DEFAULTS,isObj(base)?base:{},isObj(s)?s:{});
+  r.methods=Array.isArray(r.methods)?[...new Set(r.methods.filter(m=>typeof m==='string'&&m.trim()).map(m=>m.trim()))]:[];if(!r.methods.length)r.methods=METHODS.slice();
+  if(!r.methods.includes(r.defMethod))r.defMethod=r.methods[0];
+  r.price=fin(r.price,DEFAULT_PRICE);if(r.price<0)r.price=DEFAULT_PRICE;
+  r.backupDays=fin(r.backupDays,7);if(r.lang!=='it'&&r.lang!=='en')r.lang=SET_DEFAULTS.lang;
+  r.name=typeof r.name==='string'?r.name:'';r.vibrate=r.vibrate!==false;r.guard=r.guard!==false;return r}
+function repair(d){
+  d=isObj(d)?d:{};
+  const set=fixSet(d.set);
+  const clients=(Array.isArray(d.clients)?d.clients:[]).filter(c=>isObj(c)&&c.id!=null&&c.id!==''&&typeof c.name==='string')
+    .map(c=>{const x={...c,id:String(c.id),price:fin(c.price,set.price)};if(typeof x.note!=='string')delete x.note;return x});
+  const entries=(Array.isArray(d.entries)?d.entries:[]).filter(e=>isObj(e)&&e.clientId!=null&&isDay(e.day))
+    .map(e=>({...e,id:e.id!=null?String(e.id):uid(),clientId:String(e.clientId),price:fin(e.price,0),ts:fin(e.ts,noon(e.day))}));
+  const payments=(Array.isArray(d.payments)?d.payments:[]).filter(p=>isObj(p)&&p.clientId!=null&&isDay(p.day)&&fin(p.amount,null)!==null)
+    .map(p=>{const amount=fin(p.amount,0),tip=Math.min(Math.max(fin(p.tip,0),0),Math.max(amount,0));
+      return {...p,id:p.id!=null?String(p.id):uid(),clientId:String(p.clientId),amount,tip,ts:fin(p.ts,noon(p.day)),method:typeof p.method==='string'?p.method:set.defMethod}});
+  const planned={};if(isObj(d.planned))for(const k in d.planned)if(isDay(k))planned[k]=typeof d.planned[k]==='string'?d.planned[k]:'';
+  let dayClients=idMap(d.dayClients);
+  if(!isObj(d.dayClients)){dayClients={};entries.forEach(e=>{const l=dayClients[e.day]||(dayClients[e.day]=[]);if(!l.includes(e.clientId))l.push(e.clientId)})}
+  const out={...d,clients,entries,payments,planned,dayClients,dayDone:idMap(d.dayDone),set};
+  if(d.autoOpen!==undefined)out.autoOpen=idMap(d.autoOpen);
+  if(!['auto','light','dark'].includes(out.theme))delete out.theme;
+  if(out.closedTo!==undefined&&!isDay(out.closedTo))delete out.closedTo;
+  if(out.weekendSeen!==undefined&&!isDay(out.weekendSeen))delete out.weekendSeen;
+  if(out.lastBackup!==undefined&&!fin(out.lastBackup,0))delete out.lastBackup;
+  delete out.dayNotes; // day notes removed in 2.0 (old backups that contain them still import fine)
+  return out;
+}
+try{S=repair(S)}catch(e){}
 // 2.0: the new «Tramonto» look starts in orange; colour can still be changed in Settings
 const THEMES=window.THEMES;
 if(!S.look2){S.look2=1;if(S.set.accent==='azzurro')S.set.accent='arancione';if(!S.sample)save()}
 if(!THEMES[S.atmos]){S.atmos=({azzurro:'cielo',verde:'pino',rosa:'rosa'})[S.set.accent]||'tramonto';S.set.accent=THEMES[S.atmos].defaultAccent}
 const cfg=()=>S.set;
 const ACCENTS=window.ACCENTS; /* global: shared with the pre-paint in the head */
-const APP_VERSION='2.2';
+const APP_VERSION='2.2.1';
 let view={folds:{tot:true},tab:'conta',day:today(),range:'day',editing:null,adding:false,confirm:null,importOpen:false,calMonth:today().slice(0,7),calSel:today()};
 
 const clientById=id=>S.clients.find(c=>c.id===id);
@@ -686,9 +771,8 @@ function summarize(list){
 let toastT;function toast(m,undo){const t=document.getElementById('toast');t.textContent=tr(m);t.classList.toggle('has-undo',!!undo);
   if(undo){const u=document.createElement('button');u.type='button';u.textContent=isEN()?'Undo':'Annulla';u.onclick=()=>{t.hidden=true;undo()};t.appendChild(u)}
   t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,undo?4500:1800)}
-function removePack(e){if(!e)return;S.entries=S.entries.filter(x=>x!==e);save();render();toast('Tolto 1 ripiegamento',()=>{S.entries.push(e);save();render()})}
+function removePack(e){if(!e)return;S.entries=S.entries.filter(x=>x!==e);save();render();toast('Tolto 1 ripiegamento',()=>{if(!S.entries.includes(e))S.entries.push(e);save();render()})}
 
-function totalDue(){return S.clients.reduce((a,c)=>a+Math.max(0,balance(c.id).due),0)}
 function dayBar(plain){
   const sum=summarize(entriesOn(view.day));
   const isToday=view.day===today();
@@ -699,7 +783,7 @@ function dayBar(plain){
   </div>`;
   if(plain)return nav;
   return `<div class="dayhead">${nav}<div class="aband" aria-hidden="true"></div>
-  <div class="totals t3"><div><div class="k">Ripiegamenti</div><div class="v">${sum.n}</div></div><div><div class="k">Guadagno</div><div class="v eur">${eur(sum.tot)}</div></div><div><div class="k">Da incassare</div><div class="v due">${eur(totalDue())}</div></div></div></div>
+  <div class="totals t2"><div><div class="k">Ripiegamenti</div><div class="v">${sum.n}</div></div><div><div class="k">Guadagno</div><div class="v eur">${eur(sum.tot)}</div></div></div></div>
   ${!isToday?`<div class="banner">Stai guardando un giorno passato.<button data-act="today">Torna a oggi</button></div>`:''}`;
 }
 
@@ -743,14 +827,11 @@ async function shareBackup(){
 }
 const PREV_KEY=KEY+'.prima-del-ripristino';
 function cleanImport(d){
-  if(!d||!Array.isArray(d.clients)||!Array.isArray(d.entries))throw new Error('bad');
-  const ok=o=>o&&typeof o==='object';
-  const clients=d.clients.filter(c=>ok(c)&&c.id&&typeof c.name==='string').map(c=>({...c,price:isFinite(c.price)?Number(c.price):cfg().price}));
-  const ids=new Set(clients.map(c=>c.id));
-  const entries=d.entries.filter(e=>ok(e)&&ids.has(e.clientId)&&/^\d{4}-\d{2}-\d{2}$/.test(e.day)&&isFinite(e.price)).map(e=>({...e,price:Number(e.price)}));
-  const payments=(Array.isArray(d.payments)?d.payments:[]).filter(p=>ok(p)&&ids.has(p.clientId)&&isFinite(p.amount)&&/^\d{4}-\d{2}-\d{2}$/.test(p.day));
-  const obj=x=>ok(x)&&!Array.isArray(x)?x:{};
-  return {clients,entries,payments,planned:obj(d.planned),dayClients:obj(d.dayClients),dayDone:obj(d.dayDone),set:Object.assign({},SET_DEFAULTS,ok(d.set)?d.set:S.set),theme:d.theme||S.theme,atmos:THEMES[d.atmos]?d.atmos:(S.atmos||'tramonto'),look2:1,saved:d.saved||''};
+  if(!isObj(d)||!Array.isArray(d.clients)||!Array.isArray(d.entries))throw new Error('bad');
+  const r=repair({clients:d.clients,entries:d.entries,payments:d.payments,planned:d.planned,dayClients:d.dayClients,dayDone:d.dayDone,set:isObj(d.set)?d.set:S.set,theme:d.theme||S.theme});
+  const ids=new Set(r.clients.map(c=>c.id));
+  return {clients:r.clients,entries:r.entries.filter(e=>ids.has(e.clientId)),payments:r.payments.filter(p=>ids.has(p.clientId)),planned:r.planned,dayClients:r.dayClients,dayDone:r.dayDone,
+    set:r.set,theme:r.theme,atmos:THEMES[d.atmos]?d.atmos:(S.atmos||'tramonto'),look2:1,saved:typeof d.saved==='string'&&!isNaN(Date.parse(d.saved))?d.saved:''};
 }
 function askImport(d){view.pendingImport=cleanImport(d);view.importOpen=false;view.tab='set';render();const el=document.getElementById('importConfirm');el&&el.scrollIntoView({behavior:'smooth',block:'center'})}
 function applyImport(){
@@ -759,8 +840,13 @@ function applyImport(){
   const {saved,...data}=n;S={...data,lastBackup:Date.now(),weekendSeen:S.weekendSeen};view.pendingImport=null;
   closePast();save();applySkin();render();toast('Backup ripristinato');
 }
-function prevCopy(){try{const r=localStorage.getItem(PREV_KEY);return r?JSON.parse(r):null}catch(e){return null}}
-function undoImport(){const p=prevCopy();if(!p||!p.data)return;S=p.data;try{localStorage.removeItem(PREV_KEY)}catch(e){}closePast();save();applySkin();render();toast('Dati precedenti ripristinati')}
+/* 2.2.1: the copy kept by a restore lasts 7 days; undoing asks first and swaps (the data it replaces becomes the new copy, so nothing is lost) */
+const PREV_DAYS=7;
+function prevCopy(){try{const r=localStorage.getItem(PREV_KEY);if(!r)return null;const p=JSON.parse(r);
+  if(!isObj(p)||!isObj(p.data)||!(Date.now()-fin(p.at,0)<PREV_DAYS*864e5)){localStorage.removeItem(PREV_KEY);return null}return p}catch(e){return null}}
+function undoImport(){const p=prevCopy();view.confirmUndo=false;if(!p){render();return}
+  try{localStorage.setItem(PREV_KEY,JSON.stringify({at:Date.now(),data:S}))}catch(e){}
+  S=repair(p.data);closePast();save();applySkin();render();toast('Dati precedenti ripristinati')}
 function dayIds(d){
   const ids=[...(S.dayClients[d]||[])];
   entriesOn(d).forEach(e=>{if(!ids.includes(e.clientId))ids.push(e.clientId)});
@@ -791,7 +877,7 @@ function checkWeekend(){const sun=sundayBefore(today());if((S.weekendSeen||'')>=
 function searchResults(raw){
   const q=raw.trim().toLowerCase(),active=new Set(dayIds(view.day));
   const list=S.clients.filter(c=>!active.has(c.id)&&(!q||(c.name+' '+(c.note||'')).toLowerCase().includes(q))).sort((a,b)=>a.name.localeCompare(b.name,isEN()?'en':'it'));
-  let html=list.map(c=>`<button class="res" data-act="dayAdd" data-id="${c.id}"><span class="grow"><span data-u>${esc(c.name)}</span>${c.note?`<br><span class="muted small clip1" data-u>${esc(c.note.split('\n')[0])}</span>`:''}</span><span class="muted small">${eur(c.price)}</span></button>`).join('');
+  let html=list.map(c=>`<button class="res" data-act="dayAdd" data-id="${esc(c.id)}"><span class="grow"><span data-u>${esc(c.name)}</span>${c.note?`<br><span class="muted small clip1" data-u>${esc(c.note.split('\n')[0])}</span>`:''}</span><span class="muted small">${eur(c.price)}</span></button>`).join('');
   if(q&&!S.clients.some(c=>c.name.toLowerCase()===q))html+=`<button class="res new" data-act="createFromSearch">+ Nuovo cliente «${esc(raw.trim())}» a ${eur(cfg().price)}</button>`;
   if(!html)html=`<div class="muted small pad-row">${S.clients.length?'Tutti i clienti sono già nella giornata.':'Scrivi un nome per creare il primo cliente.'}</div>`;
   return html;
@@ -801,38 +887,38 @@ function renderConta(){
   const doneSet=new Set(S.dayDone[view.day]||[]),allIds=dayIds(view.day);
   const tiles=allIds.filter(id=>!doneSet.has(id)).map(clientById).map(c=>{
     const mine=day.filter(e=>e.clientId===c.id),n=mine.length;
-    return `<div class="tile-wrap"><button class="tile ${n?'':'zero'}" data-act="plus" data-id="${c.id}" id="tile-${c.id}" aria-label="Aggiungi un ripiegamento per ${esc(c.name)}">
+    return `<div class="tile-wrap"><button class="tile ${n?'':'zero'}" data-act="plus" data-id="${esc(c.id)}" id="tile-${esc(c.id)}" aria-label="Aggiungi un ripiegamento per ${esc(c.name)}">
       <span class="tl"><span class="name" data-u>${esc(c.name)}</span>
       ${c.note?`<span class="cnote clip3" data-u>${esc(c.note)}</span>`:''}
       ${(d=>d>0?`<span class="pill due tdue">Deve ${eur(d)}</span>`:'')(balance(c.id).due)}
 </span>
       <span class="tc"><span class="count">${n}</span><span class="sub">${eur(mine.reduce((s,e)=>s+e.price,0))}</span></span><span class="plus" aria-hidden="true">+</span>
-    </button>${n?`<button class="minus" data-act="minus" data-id="${c.id}" aria-label="Togli l'ultimo ripiegamento di ${esc(c.name)}">−</button>`
-      :`<button class="minus" data-act="dayRemove" data-id="${c.id}" aria-label="Togli ${esc(c.name)} dalla giornata">×</button>`}
-    <button class="minus donebtn" data-act="doneOn" data-id="${c.id}" aria-label="Segna ${esc(c.name)} come finito"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span aria-hidden="true">Finito</span></button></div>`}).join('');
+    </button>${n?`<button class="minus" data-act="minus" data-id="${esc(c.id)}" aria-label="Togli l'ultimo ripiegamento di ${esc(c.name)}">−</button>`
+      :`<button class="minus" data-act="dayRemove" data-id="${esc(c.id)}" aria-label="Togli ${esc(c.name)} dalla giornata">×</button>`}
+    <button class="minus donebtn" data-act="doneOn" data-id="${esc(c.id)}" aria-label="Segna ${esc(c.name)} come finito"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span aria-hidden="true">Finito</span></button></div>`}).join('');
   const fin=allIds.filter(id=>doneSet.has(id)).map(clientById).filter(Boolean);
   const finHtml=fin.length?`<h2>${view.day===today()?'Finiti oggi':'Finiti'} · ${fin.length}</h2><div class="card">${fin.map(c=>{const mine=day.filter(e=>e.clientId===c.id),due=balance(c.id).due;
     return `<div class="row finrow"><span class="grow"><b data-u>${esc(c.name)}</b><br><span class="muted small">${mine.length} ripiegamenti · ${eur(mine.reduce((a,e)=>a+e.price,0))}</span></span>
     ${due>0?`<span class="pill due">Deve ${eur(due)}</span>`:`<span class="pill ok">Pagato</span>`}
-    <button class="btn ghost small" data-act="doneOff" data-id="${c.id}">Riapri</button></div>`}).join('')}</div>`:'';
+    <button class="btn ghost small" data-act="doneOff" data-id="${esc(c.id)}">Riapri</button></div>`}).join('')}</div>`:'';
 
   const chipIds=allIds.filter(id=>!doneSet.has(id)).filter(id=>clientById(id));
-  const chips=`<div class="chips" role="group" aria-label="Vai al cliente">${chipIds.map(id=>{const c=clientById(id),n=day.filter(e=>e.clientId===id).length;
-    return `<button class="chip" id="chip-${id}" data-act="chipGo" data-id="${id}" aria-label="Vai a ${esc(c.name)}"><span class="ini">${esc(c.name.trim().charAt(0).toUpperCase())}</span><span class="cc">${n}</span></button>`}).join('')}
-    <button class="chip add" data-act="pickOpen">+ Aggiungi</button></div>`;
+  const chips=`<div class="chips" role="group" aria-label="Vai al cliente"><button class="chip add" data-act="pickOpen">+ Aggiungi</button>${chipIds.map(id=>{const c=clientById(id),n=day.filter(e=>e.clientId===id).length;
+    return `<button class="chip" id="chip-${esc(id)}" data-act="chipGo" data-id="${esc(id)}" aria-label="Vai a ${esc(c.name)}"><span class="ini">${esc(c.name.trim().charAt(0).toUpperCase())}</span><span class="cc">${n}</span></button>`}).join('')}
+    </div>`;
   return `${dayBar()}${weekStrip()}
-  ${chipIds.length>2&&!view.pickOpen?chips:''}
-  ${view.weekNote?`<div class="banner"><span>Lo scorso weekend è chiuso per intero: ${view.weekNote} weekend di fila.</span><button data-act="weekOk">OK</button></div>`:''}
+  ${chipIds.length>3&&!view.pickOpen?chips:''}
+  ${view.weekNote?`<div class="banner wk"><span class="fest week mini" aria-hidden="true"></span><span class="wkt"><span class="muted small">Lo scorso weekend</span><b>Chiuso intero · ${view.weekNote} di fila</b></span><button data-act="weekOk">OK</button></div>`:''}
   ${S.sample?`<div class="banner">Questi sono dati di esempio.<button data-act="clearSample">Cancella e inizia</button></div>`:''}
   ${backupDue()?`<div class="banner">${S.lastBackup?'Ultimo backup '+Math.floor((Date.now()-S.lastBackup)/864e5)+' giorni fa.':'Non hai ancora fatto un backup dei dati.'}<button data-act="shareBackup">Invia backup</button></div>`:''}
   ${view.pickOpen?`<div class="card picker">
     <div class="pick-h"><input type="search" id="search" value="${esc(view.pickQ||'')}" placeholder="Filtra per nome o nota…" autocomplete="off" aria-label="Filtra clienti" enterkeyhint="done">
       <button class="btn ghost" data-act="pickClose">Fatto</button></div>
     <div class="results" id="results">${searchResults(view.pickQ||'')}</div>
-  </div>`:chipIds.length>2?'':`<button class="pickbtn" data-act="pickOpen"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Aggiungi cliente alla giornata</button>`}
+  </div>`:chipIds.length>3||(!chipIds.length&&fin.length)?'':`<button class="pickbtn" data-act="pickOpen"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Aggiungi cliente alla giornata</button>`}
   ${tiles?`<div class="tiles">${tiles}</div>`
    :fin.length?(()=>{const live=view.day===today()&&liveWeekend();if(live&&S.weekendSeen!==today()){S.weekendSeen=today();save()}
-     return `<div class="empty party">${view.day===today()?`<div class="fest${live?' week':''}" aria-hidden="true"></div>`:''}${view.day===today()?'Tutti i clienti di oggi hanno finito.':'Tutti i clienti di questa giornata hanno finito.'}${live?`<span class="weekline">Weekend chiuso intero: ${weekStreak(today())} weekend di fila</span>`:''}</div>`})():`<div class="empty">Nessun cliente in questa giornata.<br>Tocca «Aggiungi cliente alla giornata» e scegli a chi stai piegando.</div>`}${finHtml}${dayLog(day)}`;
+     return `<div class="empty party">${view.day===today()?`<div class="fest${live?' week':''}" aria-hidden="true"></div>`:''}${view.day===today()?'Tutti i clienti di oggi hanno finito.':'Tutti i clienti di questa giornata hanno finito.'}${live?`<span class="weekline">Weekend chiuso intero: ${weekStreak(today())} weekend di fila</span>`:''}${view.pickOpen?'':`<button class="linkbtn" data-act="pickOpen">+ Aggiungi cliente</button>`}</div>`})():`<div class="empty">Nessun cliente in questa giornata.<br>Tocca «Aggiungi cliente alla giornata» e scegli a chi stai piegando.</div>`}${finHtml}${dayLog(day)}`;
 }
 // Week strip: 7 days around the selected one, bar height = packs that day; tap to open the day.
 function weekStrip(){
@@ -858,7 +944,7 @@ function dayLog(day){
   const rows=shown.map(e=>{const c=clientById(e.clientId);
     return `<div class="row logrow"><span class="num muted lt">${logTime(e)}</span><span class="grow"${c?' data-u':''}>${esc(c?c.name:'Cliente eliminato')}</span>
     <span class="num lp">+${eur(e.price)}</span>
-    <button class="minus x-ghost inline" data-act="logDel" data-id="${e.id}" aria-label="Elimina ripiegamento delle ${logTime(e)}">×</button></div>`}).join('');
+    <button class="minus x-ghost inline" data-act="logDel" data-id="${esc(e.id)}" aria-label="Elimina ripiegamento delle ${logTime(e)}">×</button></div>`}).join('');
   const more=all.length>LOG_MAX?`<button class="row logmore" data-act="logAll">${view.logAll?'Mostra meno':`Mostra tutti (${all.length})`}</button>`:'';
   return `<h2>Registro del giorno · ${all.length}</h2><div class="card log">${rows}${more}</div>`;
 }
@@ -890,9 +976,9 @@ function rankDetail(r,i,kind,inline){
     if(!p)trend=`<span class="up">▲ nuovo rispetto a ${pl}</span>`;
     else{const pct=Math.round((r.tot-p.tot)/p.tot*100);trend=pct>0?`<span class="up">▲ +${pct}% rispetto a ${pl}</span>`:pct<0?`<span class="dn">▼ ${pct}% rispetto a ${pl}</span>`:`<span class="muted small">= come ${pl}</span>`}}
   const due=Math.max(0,balance(r.id).due),days=r.days.size,c=clientById(r.id);
-  return `<div class="rdet" id="rdet-${r.id}">
+  return `<div class="rdet" id="rdet-${esc(r.id)}">
     ${inline?(trend?`<div>${trend}</div>`:''):`<div class="dh"><span class="rk r${i<3?i+1:''}">${i+1}</span><div class="g"><div class="nm" data-u>${esc(r.name)}</div>${trend}</div><div class="eur">${eur(r.tot)}</div>
-      <button class="minus inline" data-act="rankSel" data-id="${r.id}" aria-label="Chiudi dettaglio">×</button></div>`}
+      <button class="minus inline" data-act="rankSel" data-id="${esc(r.id)}" aria-label="Chiudi dettaglio">×</button></div>`}
     <div class="st">
       <div><b>${r.n}</b><span>Ripieg.</span></div>
       <div><b>${days}</b><span>Giorni</span></div>
@@ -906,19 +992,19 @@ function rankDetail(r,i,kind,inline){
 function rankSection(){
   const kind=view.rankKind||'month',per=rankPeriod(kind,0),list=rankStats(per.key);
   const segs=[['month','Mese'],['year','Anno'],['all','Tutto']].map(([k,l])=>`<button data-act="rankKind" data-v="${k}" aria-pressed="${kind===k}">${l}</button>`).join('');
-  const head=`<h2>Classifica clienti</h2><div class="seg">${segs}</div>`;
+  const head=`<h2>Classifica clienti</h2><div class="seg fill">${segs}</div>`;
   if(!list.length)return head+`<div class="empty">Nessun ripiegamento ${kind==='all'?'segnato':'in '+per.label}.</div>`;
   const total=list.reduce((a,r)=>a+r.tot,0),sel=view.rankSel;
   const med=['gold','silver','bronze'],h=[96,68,48];
   const pc=i=>{const r=list[i];if(!r)return `<div class="pc"></div>`;
-    return `<button class="pc ${sel===r.id?'sel':''}" data-act="rankSel" data-id="${r.id}" aria-label="Dettagli di ${esc(r.name)}">
+    return `<button class="pc ${sel===r.id?'sel':''}" data-act="rankSel" data-id="${esc(r.id)}" aria-label="Dettagli di ${esc(r.name)}">
       <span class="av m-${med[i]}">${esc(r.name.trim().charAt(0).toUpperCase())}</span>
       <span class="nm" data-u>${esc(r.name)}</span><span class="eur">${eur(r.tot)}</span>
       <span class="blk m-${med[i]}" style="height:${h[i]}px">${i+1}</span></button>`};
   const podium=`<div class="card"><div class="pod">${pc(1)}${pc(0)}${pc(2)}</div></div>`;
   const topDet=list.slice(0,3).findIndex(r=>r.id===sel);
   const rest=list.slice(3).map((r,j)=>{const i=j+3;
-    return `<button class="row rrow ${sel===r.id?'sel':''}" data-act="rankSel" data-id="${r.id}"><span class="rk">${i+1}</span><span class="grow"><b data-u>${esc(r.name)}</b><br><span class="muted small">${r.n} ripiegamenti</span></span><span class="eur">${eur(r.tot)}</span></button>${sel===r.id?rankDetail(r,i,kind,true):''}`}).join('');
+    return `<button class="row rrow ${sel===r.id?'sel':''}" data-act="rankSel" data-id="${esc(r.id)}"><span class="rk">${i+1}</span><span class="grow"><b data-u>${esc(r.name)}</b><br><span class="muted small">${r.n} ripiegamenti</span></span><span class="eur">${eur(r.tot)}</span></button>${sel===r.id?rankDetail(r,i,kind,true):''}`}).join('');
   return `${head}${podium}${topDet>=0?`<div class="card">${rankDetail(list[topDet],topDet,kind)}</div>`:''}
   <div class="card">${rest}<div class="row total"><span class="grow">Totale ${kind==='all'?'':per.label} · ${list.reduce((a,r)=>a+r.n,0)} ripiegamenti</span><span class="num">${eur(total)}</span></div></div>
   <p class="muted small hint">Tocca un cliente per vedere i dettagli.</p>`;
@@ -963,7 +1049,7 @@ function renderRiep(){
   const list=S.entries.filter(inRange);
   const sum=summarize(list);
   const R=[['day','Giornata'],['week','Settimana'],['month','Mese'],['all','Tutto']];
-  const seg=`<div class="seg">${R.map(([k,l])=>`<button data-act="range" data-r="${k}" aria-pressed="${view.range===k}">${l}</button>`).join('')}</div>`;
+  const seg=`<div class="seg fill">${R.map(([k,l])=>`<button data-act="range" data-r="${k}" aria-pressed="${view.range===k}">${l}</button>`).join('')}</div>`;
   const table=sum.n?`<div class="card">${sum.rows.map(r=>`<div class="row"><span class="grow" data-u>${esc(r.name)}</span><span class="num muted">${r.n} ×</span><span class="num amt">${eur(r.tot)}</span></div>`).join('')}
     <div class="row total"><span class="grow">Totale · ${sum.n} ripiegamenti</span><span class="num">${eur(sum.tot)}</span></div></div>
     <div class="actions"><button class="btn" data-act="copySum">Copia riepilogo</button></div>`
@@ -973,8 +1059,8 @@ function renderRiep(){
     const items=[...list].sort((a,b)=>b.ts-a.ts).map(e=>{
       const c=clientById(e.clientId);const t=new Date(e.ts);
       return `<div class="row"><span class="num muted small">${pad(t.getHours())}:${pad(t.getMinutes())}</span><span class="grow"${c?' data-u':''}>${esc(c?c.name:'Cliente eliminato')}</span>
-      <input type="text" inputmode="decimal" class="price-in" id="p-${e.id}" data-price="${e.id}" value="${e.price}" aria-label="Prezzo">
-      <button class="minus inline" data-act="delEntry" data-id="${e.id}" aria-label="Elimina">×</button></div>`}).join('');
+      <input type="text" inputmode="decimal" class="price-in" id="p-${esc(e.id)}" data-price="${esc(e.id)}" value="${e.price}" aria-label="Prezzo">
+      <button class="minus inline" data-act="delEntry" data-id="${esc(e.id)}" aria-label="Elimina">×</button></div>`}).join('');
     const open=!!view.detailOpen;
     detail=`<button class="fold" data-act="toggleDetail" aria-expanded="${open}"><span class="grow"><span class="fold-t">Dettaglio giornata</span><br><span class="muted small">${list.length} ripiegamenti · orari e prezzi singoli</span></span><svg class="chev" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
     ${open?`<p class="muted small hint">Per un caso particolare cambia il prezzo del singolo ripiegamento.</p><div class="card">${items}</div>`:''}`;
@@ -990,26 +1076,32 @@ function cliLedger(c){
   const pill=b.due>0?`<span class="pill due">Deve ${eur(b.due)}</span>`:b.due<0?`<span class="pill cred">Anticipo ${eur(-b.due)}</span>`:`<span class="pill ok">In pari</span>`;
   return `<div class="ledger"><span class="muted small">${n===1?'1 ripiegamento':n+' ripiegamenti'}${n?' · media '+eur(avg):''}</span>${pill}</div>`;
 }
-function renderCli(){
-  const rows=S.clients.map(c=>{
+/* 2.2.1: «+ Nuovo cliente» at the top and a filter once the list is long */
+function cliRows(){
+  const q=(view.cliQ||'').trim().toLowerCase();
+  const list=S.clients.filter(c=>!q||c.id===view.editCli||c.id===view.confirm||(c.name+' '+(c.note||'')).toLowerCase().includes(q));
+  if(!list.length)return `<div class="pad-row muted small">Nessun cliente trovato.</div>`;
+  return list.map(c=>{
     if(view.confirm===c.id){
       const n=S.entries.filter(e=>e.clientId===c.id).length;
       return `<div class="row wrap"><span class="grow">Eliminare <b data-u>${esc(c.name)}</b>${n?` e i suoi ${n} ripiegamenti`:''}?</span>
-      <div class="actions"><button class="btn danger" data-act="delCli" data-id="${c.id}">Elimina</button><button class="btn ghost" data-act="cancelDel">Annulla</button></div></div>`}
+      <div class="actions"><button class="btn danger" data-act="delCli" data-id="${esc(c.id)}">Elimina</button><button class="btn ghost" data-act="cancelDel">Annulla</button></div></div>`}
     if(view.editCli!==c.id){
-      return `<div class="crow"><button class="crow-btn" data-act="editCli" data-id="${c.id}" aria-label="Modifica ${esc(c.name)}"><span class="grow"><span class="nm" data-u>${esc(c.name)}</span>
+      return `<div class="crow"><button class="crow-btn" data-act="editCli" data-id="${esc(c.id)}" aria-label="Modifica ${esc(c.name)}"><span class="grow"><span class="nm" data-u>${esc(c.name)}</span>
       ${c.note?`<span class="muted small clip1" data-u>${esc(c.note)}</span>`:''}${cliLedger(c)}</span>
       <span class="pr">${eur(c.price)}</span><svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>`}
-    return `<div class="crow open"><div class="row end"><label class="f grow">Nome<input type="text" id="n-${c.id}" data-name="${c.id}" value="${esc(c.name)}"></label>
-      <label class="f">Prezzo<span class="eurin"><input type="text" inputmode="decimal" class="price-in" id="cp-${c.id}" data-cprice="${c.id}" value="${c.price}"><span aria-hidden="true">€</span></span></label></div>
+    return `<div class="crow open"><div class="row end"><label class="f grow">Nome<input type="text" id="n-${esc(c.id)}" data-name="${esc(c.id)}" value="${esc(c.name)}"></label>
+      <label class="f">Prezzo<span class="eurin"><input type="text" inputmode="decimal" class="price-in" id="cp-${esc(c.id)}" data-cprice="${esc(c.id)}" value="${c.price}"><span aria-hidden="true">€</span></span></label></div>
       ${cliLedger(c)}
-      <div class="inset"><textarea class="note-in" id="cn-${c.id}" data-cnote="${c.id}" rows="2" placeholder="Note fisse: vela, preferenze, accordi…">${esc(c.note||'')}</textarea>
-      <div class="actions mt-1"><button class="btn primary" data-act="editCli" data-id="">Fatto</button><button class="btn" data-act="payFrom" data-id="${c.id}">+ Pagamento o anticipo</button><button class="btn ghost danger push" data-act="askDel" data-id="${c.id}">Elimina</button></div></div></div>`}).join('');
-  return `<h2>Clienti e prezzo standard</h2>
+      <div class="inset"><textarea class="note-in" id="cn-${esc(c.id)}" data-cnote="${esc(c.id)}" rows="2" placeholder="Note fisse: vela, preferenze, accordi…">${esc(c.note||'')}</textarea>
+      <div class="actions mt-1"><button class="btn primary" data-act="editCli" data-id="">Fatto</button><button class="btn" data-act="payFrom" data-id="${esc(c.id)}">+ Pagamento o anticipo</button><button class="btn ghost danger push" data-act="askDel" data-id="${esc(c.id)}">Elimina</button></div></div></div>`}).join('');
+}
+function renderCli(){
+  return `<div class="hrow"><h2>Clienti</h2>${view.adding?'':`<button class="btn small ${view.editCli?'':'primary'}" data-act="addOpen">+ Nuovo cliente</button>`}</div>
   <p class="muted small hint">Tocca un cliente per cambiare nome, prezzo o note. Il prezzo vale per i nuovi ripiegamenti.</p>
   ${view.adding?addForm():''}
-  ${S.clients.length?`<div class="card">${rows}</div>`:`<div class="empty">Nessun cliente.</div>`}
-  <div class="actions"><button class="btn ${view.editCli||view.adding?'':'primary'}" data-act="addOpen">+ Nuovo cliente</button></div>
+  ${S.clients.length>5?`<input type="search" id="cliSearch" class="cli-q" value="${esc(view.cliQ||'')}" placeholder="Cerca cliente" aria-label="Cerca cliente" autocomplete="off" enterkeyhint="done">`:''}
+  ${S.clients.length?`<div class="card" id="cliList">${cliRows()}</div>`:`<div class="empty">Nessun cliente.</div>`}
   <p class="muted small hint">Backup, prezzo per i nuovi clienti e metodi di pagamento sono nelle Impostazioni (ingranaggio in alto).</p>`;
 }
 
@@ -1025,7 +1117,7 @@ function icsText(keys){
   const ev=keys.map(k=>['BEGIN:VEVENT','UID:packing-'+k+'@packing','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+compact(k),'DTEND;VALUE=DATE:'+compact(nextDay(k)),'SUMMARY:'+(isEN()?'Parachute packing':'Ripiegamenti')+(S.planned[k]?' - '+S.planned[k].replace(/[,;\n]/g,' '):''),'END:VEVENT'].join('\r\n'));
   return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Packing//IT',...ev,'END:VCALENDAR'].join('\r\n');
 }
-function seg(act,opts,cur){return `<div class="seg">${opts.map(([v,l])=>`<button data-act="${act}" data-v="${v}" aria-pressed="${String(cur)===String(v)}">${l}</button>`).join('')}</div>`}
+function seg(act,opts,cur,cls){return `<div class="seg${cls?' '+cls:''}">${opts.map(([v,l])=>`<button data-act="${act}" data-v="${v}" aria-pressed="${String(cur)===String(v)}">${l}</button>`).join('')}</div>`}
 function toggleRow(k,title,sub){return `<label class="switch"><span><b>${title}</b><br><span class="muted small">${sub}</span></span><input type="checkbox" id="set-${k}" data-toggle="${k}" ${cfg()[k]?'checked':''}></label>`}
 function renderSet(){
   const c=cfg();
@@ -1035,7 +1127,7 @@ function renderSet(){
   return `<h2 class="first">Impostazioni</h2>
 
   <h2>Lingua / Language</h2>
-  ${seg('setLang',[['it','Italiano'],['en','English']],c.lang||'it')}
+  ${seg('setLang',[['it','Italiano'],['en','English']],c.lang||'it','fill')}
 
   <h2>Il tuo profilo</h2>
   <div class="card"><div class="form">
@@ -1059,7 +1151,7 @@ function renderSet(){
   <h2>Aspetto</h2>
   <div class="card"><div class="form">
     <span class="f">Atmosfera</span>${seg('setAtmos',Object.entries(THEMES).map(([k,t])=>[k,t.label]),S.atmos||'tramonto')}
-    <span class="f">Tema</span>${seg('setTheme',[['auto','Automatico'],['light','Chiaro'],['dark','Scuro']],S.theme||'auto')}
+    <span class="f">Tema</span>${seg('setTheme',[['auto','Automatico'],['light','Chiaro'],['dark','Scuro']],S.theme||'auto','fill')}
   </div></div>
 
   <h2>Contatore</h2>
@@ -1084,7 +1176,11 @@ function renderSet(){
     <span class="small">${dt?`Backup del ${dt} · `:''}${n.clients.length} clienti · ${n.entries.length} ripiegamenti · ${n.payments.length} pagamenti</span>
     <span class="muted small">I dati attuali verranno sostituiti. Ne tengo una copia, così puoi annullare il ripristino.</span>
     <div class="actions"><button class="btn primary" data-act="importYes">Ripristina</button><button class="btn ghost" data-act="importNo">Annulla</button></div></div></div>`})():''}
-  ${(()=>{const p=prevCopy();return p&&p.data?`<div class="actions"><button class="btn ghost" data-act="undoImport">Annulla l'ultimo ripristino (dati del ${fmtDay(dayKey(new Date(p.at)))})</button></div>`:''})()}
+  ${(()=>{const p=prevCopy();if(!p)return '';const dt=fmtDay(dayKey(new Date(p.at)));
+    return view.confirmUndo?`<div class="card warn"><div class="form"><b>Tornare ai dati del ${dt}?</b>
+    <span class="muted small">I dati di adesso vengono messi da parte: se cambi idea, li riprendi con lo stesso tasto.</span>
+    <div class="actions"><button class="btn primary" data-act="undoImport">Conferma</button><button class="btn ghost" data-act="undoNo">Annulla</button></div></div></div>`
+    :`<div class="actions"><button class="btn ghost" data-act="undoAsk">Annulla l'ultimo ripristino (dati del ${dt})</button></div>`})()}
   <h2>Dati</h2>
   ${view.confirmWipe?`<div class="card"><div class="form"><b class="c-danger">Cancellare tutti i clienti, ripiegamenti, pagamenti e note?</b>
     <span class="muted small">Non si può annullare. Le impostazioni restano. Fai prima un backup se vuoi conservarli.</span>
@@ -1107,7 +1203,7 @@ function renderCal(){
   const monthName=first.toLocaleDateString(LOC(),{month:'long',year:'numeric'});
   return `<div class="calhead"><button class="navbtn" data-act="calPrev" aria-label="Mese precedente">‹</button><div class="m">${monthName}</div><button class="navbtn" data-act="calNext" aria-label="Mese successivo">›</button></div>
   <div class="cal">${cells}</div>
-  <div class="legend"><span><i class="sw"></i>Giorno di lavoro segnato</span></div>
+  <div class="legend"><span><i class="sw"></i>Giorno di lavoro segnato</span><span><b class="lgn">12</b>Ripiegamenti del giorno</span><span><svg class="lgs" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M6 0 7.2 4.8 12 6 7.2 7.2 6 12 4.8 7.2 0 6 4.8 4.8Z" fill="var(--accent)"/></svg>Weekend chiuso intero</span></div>
   <div class="muted small">${(()=>{const n=Object.values(counts).reduce((a,b)=>a+b,0);return n?`In ${monthName}: <b class="c-fg">${n} ${n===1?'ripiegamento':'ripiegamenti'}</b> in ${Object.keys(counts).length===1?'1 giorno':Object.keys(counts).length+' giorni'}`:`In ${monthName} non hai ancora segnato ripiegamenti.`})()}</div>
   <div class="card">
     <label class="switch"><span><b>${fmtDay(k)}</b><br><span class="muted small">${n?n+' ripiegamenti segnati':'Nessun ripiegamento segnato'}</span></span>
@@ -1134,7 +1230,7 @@ function tipsSection(){
   const mm=tipsSum(p=>p.day.startsWith(m)),yy=tipsSum(p=>p.day.startsWith(y)),all=tipsSum(()=>true);
   const by={};S.payments.forEach(p=>{if(p.tip&&clientById(p.clientId))by[p.clientId]=(by[p.clientId]||0)+p.tip});
   const top=Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,3);
-  const opts=[...S.clients].sort((a,b)=>a.name.localeCompare(b.name,isEN()?'en':'it')).map(c=>`<option value="${c.id}" data-u>${esc(c.name)}</option>`).join('');
+  const opts=[...S.clients].sort((a,b)=>a.name.localeCompare(b.name,isEN()?'en':'it')).map(c=>`<option value="${esc(c.id)}" data-u>${esc(c.name)}</option>`).join('');
   const form=view.tipOpen?`<div class="form bt">
       <div class="two"><label class="f">Cliente<select id="tipClient"><option value="">Scegli…</option>${opts}</select></label>
       <label class="f">Mancia €<input type="text" inputmode="decimal" id="tipAmount"></label></div>
@@ -1158,22 +1254,22 @@ function renderPag(){
   const payRow=({c,owed,paid,due})=>{
     const pill=due>0?`<span class="pill due">Deve ${eur(due)}</span>`:due<0?`<span class="pill cred">Anticipo ${eur(-due)}</span>`:`<span class="pill ok">In pari</span>`;
     const open=view.payFor===c.id;
-    return `<div><div class="row payrow"><span class="grow"><span data-u>${esc(c.name)}</span><br><span class="muted small">Lavoro ${eur(owed)} · Pagato ${eur(paid)}</span></span><span class="payact">${pill}${open?'':`<button class="btn small" data-act="payOpen" data-id="${c.id}">+ Pagamento</button>`}</span></div>
+    return `<div><div class="row payrow"><span class="pn" data-u>${esc(c.name)}</span>${pill}<span class="muted small pd"><span>Lavoro ${eur(owed)}</span><span>Pagato ${eur(paid)}</span></span>${open?'':`<button class="btn small" data-act="payOpen" data-id="${esc(c.id)}">+ Pagamento</button>`}</div>
     ${open?`<div class="paybox">
       <div class="two"><label class="f">Importo ricevuto €<input type="text" inputmode="decimal" id="payAmount" data-due="${due>0?due:'adv'}" value="${due>0?due:''}"></label>
       <label class="f">di cui mancia €<input type="text" inputmode="decimal" id="payTip" value="0"></label></div>
       <span class="muted small" id="payHint">${due>0?`Se ricevi più di ${eur(due)}, la differenza va nelle mance. Se era un anticipo, metti 0.`:'Non deve niente: l\'importo resta come anticipo e si scala dai prossimi ripiegamenti.'}</span>
-      <div class="seg">${cfg().methods.map(m=>`<button data-act="payMethod" data-m="${m}" aria-pressed="${view.payMethod===m}">${esc(tm(m))}</button>`).join('')}</div>
-      <div class="actions"><button class="btn primary" data-act="payDo" data-id="${c.id}">${due>0?'Registra pagamento':'Registra anticipo'}</button><button class="btn ghost" data-act="payClose">Annulla</button></div>
+      <div class="seg">${cfg().methods.map(m=>`<button data-act="payMethod" data-m="${esc(m)}" aria-pressed="${view.payMethod===m}">${esc(tm(m))}</button>`).join('')}</div>
+      <div class="actions"><button class="btn primary" data-act="payDo" data-id="${esc(c.id)}">${due>0?'Registra pagamento':'Registra anticipo'}</button><button class="btn ghost" data-act="payClose">Annulla</button></div>
     </div>`:''}</div>`};
   const sep='<div class="bt"></div>';
   const rows=list.map(payRow).join(sep);
   const otherRows=others.map(payRow).join(sep);
   const hist=[...S.payments].sort((a,b)=>b.ts-a.ts).slice(0,30).map(p=>{const c=clientById(p.clientId);
     return `<div class="row"><span class="grow"><span${c?' data-u':''}>${esc(c?c.name:'Cliente eliminato')}</span><br><span class="muted small">${fmtDay(p.day)} · ${esc(tm(p.method))}${p.tip?` · <span class="tipc">${p.tip===p.amount?'mancia':'di cui mancia '+eur(p.tip)}</span>`:''}</span></span><span class="num">${eur(p.amount)}</span>
-    <button class="minus inline" data-act="delPay" data-id="${p.id}" aria-label="Elimina pagamento">×</button></div>`}).join('');
+    <button class="minus inline" data-act="delPay" data-id="${esc(p.id)}" aria-label="Elimina pagamento">×</button></div>`}).join('');
   return `<div class="totals"><div><div class="k">Da incassare</div><div class="v due">${eur(totDue)}</div></div><div><div class="k">In debito</div><div class="v">${debtors}</div></div></div>
-  <h2>Lista nera</h2>
+  <h2>Clienti in debito</h2>
   <p class="muted small hint">Il saldo considera tutti i ripiegamenti segnati meno i pagamenti ricevuti.</p>
   ${list.length?`<div class="card">${rows}</div>`:`<div class="empty">Nessuno ti deve soldi. Tutti i clienti sono in pari.</div>`}
   ${others.length?fold('others','Clienti in pari o in anticipo',`${others.length} ${others.length===1?'cliente':'clienti'} · qui registri un anticipo`,`<div class="card">${otherRows}</div>`):''}
@@ -1185,7 +1281,12 @@ function renderPag(){
   ${fold('hist','Ultimi pagamenti',S.payments.length?`${S.payments.length} ${S.payments.length===1?'pagamento':'pagamenti'} · ${eur(S.payments.reduce((a,p)=>a+p.amount,0))} incassati in totale`:'',hist?`<div class="card">${hist}</div>${S.payments.length>30?`<p class="muted small hint">Mostrati gli ultimi 30.</p>`:''}`:`<div class="empty">Nessun pagamento registrato.</div>`)}`;
 }
 
-function render(){
+/* 2.2.1: if a screen fails, show a way out instead of a blank page (the data is not touched) */
+function render(){try{renderMain()}catch(e){try{console.error(e)}catch(x){}
+  document.getElementById('app').innerHTML=`<div class="card warn"><div class="form"><b>Questa pagina non si apre: qualcosa non va nei dati salvati.</b>
+  <span class="small">I dati non sono stati cancellati. Per sicurezza invia subito un backup; poi puoi ripristinarne uno dalle Impostazioni (ingranaggio in alto).</span>
+  <div class="actions"><button class="btn primary" data-act="shareBackup">Invia backup</button></div></div></div>`;translateDom()}}
+function renderMain(){
   const app=document.getElementById('app');
   document.body.dataset.tab=view.tab;
   if(view.tab==='riep'){view.tab='pag';view.folds.tot=true}
@@ -1218,7 +1319,7 @@ function summaryText(){
 
 document.addEventListener('click',ev=>{
   if(ev.target.closest('#setBtn')){view.tab='set';view.adding=false;view.confirm=null;view.confirmWipe=false;view.confirmPrice=false;render();window.scrollTo(0,0);return}
-  const tab=ev.target.closest('.tabs button');if(tab){const tt=document.getElementById('toast');if(tt)tt.hidden=true;view.pickOpen=false;view.tab=tab.dataset.tab;view.adding=false;view.confirm=null;view.editCli=null;render();window.scrollTo(0,0);return}
+  const tab=ev.target.closest('.tabs button');if(tab){const tt=document.getElementById('toast');if(tt)tt.hidden=true;view.pickOpen=false;view.cliQ='';view.tab=tab.dataset.tab;view.adding=false;view.confirm=null;view.editCli=null;render();window.scrollTo(0,0);return}
   const b=ev.target.closest('[data-act]');if(!b)return;
   const a=b.dataset.act,id=b.dataset.id;
   switch(a){
@@ -1244,7 +1345,7 @@ document.addEventListener('click',ev=>{
     case 'addClose':view.adding=false;render();break;
     case 'range':view.range=b.dataset.r;render();break;
     case 'copySum':copy(summaryText(),'Riepilogo copiato');break;
-    case 'delEntry':S.entries=S.entries.filter(e=>e.id!==id);save();render();break;
+    case 'delEntry':removePack(S.entries.find(e=>e.id===id));break;
     case 'logDel':removePack(S.entries.find(e=>e.id===id));break;
     case 'logAll':view.logAll=!view.logAll;render();break;
     case 'editCli':view.editCli=id||null;view.confirm=null;render();break;
@@ -1301,7 +1402,8 @@ document.addEventListener('click',ev=>{
     case 'tipDo':{const cid=document.getElementById('tipClient').value,v=num(document.getElementById('tipAmount').value);
       if(!cid){toast('Scegli il cliente');break}if(isNaN(v)||v<=0){toast('Inserisci un importo');break}
       S.payments.push({id:uid(),clientId:cid,day:today(),ts:Date.now(),amount:v,tip:v,method:view.payMethod||cfg().defMethod});view.tipOpen=false;save();render();toast('Mancia registrata: '+eur(v));break}
-    case 'delPay':S.payments=S.payments.filter(p=>p.id!==id);save();render();break;
+    case 'delPay':{const p=S.payments.find(x=>x.id===id);if(!p)break;S.payments=S.payments.filter(x=>x!==p);save();render();
+      toast('Pagamento eliminato',()=>{if(!S.payments.includes(p))S.payments.push(p);save();render()});break}
     case 'calPick':view.calSel=b.dataset.k;render();break;
     case 'calGo':view.day=view.calSel;view.tab='conta';render();break;
     case 'icsAll':{const keys=Object.keys(S.planned).filter(x=>x>=today()).sort();
@@ -1312,13 +1414,16 @@ document.addEventListener('click',ev=>{
     case 'importDo':{try{askImport(JSON.parse(document.getElementById('importBox').value))}catch(e){toast('Testo non valido: incolla il backup completo')}break}
     case 'importYes':applyImport();break;
     case 'importNo':view.pendingImport=null;render();break;
+    case 'undoAsk':view.confirmUndo=true;render();break;
+    case 'undoNo':view.confirmUndo=false;render();break;
     case 'undoImport':undoImport();break;
   }
 });
 document.addEventListener('input',ev=>{if(ev.target.id==='search')openResults();
+  if(ev.target.id==='cliSearch'){view.cliQ=ev.target.value;const l=document.getElementById('cliList');if(l){l.innerHTML=cliRows();translateDom(l)}}
   if(ev.target.id==='payAmount'&&ev.target.dataset.due!=='adv'){const v=num(ev.target.value),due=num(ev.target.dataset.due)||0,t=document.getElementById('payTip');
     if(t&&!isNaN(v)){const x=Math.max(0,Math.round((v-Math.max(due,0))*100)/100);t.value=isEN()?String(x):String(x).replace('.',',')}}});
-document.addEventListener('keydown',ev=>{if(ev.target.id==='search'&&ev.key==='Enter'){ev.target.blur()}});
+document.addEventListener('keydown',ev=>{if((ev.target.id==='search'||ev.target.id==='cliSearch')&&ev.key==='Enter'){ev.target.blur()}});
 document.addEventListener('submit',ev=>{
   if(ev.target.id==='methodForm'){ev.preventDefault();const v=document.getElementById('newMethod').value.trim();
     if(!v)return;if(S.set.methods.some(m=>m.toLowerCase()===v.toLowerCase())){toast(v+' c\'è già');return}
@@ -1354,10 +1459,11 @@ try{if(navigator.serviceWorker){
   navigator.serviceWorker.ready.then(r=>{const w=navigator.serviceWorker.controller||r.active;w&&w.postMessage('packing-check')}).catch(()=>{});
 }}catch(e){}
 document.addEventListener('click',e=>{if(e.target.closest('#updBtn'))location.reload()});
+(function(){const d=document.getElementById('deco');if(!d)return;let q=0;const f=()=>{q=0;d.style.setProperty('--sy',Math.min(Math.max(window.scrollY||0,0),300)+'px')};
+  addEventListener('scroll',()=>{if(!q){q=1;requestAnimationFrame(f)}},{passive:true});f()})();
 document.documentElement.lang=cfg().lang||'it';
-closePast();
-checkWeekend();
-applySkin();
+try{closePast();checkWeekend()}catch(e){}
+try{applySkin()}catch(e){}
 render();
 (function(){var r=document.documentElement,done=false;function show(){if(done)return;done=true;fitNumbers();requestAnimationFrame(function(){r.classList.remove('boot')})}
   try{document.fonts.ready.then(show)}catch(e){show()}setTimeout(show,700)})();
