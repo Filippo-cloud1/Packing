@@ -23,31 +23,23 @@
 @font-face{font-family:"Space Grotesk";font-style:normal;font-weight:300 700;font-display:block;src:url(fonts/space-grotesk.woff2) format("woff2")}
 </style>
 <script>
-/* The five atmospheres: palettes, default accent and personality (radii, motion, shadows).
+/* The five atmospheres: palettes and personality (radii, motion, shadows).
    Global on purpose: the pre-paint below and the app script at the bottom both read these.
    Base palettes are the WCAG AA-verified ones of 2.0 (tramonto light --line follows the 2.1 value). */
-var ACCENTS={
-  azzurro:{label:'Azzurro',d:'#2cc0e8',l:'#086e94',inkD:'#03202c',inkL:'#ffffff'},
-  verde:{label:'Verde',d:'#4fd49a',l:'#13744e',inkD:'#04241a',inkL:'#ffffff'},
-  arancione:{label:'Arancione',d:'#F2924D',l:'#B44E14',inkD:'#2A1305',inkL:'#ffffff'},
-  viola:{label:'Viola',d:'#ac8dff',l:'#6a45d6',inkD:'#1c0f3d',inkL:'#ffffff'},
-  rosa:{label:'Rosa',d:'#ff7ab6',l:'#b63073',inkD:'#3a0a20',inkL:'#ffffff'},
-  giallo:{label:'Giallo',d:'#ffcf3f',l:'#876000',inkD:'#2b2000',inkL:'#ffffff'},
-  blu:{label:'Blu',d:'#8FB4E8',l:'#33527A',inkD:'#0D1524',inkL:'#ffffff'}};
 var THEMES={
-  tramonto:{label:'Tramonto',defaultAccent:'arancione',persona:{r:['10px','14px','18px'],dur:['.1s','.2s','.3s'],ease:'ease-out',shadow:'0 6px 24px rgba(0,0,0,.3)'},
+  tramonto:{label:'Tramonto',persona:{r:['10px','14px','18px'],dur:['.1s','.2s','.3s'],ease:'ease-out',shadow:'0 6px 24px rgba(0,0,0,.3)'},
     light:{bg:'#FBF5ED',panel:'#FFFFFF',panel2:'#F5EBDB',line:'#DCC7A4',fg:'#322114',muted:'#7C684F',warn:'#8F460D',ok:'#2F6E4E',danger:'#B3362A',bar:'#FFFFFF',accent:'#B44E14',accentInk:'#ffffff',accentSoft:'rgba(180,78,20,.10)'},
     dark:{bg:'#221811',panel:'#2E2118',panel2:'#3A2B1F',line:'#52402E',fg:'#F6EEE3',muted:'#C0A78C',warn:'#FFB36B',ok:'#5BC98F',danger:'#FF8B7D',bar:'#2A1E15',accent:'#F2924D',accentInk:'#2A1305',accentSoft:'rgba(242,146,77,.16)'}},
-  cielo:{label:'Cielo stellato',defaultAccent:'azzurro',persona:{r:['12px','16px','22px'],dur:['.06s','.12s','.2s'],ease:'ease-out',shadow:'0 6px 24px rgba(22,35,46,.25)'},
+  cielo:{label:'Cielo stellato',persona:{r:['12px','16px','22px'],dur:['.06s','.12s','.2s'],ease:'ease-out',shadow:'0 6px 24px rgba(22,35,46,.25)'},
     light:{bg:'#F1F6FA',panel:'#FFFFFF',panel2:'#E4EEF4',line:'#CFDEE8',fg:'#16232E',muted:'#54697C',warn:'#8A4A08',ok:'#1F6E50',danger:'#B3362A',bar:'#FFFFFF',accent:'#086E94',accentInk:'#ffffff',accentSoft:'rgba(8,110,148,.10)'},
     dark:{bg:'#101B26',panel:'#182631',panel2:'#1F3040',line:'#3A5064',fg:'#EAF2F8',muted:'#9FB7C8',warn:'#FFB36B',ok:'#5BC98F',danger:'#FF8B7D',bar:'#0C151E',accent:'#45C3E8',accentInk:'#03202C',accentSoft:'rgba(69,195,232,.16)'}},
-  pino:{label:'Foresta',defaultAccent:'verde',persona:{r:['14px','20px','26px'],dur:['.16s','.32s','.48s'],ease:'ease-in-out',shadow:'0 8px 28px rgba(17,26,20,.35)'},
+  pino:{label:'Foresta',persona:{r:['14px','20px','26px'],dur:['.16s','.32s','.48s'],ease:'ease-in-out',shadow:'0 8px 28px rgba(17,26,20,.35)'},
     light:{bg:'#F2F6F1',panel:'#FFFFFF',panel2:'#E7F0E4',line:'#CFDFCC',fg:'#1A271E',muted:'#566A5C',warn:'#8F460D',ok:'#1F6E50',danger:'#B3362A',bar:'#FFFFFF',accent:'#13744E',accentInk:'#ffffff',accentSoft:'rgba(19,116,78,.10)'},
     dark:{bg:'#111A14',panel:'#192619',panel2:'#203020',line:'#3B5240',fg:'#EAF4EC',muted:'#A6BFA9',warn:'#FFB36B',ok:'#5BC98F',danger:'#FF8B7D',bar:'#0D1510',accent:'#4FD49A',accentInk:'#04241A',accentSoft:'rgba(79,212,154,.16)'}},
-  inchiostro:{label:'Inchiostro',defaultAccent:'blu',persona:{r:['4px','6px','8px'],dur:['.05s','.1s','.15s'],ease:'ease-out',shadow:'none'},
+  inchiostro:{label:'Inchiostro',persona:{r:['4px','6px','8px'],dur:['.05s','.1s','.15s'],ease:'ease-out',shadow:'none'},
     light:{bg:'#F5F5F3',panel:'#FFFFFF',panel2:'#ECECE8',line:'#D9D9D3',fg:'#1D1D1A',muted:'#6B6B64',warn:'#8F460D',ok:'#1F6E50',danger:'#B3362A',bar:'#FFFFFF',accent:'#33527A',accentInk:'#ffffff',accentSoft:'rgba(51,82,122,.10)'},
     dark:{bg:'#141416',panel:'#1D1D20',panel2:'#25252A',line:'#42424A',fg:'#F0F0EC',muted:'#B3B3AC',warn:'#FFB36B',ok:'#5BC98F',danger:'#FF8B7D',bar:'#101012',accent:'#8FB4E8',accentInk:'#0D1524',accentSoft:'rgba(143,180,232,.16)'}},
-  rosa:{label:'Rosa',defaultAccent:'rosa',persona:{r:['16px','22px','26px'],dur:['.12s','.24s','.36s'],ease:'cubic-bezier(.34,1.56,.64,1)',shadow:'0 6px 24px rgba(29,16,23,.3)'},
+  rosa:{label:'Rosa',persona:{r:['16px','22px','26px'],dur:['.12s','.24s','.36s'],ease:'cubic-bezier(.34,1.56,.64,1)',shadow:'0 6px 24px rgba(29,16,23,.3)'},
     light:{bg:'#FAF2F4',panel:'#FFFFFF',panel2:'#F9EFF2',line:'#EBD6DE',fg:'#2B1A22',muted:'#745560',warn:'#8F460D',ok:'#1F6E50',danger:'#B3362A',bar:'#FFFFFF',accent:'#B63073',accentInk:'#ffffff',accentSoft:'rgba(182,48,115,.10)'},
     dark:{bg:'#1D1017',panel:'#2A1822',panel2:'#35202C',line:'#553348',fg:'#F7EAF0',muted:'#C7A3B2',warn:'#FFB36B',ok:'#5BC98F',danger:'#FF8B7D',bar:'#180D13',accent:'#FF7AB6',accentInk:'#3A0A20',accentSoft:'rgba(255,122,182,.16)'}}
 };
@@ -62,20 +54,15 @@ setTimeout(function(){document.documentElement.classList.remove('boot')},1200);
   var light=m==='light'||(m!=='dark'&&matchMedia('(prefers-color-scheme: light)').matches);
   var at=(d&&THEMES[d.atmos])?d.atmos:(({azzurro:'cielo',verde:'pino',rosa:'rosa'})[d&&d.set&&d.set.accent]||'tramonto'),th=THEMES[at],p=th[light?'light':'dark'];
   r.dataset.atmos=at;r.dataset.mode=light?'light':'dark';
-  var meta=document.querySelector('meta[name="theme-color"]'),ac=null; /* 2.1: the atmosphere decides the colour */
-  function swatch(a){var c=light?a.l:a.d,n=parseInt(c.slice(1),16);
-    s.setProperty('--accent',c);s.setProperty('--accent-ink',light?a.inkL:a.inkD);
-    s.setProperty('--accent-soft','rgba('+(n>>16)+','+((n>>8)&255)+','+(n&255)+','+(light?'.12':'.16')+')')}
+  var meta=document.querySelector('meta[name="theme-color"]'); /* 2.1: the atmosphere decides the colour */
   if(at!=='tramonto'){
     ['bg','panel','panel2','line','fg','muted','warn','ok','danger','bar'].forEach(function(k){s.setProperty('--'+(k==='panel2'?'panel-2':k),p[k])});
     s.setProperty('color-scheme',light?'light':'dark');
     s.setProperty('--r-s',th.persona.r[0]);s.setProperty('--r-m',th.persona.r[1]);s.setProperty('--r-l',th.persona.r[2]);
     s.setProperty('--shadow-pop',th.persona.shadow);
-    if(!ac||!ACCENTS[ac]||ac===th.defaultAccent){s.setProperty('--accent',p.accent);s.setProperty('--accent-ink',p.accentInk);s.setProperty('--accent-soft',p.accentSoft)}
-    else swatch(ACCENTS[ac]);
+    s.setProperty('--accent',p.accent);s.setProperty('--accent-ink',p.accentInk);s.setProperty('--accent-soft',p.accentSoft);
     meta.setAttribute('content',p.bg);
   }else{
-    if(ac&&ACCENTS[ac]&&ac!=='arancione')swatch(ACCENTS[ac]);
     meta.setAttribute('content',light?'#FBF5ED':'#221811');
   }
 }catch(e){}})();
@@ -176,9 +163,6 @@ button{cursor:pointer}
 .clip1{-webkit-line-clamp:1}.clip3{-webkit-line-clamp:3}
 .note-in{min-height:0;font-family:var(--body);font-size:var(--fs-meta)}
 .crow{border-top:1px solid var(--line)}.crow:first-child{border-top:0}
-.swatches{display:flex;gap:var(--s-3);flex-wrap:wrap}
-.swatch{width:44px;height:44px;border-radius:var(--r-round);border:2px solid var(--line)}
-.swatch[aria-pressed="true"]{outline:3px solid var(--fg);outline-offset:3px}
 .themebtn.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
 .btn.small{padding:var(--s-15) var(--s-25);font-size:var(--fs-small)}
 #methodForm{gap:var(--s-25)}#methodForm input{flex:1;min-width:0}
@@ -559,12 +543,12 @@ html[data-atmos=rosa][data-mode=light] .btn.primary,html[data-atmos=rosa][data-m
   <span class="brand">Packing</span>
   <button class="themebtn" id="setBtn" aria-label="Impostazioni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
-<div class="app" id="app"></div>
+<div class="app" id="app" role="tabpanel"></div>
 <nav class="tabs" role="tablist"><div class="in">
-  <button role="tab" id="t-conta" data-tab="conta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Conta</button>
-  <button role="tab" id="t-pag" data-tab="pag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 6.5A7 7 0 1 0 17 17.5M5 10h9M5 14h9"/></svg>Soldi</button>
-  <button role="tab" id="t-cli" data-tab="cli"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c2 .6 3.2 2.4 3.5 5.2"/></svg>Clienti</button>
-  <button role="tab" id="t-cal" data-tab="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Calendario</button>
+  <button role="tab" id="t-conta" data-tab="conta" aria-controls="app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Conta</button>
+  <button role="tab" id="t-pag" data-tab="pag" aria-controls="app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 6.5A7 7 0 1 0 17 17.5M5 10h9M5 14h9"/></svg>Soldi</button>
+  <button role="tab" id="t-cli" data-tab="cli" aria-controls="app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c2 .6 3.2 2.4 3.5 5.2"/></svg>Clienti</button>
+  <button role="tab" id="t-cal" data-tab="cal" aria-controls="app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Calendario</button>
 </div></nav>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <div class="updbar" id="updBar" hidden><span>Nuova versione pronta</span><button class="btn primary small" id="updBtn">Aggiorna</button></div>
@@ -594,7 +578,7 @@ const EN={
 'Backup, prezzo per i nuovi clienti e metodi di pagamento sono nelle Impostazioni (ingranaggio in alto).':'Backup, price for new clients and payment methods are in Settings (gear icon at the top).',
 'Bonifico':'Bank transfer','Calendario':'Calendar','Cancella e inizia':'Clear and start','Cancella tutti i dati':'Delete all data','Cancella tutto':'Delete everything','Cancella nota':'Delete note',
 'Cancellare tutti i clienti, ripiegamenti, pagamenti e note?':'Delete all clients, packs, payments and notes?','Chiaro':'Light','Classifica clienti':'Client ranking','Cliente':'Client','Clienti':'Clients',
-'Clienti e prezzo standard':'Clients and standard price','Clienti in debito':'Clients owing','In debito':'Owing','Colore principale':'Accent color','Compare nel riepilogo che copi e mandi ai clienti.':'Shown in the summary you copy and send to clients.',
+'Clienti e prezzo standard':'Clients and standard price','Clienti in debito':'Clients owing','In debito':'Owing','Compare nel riepilogo che copi e mandi ai clienti.':'Shown in the summary you copy and send to clients.',
 'Conferma':'Confirm','Conta':'Count','Contanti':'Cash','Contatore':'Counter','Copia come testo':'Copy as text','Copia di sicurezza':'Backup','Copia riepilogo':'Copy summary',
 'Da incassare':'To collect','Guadagno':'Earnings','Da pagare':'To pay','Dati':'Data','Dati cancellati':'Data deleted','Dettaglio giornata':'Day details','Elimina':'Delete','Finito':'Done','Vai al cliente':'Go to client','Eliminare':'Delete',
 'Esporta tutti (.ics)':'Export all (.ics)','Fatto':'Done','Giornata':'Day','Giornata di oggi':'Today','Giorni':'Days','Giorno di lavoro segnato':'Working day','Giorno di lavoro':'Working day',
@@ -658,7 +642,7 @@ const ENP=[
 [/^Nessun ripiegamento segnato$/,'No packs recorded'],[/^Ultimo backup: (.+)$/,'Last backup: $1'],[/^Ultimo backup (\d+) giorni fa\.$/,'Last backup $1 days ago.'],
 [/^\+ Nuovo cliente «(.+)» a (.+)$/,'+ New client “$1” at $2'],[/^di cui mancia (.+)$/,'of which tip $1'],[/^(\d+) (?:ripiegamenti|ripiegamento)$/,'$1 packs'],
 [/^(.+) · (Contanti|Bonifico|Altro)$/,(m,a,b)=>a+' · '+EN[b]],
-[/^Aggiungi un ripiegamento per (.+)$/,'Add a pack for $1'],[/^Togli l'ultimo ripiegamento di (.+)$/,'Remove the last pack of $1'],[/^Togli (.+) dalla giornata$/,'Remove $1 from the day'],
+[/^Aggiungi un ripiegamento per (.+), ne ha (\d+)$/,'Add a pack for $1, has $2'],[/^Aggiungi un ripiegamento per (.+)$/,'Add a pack for $1'],[/^Togli l'ultimo ripiegamento di (.+)$/,'Remove the last pack of $1'],[/^Togli (.+) dalla giornata$/,'Remove $1 from the day'],
 [/^Dettagli di (.+)$/,'Details of $1'],[/^Togli (.+)$/,'Remove $1'],[/^Elimina (?!ripiegamento delle )(.+)$/,'Delete $1'],
 // toasts
 [/^Backup del (.+) · (\d+) clienti · (\d+) ripiegamenti · (\d+) pagamenti$/,'Backup of $1 · $2 clients · $3 packs · $4 payments'],[/^(\d+) clienti · (\d+) ripiegamenti · (\d+) pagamenti$/,'$1 clients · $2 packs · $3 payments'],[/^Annulla l'ultimo ripristino \(dati del (.+)\)$/,'Undo last restore (data from $1)'],[/^Finiti oggi · (\d+)$/,'Finished today · $1'],[/^Finiti · (\d+)$/,'Finished · $1'],[/^(.+) spostato tra i finiti$/,'$1 moved to finished'],[/^(.+) riaperto$/,'$1 reopened'],[/^Segna (.+) come finito$/,'Mark $1 as finished'],[/^(.+) aggiunto$/,'$1 added'],[/^(.+) tolto$/,'$1 removed'],[/^(.+) c'è già$/,'$1 already exists'],[/^Prezzo standard: (.+)$/,'Standard price: $1'],[/^Mancia registrata: (.+)$/,'Tip recorded: $1'],
@@ -690,13 +674,15 @@ try{new MutationObserver(ms=>{if(!isEN()||trBusy||trQueued)return;
 
 const num=v=>{let t=String(v==null?'':v).replace(/[^0-9.,\-]/g,'');
   if(t.includes(',')&&t.includes('.'))t=t.lastIndexOf(',')>t.lastIndexOf('.')?t.replace(/\./g,'').replace(',','.'):t.replace(/,/g,'');
+  else if(/^-?\d{1,3}(\.\d{3})+$/.test(t))t=t.replace(/\./g,''); /* 2.2.2: «1.000» is one thousand, «12.50» stays 12,50 */
   else t=t.replace(',','.');
   return parseFloat(t)};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 function load(){try{const r=localStorage.getItem(KEY);if(r)return JSON.parse(r)}catch(e){}return null}
 let saveWarned=0;
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(Date.now()-saveWarned>60000){saveWarned=Date.now();setTimeout(()=>toast('Attenzione: non riesco a salvare i dati su questo telefono. Fai subito un backup.'),50)}}}
+let lastSaved=null;
+function save(){dirty();try{const j=JSON.stringify(S);localStorage.setItem(KEY,j);lastSaved=j}catch(e){if(Date.now()-saveWarned>60000){saveWarned=Date.now();setTimeout(()=>toast('Attenzione: non riesco a salvare i dati su questo telefono. Fai subito un backup.'),50)}}}
 
 function sample(){
   const ex=(navigator.language||'it').toLowerCase().startsWith('it')?'esempio':'example';
@@ -707,7 +693,7 @@ function sample(){
 }
 let S=load()||sample();
 const METHODS=['Contanti','Bonifico','PayPal','Satispay','Altro'];
-const SET_DEFAULTS={lang:((navigator.language||'it').toLowerCase().startsWith('it')?'it':'en'),name:'',price:DEFAULT_PRICE,methods:METHODS,defMethod:'Contanti',accent:'arancione',vibrate:true,guard:true,backupDays:7};
+const SET_DEFAULTS={lang:((navigator.language||'it').toLowerCase().startsWith('it')?'it':'en'),name:'',price:DEFAULT_PRICE,methods:METHODS,defMethod:'Contanti',vibrate:true,guard:true,backupDays:7};
 /* 2.2.1: saved data and backups are brought back to the shapes the screens expect (old versions, hand-edited or damaged backups),
    so one odd value can no longer stop the app. Valid data is never dropped. */
 const isDay=k=>typeof k==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(k);
@@ -744,17 +730,25 @@ function repair(d){
   return out;
 }
 try{S=repair(S)}catch(e){}
+try{lastSaved=localStorage.getItem(KEY)}catch(e){}
 // 2.0: the new «Tramonto» look starts in orange; colour can still be changed in Settings
 const THEMES=window.THEMES;
-if(!S.look2){S.look2=1;if(S.set.accent==='azzurro')S.set.accent='arancione';if(!S.sample)save()}
-if(!THEMES[S.atmos]){S.atmos=({azzurro:'cielo',verde:'pino',rosa:'rosa'})[S.set.accent]||'tramonto';S.set.accent=THEMES[S.atmos].defaultAccent}
+/* 2.1: the five atmospheres replaced the accent colour; old data with an accent picks the matching atmosphere once (2.2.2: the accent itself is no longer kept) */
+if(!THEMES[S.atmos])S.atmos=({azzurro:'cielo',verde:'pino',rosa:'rosa'})[S.set.accent]||'tramonto';
+S.look2=1;delete S.set.accent;
 const cfg=()=>S.set;
-const ACCENTS=window.ACCENTS; /* global: shared with the pre-paint in the head */
-const APP_VERSION='2.2.1';
+const APP_VERSION='2.2.2';
 let view={folds:{tot:true},tab:'conta',day:today(),range:'day',editing:null,adding:false,confirm:null,importOpen:false,calMonth:today().slice(0,7),calSel:today()};
 
 const clientById=id=>S.clients.find(c=>c.id===id);
-const entriesOn=day=>S.entries.filter(e=>e.day===day);
+/* 2.2.2: indexes rebuilt only after a change (save, render or a reload from another window), so a tap stays quick with years of data */
+let IX=null;function dirty(){IX=null}
+function ix(){if(IX)return IX;const day={},bal={},cli={};
+  for(const e of S.entries){(day[e.day]||(day[e.day]=[])).push(e);(cli[e.clientId]||(cli[e.clientId]=[])).push(e);const b=bal[e.clientId]||(bal[e.clientId]={owed:0,paid:0});b.owed+=e.price}
+  for(const p of S.payments){const b=bal[p.clientId]||(bal[p.clientId]={owed:0,paid:0});b.paid+=p.amount-(p.tip||0)}
+  return IX={day,bal,cli}}
+const entriesOn=day=>(ix().day[day]||[]).slice();
+const entriesOf=cid=>(ix().cli[cid]||[]).slice();
 function inRange(e){
   if(view.range==='day')return e.day===view.day;
   if(view.range==='all')return true;
@@ -800,11 +794,7 @@ function applySkin(){
     st.setProperty('--dur-fast',th.persona.dur[0]);st.setProperty('--dur',th.persona.dur[1]);st.setProperty('--dur-slow',th.persona.dur[2]);st.setProperty('--ease',th.persona.ease);
     st.setProperty('--shadow-pop',th.persona.shadow);
   }else{['--bg','--panel','--panel-2','--line','--fg','--muted','--warn','--ok','--danger','--bar','color-scheme','--r-s','--r-m','--r-l','--dur-fast','--dur','--dur-slow','--ease','--shadow-pop'].forEach(k=>st.removeProperty(k))}
-  const ac=th.defaultAccent; /* 2.1: styles replace the colour choice */
-  if(!ACCENTS[ac]||ac===th.defaultAccent){st.setProperty('--accent',p.accent);st.setProperty('--accent-ink',p.accentInk);st.setProperty('--accent-soft',p.accentSoft)}
-  else{const a=ACCENTS[ac],c=light?a.l:a.d,n=parseInt(c.slice(1),16);
-    st.setProperty('--accent',c);st.setProperty('--accent-ink',light?a.inkL:a.inkD);
-    st.setProperty('--accent-soft',`rgba(${n>>16},${(n>>8)&255},${n&255},${light?.12:.16})`)}
+  st.setProperty('--accent',p.accent);st.setProperty('--accent-ink',p.accentInk);st.setProperty('--accent-soft',p.accentSoft); /* 2.1: the atmosphere decides the colour */
   const sb=document.getElementById('setBtn');if(sb)sb.classList.toggle('on',view.tab==='set');
   translateDom();
   const meta=document.querySelector('meta[name="theme-color"]');
@@ -812,7 +802,7 @@ function applySkin(){
 }
 try{matchMedia('(prefers-color-scheme: light)').addEventListener('change',applySkin)}catch(e){}
 function backupDue(){const d=cfg().backupDays;return d>0&&!S.sample&&S.entries.length>0&&(!S.lastBackup||Date.now()-S.lastBackup>d*864e5)}
-function backupJSON(){return JSON.stringify({app:'Packing',saved:new Date().toISOString(),clients:S.clients,entries:S.entries,planned:S.planned,payments:S.payments,dayClients:S.dayClients,dayDone:S.dayDone,set:S.set,theme:S.theme,atmos:S.atmos||'tramonto'},null,1)}
+function backupJSON(){return JSON.stringify({app:'Packing',saved:new Date().toISOString(),clients:S.clients,entries:S.entries,planned:S.planned,payments:S.payments,dayClients:S.dayClients,dayDone:S.dayDone,autoOpen:S.autoOpen||{},set:S.set,theme:S.theme,atmos:S.atmos||'tramonto'},null,1)}
 function backupName(){return 'packing-backup-'+today()+'.json'}
 function downloadBackup(){
   try{const url=URL.createObjectURL(new Blob([backupJSON()],{type:'application/json'}));const l=document.createElement('a');l.href=url;l.download=backupName();document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
@@ -828,9 +818,9 @@ async function shareBackup(){
 const PREV_KEY=KEY+'.prima-del-ripristino';
 function cleanImport(d){
   if(!isObj(d)||!Array.isArray(d.clients)||!Array.isArray(d.entries))throw new Error('bad');
-  const r=repair({clients:d.clients,entries:d.entries,payments:d.payments,planned:d.planned,dayClients:d.dayClients,dayDone:d.dayDone,set:isObj(d.set)?d.set:S.set,theme:d.theme||S.theme});
+  const r=repair({clients:d.clients,entries:d.entries,payments:d.payments,planned:d.planned,dayClients:d.dayClients,dayDone:d.dayDone,autoOpen:d.autoOpen,set:isObj(d.set)?d.set:S.set,theme:d.theme||S.theme});
   const ids=new Set(r.clients.map(c=>c.id));
-  return {clients:r.clients,entries:r.entries.filter(e=>ids.has(e.clientId)),payments:r.payments.filter(p=>ids.has(p.clientId)),planned:r.planned,dayClients:r.dayClients,dayDone:r.dayDone,
+  return {clients:r.clients,entries:r.entries.filter(e=>ids.has(e.clientId)),payments:r.payments.filter(p=>ids.has(p.clientId)),planned:r.planned,dayClients:r.dayClients,dayDone:r.dayDone,autoOpen:r.autoOpen||{},
     set:r.set,theme:r.theme,atmos:THEMES[d.atmos]?d.atmos:(S.atmos||'tramonto'),look2:1,saved:typeof d.saved==='string'&&!isNaN(Date.parse(d.saved))?d.saved:''};
 }
 function askImport(d){view.pendingImport=cleanImport(d);view.importOpen=false;view.tab='set';render();const el=document.getElementById('importConfirm');el&&el.scrollIntoView({behavior:'smooth',block:'center'})}
@@ -859,7 +849,7 @@ function closePast(){const t=today(),from=S.closedTo||'';if(from===t)return;
     S.dayDone[d]=[...new Set([...done,...ids])]}}});
   S.closedTo=t;save()}
 /* 2.2 weekend: a day is closed when every client of that day was marked «Finito» by hand.
-   Days that closePast had to close (left open overnight) are remembered in S.autoOpen (internal, not in backups) and count as open. */
+   Days that closePast had to close (left open overnight) are remembered in S.autoOpen  and count as open; since 2.2.2 they are saved in backups too. */
 function dayState(d){const ids=dayIds(d);if(!ids.length)return 'empty';
   const done=new Set(S.dayDone[d]||[]),auto=new Set((S.autoOpen||{})[d]||[]);return ids.every(id=>done.has(id)&&!auto.has(id))?'closed':'open'}
 function weekendState(sun){const s=parseDay(sun),st=[-2,-1,0].map(o=>dayState(dayKey(new Date(s.getFullYear(),s.getMonth(),s.getDate()+o))));
@@ -887,7 +877,7 @@ function renderConta(){
   const doneSet=new Set(S.dayDone[view.day]||[]),allIds=dayIds(view.day);
   const tiles=allIds.filter(id=>!doneSet.has(id)).map(clientById).map(c=>{
     const mine=day.filter(e=>e.clientId===c.id),n=mine.length;
-    return `<div class="tile-wrap"><button class="tile ${n?'':'zero'}" data-act="plus" data-id="${esc(c.id)}" id="tile-${esc(c.id)}" aria-label="Aggiungi un ripiegamento per ${esc(c.name)}">
+    return `<div class="tile-wrap"><button class="tile ${n?'':'zero'}" data-act="plus" data-id="${esc(c.id)}" id="tile-${esc(c.id)}" aria-label="Aggiungi un ripiegamento per ${esc(c.name)}, ne ha ${n}">
       <span class="tl"><span class="name" data-u>${esc(c.name)}</span>
       ${c.note?`<span class="cnote clip3" data-u>${esc(c.note)}</span>`:''}
       ${(d=>d>0?`<span class="pill due tdue">Deve ${eur(d)}</span>`:'')(balance(c.id).due)}
@@ -917,7 +907,7 @@ function renderConta(){
     <div class="results" id="results">${searchResults(view.pickQ||'')}</div>
   </div>`:chipIds.length>3||(!chipIds.length&&fin.length)?'':`<button class="pickbtn" data-act="pickOpen"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Aggiungi cliente alla giornata</button>`}
   ${tiles?`<div class="tiles">${tiles}</div>`
-   :fin.length?(()=>{const live=view.day===today()&&liveWeekend();if(live&&S.weekendSeen!==today()){S.weekendSeen=today();save()}
+   :fin.length?(()=>{const live=view.day===today()&&liveWeekend();if(live)view.liveWeek=true;
      return `<div class="empty party">${view.day===today()?`<div class="fest${live?' week':''}" aria-hidden="true"></div>`:''}${view.day===today()?'Tutti i clienti di oggi hanno finito.':'Tutti i clienti di questa giornata hanno finito.'}${live?`<span class="weekline">Weekend chiuso intero: ${weekStreak(today())} weekend di fila</span>`:''}${view.pickOpen?'':`<button class="linkbtn" data-act="pickOpen">+ Aggiungi cliente</button>`}</div>`})():`<div class="empty">Nessun cliente in questa giornata.<br>Tocca «Aggiungi cliente alla giornata» e scegli a chi stai piegando.</div>`}${finHtml}${dayLog(day)}`;
 }
 // Week strip: 7 days around the selected one, bar height = packs that day; tap to open the day.
@@ -1021,7 +1011,7 @@ function monthChart(){
   const W=360,H=190,top=22,bottom=24,ch=H-top-bottom,slot=W/Math.max(months.length,6),bw=Math.min(36,slot*0.62);
   const bars=months.map((m,i)=>{const x=i*slot+(slot-bw)/2,h=Math.max(m.tot/max*ch,m.tot?3:1),y=top+ch-h;
     const lab=m.d.toLocaleDateString(LOC(),{month:'short'}).replace('.','');
-    return `<g data-act="monthPick" data-k="${m.k}" ><rect x="${i*slot}" y="0" width="${slot}" height="${H}" fill="transparent"></rect>
+    return `<g data-act="monthPick" data-k="${m.k}" role="button" tabindex="0" aria-label="${esc(m.d.toLocaleDateString(LOC(),{month:'long',year:'numeric'}))}: ${esc(eur(m.tot))}"><rect x="${i*slot}" y="0" width="${slot}" height="${H}" fill="transparent"></rect>
       <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="4" fill="${m.tot?'var(--accent)':'var(--line)'}" ${i===months.length-1?'':'fill-opacity="0.8"'}></rect>
       ${m.tot?`<text x="${(x+bw/2).toFixed(1)}" y="${(y-6).toFixed(1)}" text-anchor="middle" font-size="11" fill="var(--fg)">${Math.round(m.tot)}</text>`:''}
       <text x="${(x+bw/2).toFixed(1)}" y="${H-6}" text-anchor="middle" font-size="11" fill="var(--muted)">${lab}</text></g>`}).join('');
@@ -1070,7 +1060,7 @@ function renderRiep(){
 
 // One accounting line per client: packs, average price per pack, balance.
 function cliLedger(c){
-  const mine=S.entries.filter(e=>e.clientId===c.id),n=mine.length,b=balance(c.id);
+  const mine=entriesOf(c.id),n=mine.length,b=balance(c.id);
   if(!n&&!b.paid)return `<div class="ledger muted small">Nessun ripiegamento segnato</div>`;
   const avg=n?b.owed/n:0;
   const pill=b.due>0?`<span class="pill due">Deve ${eur(b.due)}</span>`:b.due<0?`<span class="pill cred">Anticipo ${eur(-b.due)}</span>`:`<span class="pill ok">In pari</span>`;
@@ -1083,7 +1073,7 @@ function cliRows(){
   if(!list.length)return `<div class="pad-row muted small">Nessun cliente trovato.</div>`;
   return list.map(c=>{
     if(view.confirm===c.id){
-      const n=S.entries.filter(e=>e.clientId===c.id).length;
+      const n=entriesOf(c.id).length;
       return `<div class="row wrap"><span class="grow">Eliminare <b data-u>${esc(c.name)}</b>${n?` e i suoi ${n} ripiegamenti`:''}?</span>
       <div class="actions"><button class="btn danger" data-act="delCli" data-id="${esc(c.id)}">Elimina</button><button class="btn ghost" data-act="cancelDel">Annulla</button></div></div>`}
     if(view.editCli!==c.id){
@@ -1165,7 +1155,7 @@ function renderSet(){
   <h2>Copia di sicurezza</h2>
   <p class="muted small hint">I dati restano solo su questo telefono. Manda il backup a te stesso via email o salvalo su Drive: se cambi o perdi il telefono, lo ripristini da qui (il ripristino sostituisce i dati attuali).<br>${S.lastBackup?'Ultimo backup: '+fmtDay(dayKey(new Date(S.lastBackup))):'Nessun backup fatto finora.'}</p>
   <div class="actions"><button class="btn primary" data-act="shareBackup">Invia backup</button><button class="btn" data-act="saveBackup">Salva file</button></div>
-  <div class="actions"><label class="btn" for="importFile">Ripristina da file</label><input type="file" id="importFile" accept=".json,application/json,text/plain" hidden>
+  <div class="actions"><button class="btn" data-act="importPick">Ripristina da file</button><input type="file" id="importFile" accept=".json,application/json,text/plain" hidden>
   <button class="btn ghost" data-act="exportData">Copia come testo</button><button class="btn ghost" data-act="importOpen">Incolla testo</button></div>
   ${view.importOpen?`<div class="card"><div class="form"><label class="f">Incolla qui il backup<textarea id="importBox"></textarea></label>
   <div class="actions"><button class="btn primary" data-act="importDo">Ripristina</button><button class="btn ghost" data-act="importClose">Annulla</button></div>
@@ -1220,9 +1210,8 @@ function renderCal(){
 }
 
 function balance(cid){
-  const owed=S.entries.filter(e=>e.clientId===cid).reduce((s,e)=>s+e.price,0);
-  const paid=S.payments.filter(p=>p.clientId===cid).reduce((s,p)=>s+p.amount-(p.tip||0),0);
-  return {owed,paid,due:Math.round((owed-paid)*100)/100};
+  const b=ix().bal[cid]||{owed:0,paid:0};
+  return {owed:b.owed,paid:b.paid,due:Math.round((b.owed-b.paid)*100)/100};
 }
 function tipsSum(pred){return S.payments.filter(p=>p.tip&&pred(p)).reduce((a,p)=>a+p.tip,0)}
 function tipsSection(){
@@ -1282,7 +1271,7 @@ function renderPag(){
 }
 
 /* 2.2.1: if a screen fails, show a way out instead of a blank page (the data is not touched) */
-function render(){try{renderMain()}catch(e){try{console.error(e)}catch(x){}
+function render(){dirty();try{renderMain();afterRender()}catch(e){try{console.error(e)}catch(x){}
   document.getElementById('app').innerHTML=`<div class="card warn"><div class="form"><b>Questa pagina non si apre: qualcosa non va nei dati salvati.</b>
   <span class="small">I dati non sono stati cancellati. Per sicurezza invia subito un backup; poi puoi ripristinarne uno dalle Impostazioni (ingranaggio in alto).</span>
   <div class="actions"><button class="btn primary" data-act="shareBackup">Invia backup</button></div></div></div>`;translateDom()}}
@@ -1291,11 +1280,14 @@ function renderMain(){
   document.body.dataset.tab=view.tab;
   if(view.tab==='riep'){view.tab='pag';view.folds.tot=true}
   app.innerHTML=view.tab==='conta'?renderConta():view.tab==='cal'?renderCal():view.tab==='pag'?renderPag():view.tab==='set'?renderSet():renderCli();
-  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===view.tab));
+  document.querySelectorAll('.tabs button').forEach(b=>{b.setAttribute('aria-selected',b.dataset.tab===view.tab);b.tabIndex=b.dataset.tab===view.tab?0:-1});
+  if(document.getElementById('t-'+view.tab))app.setAttribute('aria-labelledby','t-'+view.tab);else app.removeAttribute('aria-labelledby');
   const sb=document.getElementById('setBtn');if(sb)sb.classList.toggle('on',view.tab==='set');
   if(view.adding){const i=document.getElementById('newName');i&&i.focus()}
   fitNumbers();
 }
+/* side effects of what was drawn (render itself only reads the data) */
+function afterRender(){if(view.liveWeek){view.liveWeek=false;if(S.weekendSeen!==today()){S.weekendSeen=today();save()}}}
 function fitNumbers(){document.querySelectorAll('.totals .v,.tips .tipgrid b').forEach(el=>{el.style.fontSize='';let f=parseFloat(getComputedStyle(el).fontSize);
   while(el.scrollWidth>el.clientWidth+1&&f>16){f-=2;el.style.fontSize=f+'px'}});
   /* long dates and card labels shrink a little before they would be cut */
@@ -1358,8 +1350,8 @@ document.addEventListener('click',ev=>{
     case 'monthPick':{const[y,m]=b.dataset.k.split('-').map(Number);const last=dayKey(new Date(y,m,0));view.day=last>today()?today():last;view.range='month';view.folds.tot=true;render();const fe=document.getElementById('fold-tot');fe&&fe.scrollIntoView({behavior:'smooth',block:'start'});break}
     case 'setLang':S.set.lang=b.dataset.v;document.documentElement.lang=S.set.lang;save();render();toast(S.set.lang==='en'?'Language: English':'Lingua: italiano');break;
     case 'setTheme':S.theme=b.dataset.v;save();applySkin();render();break;
-    case 'setAtmos':{S.atmos=THEMES[b.dataset.v]?b.dataset.v:'tramonto';S.set.accent=THEMES[S.atmos].defaultAccent;save();applySkin();render();break}
-    case 'setAccent':S.set.accent=b.dataset.v;save();applySkin();render();break;
+    case 'importPick':{const f=document.getElementById('importFile');f&&f.click();break}
+    case 'setAtmos':{S.atmos=THEMES[b.dataset.v]?b.dataset.v:'tramonto';save();applySkin();render();break}
     case 'setBackupDays':S.set.backupDays=Number(b.dataset.v);save();render();break;
     case 'defMethod':S.set.defMethod=S.set.methods[Number(b.dataset.i)];save();render();break;
     case 'delMethod':{if(S.set.methods.length<2)break;const m=S.set.methods[Number(b.dataset.i)];S.set.methods=S.set.methods.filter((x,i)=>i!==Number(b.dataset.i));
@@ -1393,10 +1385,11 @@ document.addEventListener('click',ev=>{
     case 'payDo':{const v=num(document.getElementById('payAmount').value);if(isNaN(v)||v<=0){toast('Inserisci un importo');break}
       const adv=balance(id).due<=0;
       let tip=num(document.getElementById('payTip').value);tip=isNaN(tip)||tip<0?0:Math.min(tip,v);
-      S.payments.push({id:uid(),clientId:id,day:today(),ts:Date.now(),amount:v,tip,method:view.payMethod||cfg().defMethod});
+      S.payments.push({id:uid(),clientId:id,day:today(),ts:Date.now(),amount:v,tip,method:view.payMethod||cfg().defMethod});dirty();
       let moved=false;if(balance(id).due<=0&&dayIds(today()).includes(id)){const l=S.dayDone[today()]||(S.dayDone[today()]=[]);if(!l.includes(id)){l.push(id);moved=true}}
       save();view.payFor=null;render();
-      toast(moved&&!adv?'Saldato: spostato tra i finiti di oggi':adv&&!tip?'Anticipo registrato':(tip?`Pagamento registrato, mancia ${eur(tip)}`:'Pagamento registrato'));break}
+      if(moved&&!adv){const d=today();toast('Saldato: spostato tra i finiti di oggi',()=>{S.dayDone[d]=(S.dayDone[d]||[]).filter(x=>x!==id);save();render()});break}
+      toast(adv&&!tip?'Anticipo registrato':(tip?`Pagamento registrato, mancia ${eur(tip)}`:'Pagamento registrato'));break}
     case 'tipOpen':view.tipOpen=true;view.payMethod=cfg().methods.includes(cfg().defMethod)?cfg().defMethod:cfg().methods[0];render();break;
     case 'tipClose':view.tipOpen=false;render();break;
     case 'tipDo':{const cid=document.getElementById('tipClient').value,v=num(document.getElementById('tipAmount').value);
@@ -1408,7 +1401,7 @@ document.addEventListener('click',ev=>{
     case 'calGo':view.day=view.calSel;view.tab='conta';render();break;
     case 'icsAll':{const keys=Object.keys(S.planned).filter(x=>x>=today()).sort();
       try{const url=URL.createObjectURL(new Blob([icsText(keys)],{type:'text/calendar'}));const l=document.createElement('a');l.href=url;l.download='packing-giorni.ics';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);toast('File calendario creato')}catch(e){toast('Esportazione non disponibile qui')}break}
-    case 'exportData':copy(JSON.stringify({clients:S.clients,entries:S.entries,planned:S.planned,payments:S.payments,dayClients:S.dayClients,dayDone:S.dayDone,set:S.set,theme:S.theme,atmos:S.atmos||'tramonto'}),'Backup copiato');break;
+    case 'exportData':copy(JSON.stringify({clients:S.clients,entries:S.entries,planned:S.planned,payments:S.payments,dayClients:S.dayClients,dayDone:S.dayDone,autoOpen:S.autoOpen||{},set:S.set,theme:S.theme,atmos:S.atmos||'tramonto'}),'Backup copiato');break;
     case 'importOpen':view.importOpen=true;render();break;
     case 'importClose':view.importOpen=false;render();break;
     case 'importDo':{try{askImport(JSON.parse(document.getElementById('importBox').value))}catch(e){toast('Testo non valido: incolla il backup completo')}break}
@@ -1451,7 +1444,12 @@ let lastToday=today();
 function checkDay(){const t=today();if(t===lastToday)return;
   if(view.day===lastToday)view.day=t;if(view.calSel===lastToday)view.calSel=t;if(view.calMonth===lastToday.slice(0,7))view.calMonth=t.slice(0,7);
   lastToday=t;closePast();checkWeekend();render()}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkDay()});
+/* 2.2.2: the app open twice (installed + browser tab): take the data the other window saved instead of overwriting it */
+function reloadFromStorage(){let r;try{r=localStorage.getItem(KEY)}catch(e){return}
+  if(!r||r===lastSaved)return;try{S=repair(JSON.parse(r));lastSaved=r}catch(e){return}
+  if(!THEMES[S.atmos])S.atmos='tramonto';view.payFor=null;view.pendingImport=null;dirty();applySkin();render()}
+window.addEventListener('storage',e=>{if(e.key===KEY)reloadFromStorage()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){reloadFromStorage();checkDay()}});
 window.addEventListener('focus',checkDay);setInterval(checkDay,60000);
 // new version ready (service worker found an update): offer a reload
 try{if(navigator.serviceWorker){
@@ -1459,11 +1457,17 @@ try{if(navigator.serviceWorker){
   navigator.serviceWorker.ready.then(r=>{const w=navigator.serviceWorker.controller||r.active;w&&w.postMessage('packing-check')}).catch(()=>{});
 }}catch(e){}
 document.addEventListener('click',e=>{if(e.target.closest('#updBtn'))location.reload()});
+/* 2.2.2 keyboard: Enter/Space on drawn buttons (month chart), arrows between the tabs */
+document.addEventListener('keydown',e=>{const t=e.target;
+  if((e.key==='Enter'||e.key===' ')&&t instanceof SVGElement&&t.matches('[role="button"][data-act]')){e.preventDefault();t.dispatchEvent(new MouseEvent('click',{bubbles:true}));return}
+  if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&t.matches&&t.matches('.tabs [role="tab"]')){const l=[...document.querySelectorAll('.tabs [role="tab"]')],i=l.indexOf(t),n=l[(i+(e.key==='ArrowRight'?1:l.length-1))%l.length];e.preventDefault();n.click();n.focus()}});
 (function(){const d=document.getElementById('deco');if(!d)return;let q=0;const f=()=>{q=0;d.style.setProperty('--sy',Math.min(Math.max(window.scrollY||0,0),300)+'px')};
   addEventListener('scroll',()=>{if(!q){q=1;requestAnimationFrame(f)}},{passive:true});f()})();
 document.documentElement.lang=cfg().lang||'it';
 try{closePast();checkWeekend()}catch(e){}
 try{applySkin()}catch(e){}
+/* 2.2.2: persistent storage, asked once there is real data (the browser decides; nothing is shown) */
+try{if(!S.sample&&navigator.storage&&navigator.storage.persist)navigator.storage.persisted().then(p=>p||navigator.storage.persist()).catch(()=>{})}catch(e){}
 render();
 (function(){var r=document.documentElement,done=false;function show(){if(done)return;done=true;fitNumbers();requestAnimationFrame(function(){r.classList.remove('boot')})}
   try{document.fonts.ready.then(show)}catch(e){show()}setTimeout(show,700)})();

@@ -1,6 +1,6 @@
 // Packing service worker: open instantly from the saved copy, refresh it in the background,
 // and let the app know when a newer version has been downloaded.
-const CACHE='packing-v39';
+const CACHE='packing-v40';
 const FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png','fonts/inter.woff2','fonts/fraunces.woff2','fonts/space-grotesk.woff2'];
 const FLAG='./__packing_new_version';
 const verOf=t=>(String(t).match(/APP_VERSION='([^']+)'/)||[])[1]||'';
@@ -13,7 +13,7 @@ self.addEventListener('install',e=>{
 });
 self.addEventListener('activate',e=>{
   e.waitUntil(caches.keys().then(async keys=>{
-    const old=keys.filter(k=>k!==CACHE);await Promise.all(old.map(k=>caches.delete(k)));await self.clients.claim();
+    const old=keys.filter(k=>k.startsWith('packing-')&&k!==CACHE); /* 2.2.2: only this app's caches */await Promise.all(old.map(k=>caches.delete(k)));await self.clients.claim();
     if(old.length){const r=await (await caches.open(CACHE)).match('index.html');if(r)await markNew(await r.text())}
   }));
 });
