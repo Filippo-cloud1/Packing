@@ -3,7 +3,7 @@
 <h1 align="center">Packing</h1>
 
 <p align="center"><b>A simple counter app for parachute riggers and packers.</b><br>
-Version 2.2.1 · works offline · Italian &amp; English</p>
+Version 2.2.2 · works offline · Italian &amp; English</p>
 
 Packing helps you keep track of how many parachutes you pack, for whom, and how much each client owes you — right from your phone, even without an internet connection.
 
@@ -60,7 +60,8 @@ When a new version is published here, the app updates itself the next time you o
 
 | Version | Date | What changed |
 |---|---|---|
-| **2.2.1** | 30 Nov 2026 | Safer restore (undo within 7 days), no more blank screen on startup, damaged backups repaired; lighter Count header, client shortcuts, clearer Money and Clients pages |
+| **2.2.2** | 3 Dec 2026 | App open in two windows no longer loses packs; weekend streaks survive a restore; «Undo» on the «Settled» message; «1.000» means one thousand; faster with years of data; better screen-reader and keyboard support |
+| 2.2.1 | 30 Nov 2026 | Safer restore (undo within 7 days), no more blank screen on startup, damaged backups repaired; lighter Count header, client shortcuts, clearer Money and Clients pages |
 | 2.2 «Festa del weekend» | 29 Nov 2026 | Bigger celebration when every client is closed Friday to Sunday, weekend streaks, star on full weekends in the Calendar; smooth light launch |
 | 2.1.1 | 29 Nov 2026 | Header, speech bubbles and card labels fixed on narrow phones |
 | 2.1 «Atmosfere» | 28 Nov 2026 | Five styles (Tramonto, Starry sky, Forest, Ink, Rosa) in light and dark, with drawings and an end-of-day celebration; fonts stored offline |
