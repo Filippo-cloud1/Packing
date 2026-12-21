@@ -130,6 +130,7 @@ button{cursor:pointer}
 .totals>div{background:var(--panel);padding:var(--s-3) var(--s-4);min-width:0}
 .totals .k{font-size:var(--fs-label);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .totals .v{font-family:var(--display);font-weight:700;font-size:var(--fs-num-l);line-height:1.05;font-variant-numeric:tabular-nums;white-space:nowrap}
+.totals:not(.t2) .v{font-size:var(--fs-num-m)}
 .totals .v.eur{color:var(--accent)}
 .totals .v.due{color:var(--warn)}
 
@@ -278,7 +279,7 @@ label.f{display:flex;flex-direction:column;gap:var(--s-15);font-size:var(--fs-sm
 .switch input[type=checkbox]{-webkit-appearance:none;appearance:none;flex:none;width:26px;height:26px;margin:0;border:2px solid var(--accent);border-radius:var(--r-xs);background:var(--panel);display:grid;place-items:center;cursor:pointer}
 .switch input[type=checkbox]:checked{background:var(--accent)}
 .switch input[type=checkbox]:checked::after{content:"";width:18px;height:18px;background:var(--accent-ink);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat}
-a.btn{text-decoration:none;display:inline-block;color:var(--accent)}
+a.btn{text-decoration:none;display:inline-flex;align-items:center;color:var(--accent)}
 .pill{display:inline-block;border-radius:var(--r-pill);padding:var(--s-05) var(--s-25);font-size:var(--fs-small);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
 .pill.due{background:color-mix(in srgb,var(--warn) 12%,var(--panel));color:var(--warn)}
 .pill.ok{background:color-mix(in srgb,var(--ok) 10%,var(--panel));color:var(--ok)}
@@ -286,7 +287,8 @@ a.btn{text-decoration:none;display:inline-block;color:var(--accent)}
 .paybox{display:flex;flex-direction:column;gap:var(--s-25);padding:0 var(--s-35) var(--s-35);border-top:1px dashed var(--line);padding-top:var(--s-3)}
 
 .toast.has-undo{white-space:nowrap;display:flex;align-items:center;gap:var(--s-35);padding:var(--s-15) var(--s-15) var(--s-15) var(--s-4)}
-.toast button{background:none;border:0;color:inherit;font-weight:700;text-decoration:underline;min-height:40px;padding:0 var(--s-3)}
+.toast.has-undo{width:max-content}.toast.has-undo>span{min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.25} /* a long message wraps, «Annulla» never leaves the pill */
+.toast button{flex:none;background:none;border:0;color:inherit;font-weight:700;text-decoration:underline;min-height:40px;padding:0 var(--s-3)}
 .toast[hidden]{display:none}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:var(--s-25) var(--s-4);border-radius:var(--r-pill);font-weight:600;font-size:var(--fs-meta);z-index:5;max-width:calc(100% - 32px)}
 .updbar{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top,0px));z-index:6;display:flex;align-items:center;gap:var(--s-3);background:var(--panel-2);border:1px solid var(--accent);border-radius:var(--r-pill);padding:var(--s-2) var(--s-2) var(--s-2) var(--s-4);font-weight:600;font-size:var(--fs-meta);box-shadow:var(--shadow-pop);max-width:calc(100% - 32px)}
@@ -331,7 +333,9 @@ a.btn{text-decoration:none;display:inline-block;color:var(--accent)}
 .totals.t3 .v.eur{color:var(--fg)}
 .fold+.foldbody{display:flex;flex-direction:column;gap:var(--s-3);margin-top:-4px}
 /* owed badge on tiles, day log, client ledger line */
-.tile .tdue{align-self:flex-start;margin-top:var(--s-1);font-size:var(--fs-small)}
+.tile .tdue{position:absolute;left:167px;bottom:23px;font-size:var(--fs-small)} /* 2.2.3: on the row of − and Finito, the card gets lower */
+html[lang=en] .tile .tdue{left:160px}
+@media (max-width:350px){.tile .tdue,html[lang=en] .tile .tdue{left:158px;font-size:var(--fs-label);padding-inline:var(--s-15)}}
 .logrow{padding-block:var(--s-15);gap:var(--s-2);padding-right:var(--s-15)}
 .logrow .minus{width:38px;margin-left:calc(-1 * var(--s-05))} /* the × keeps its 44px height; narrower so client names have room on small phones */
 .logrow .lt{min-width:40px;text-align:left;font-size:var(--fs-meta)}
@@ -359,6 +363,7 @@ label.btn{cursor:pointer}
 .c-fg{color:var(--fg)}.c-warn{color:var(--warn)}.c-danger{color:var(--danger)}
 .row.wrap{flex-wrap:wrap}.row.end{align-items:flex-end}
 .form.tight{padding-top:0}
+.crow.arch .nm{font-weight:600}.crow.arch .ledger{padding-inline:0}
 .banner.solid{border-style:solid}
 .card.warn{border-color:var(--warn)}
 .card.chart{padding:var(--s-35) var(--s-3) var(--s-15)}
@@ -557,7 +562,7 @@ html[data-atmos=rosa][data-mode=light] .btn.primary,html[data-atmos=rosa][data-m
 (function(){
 const KEY='ripiegamenti.v1';
 const DEFAULT_PRICE=6;
-const eur=n=>n.toLocaleString(LOC(),{style:'currency',currency:'EUR'});
+const eur=n=>n.toLocaleString(LOC(),{style:'currency',currency:'EUR',useGrouping:true});
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const pad=n=>String(n).padStart(2,'0');
 const dayKey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -567,6 +572,9 @@ const fmtDay=k=>{const s=parseDay(k).toLocaleDateString(LOC(),{weekday:'long',da
 const isEN=()=>{try{return S.set.lang==='en'}catch(e){return false}};
 const LOC=()=>isEN()?'en-GB':'it-IT';
 const EN={
+'Archivia':'Archive','Archiviato':'Archived','Archiviati':'Archived','Riprendi':'Bring back','Elimina per sempre':'Delete forever','Eliminare per sempre':'Delete forever','Già nella giornata:':'Already on this day:',
+'Ripristina senza copia':'Restore without a copy','Spazio insufficiente: salva prima un file di backup':'Not enough space: save a backup file first',
+'Sul telefono non c\'è spazio per la copia dei dati attuali: se continui non potrai annullare il ripristino. Salva prima un file di backup.':'There is no room on the phone for a copy of the current data: if you go on, you can’t undo the restore. Save a backup file first.',
 'Clienti in pari o in anticipo':'Clients settled or in advance','Registra anticipo':'Record advance','Anticipo registrato':'Advance recorded','+ Pagamento o anticipo':'+ Payment or advance',
 'Non deve niente: l\'importo resta come anticipo e si scala dai prossimi ripiegamenti.':'Owes nothing: the amount stays as an advance and is deducted from the next packs.',
 'Soldi':'Money','Riepilogo':'Summary','Totali per cliente':'Totals per client','Classifica clienti':'Client ranking','Guadagni per mese':'Earnings by month','Mance':'Tips','Ultimi pagamenti':'Latest payments',
@@ -626,6 +634,8 @@ const EN={
 'I dati di adesso vengono messi da parte: se cambi idea, li riprendi con lo stesso tasto.':'Your current data is set aside: if you change your mind, get it back with the same button.'
 };
 const ENP=[
+[/^(\d+) client[ei] · lo storico resta nei guadagni$/,(m,n)=>n+(n==='1'?' client':' clients')+' · history stays in your earnings'],[/^(.+) archiviato$/,'$1 archived'],[/^(.+) eliminato$/,'$1 deleted'],[/^(.+) di nuovo tra i clienti$/,'$1 is back in your clients'],
+[/^Spariscono (\d+) ripiegamenti e (\d+) pagamenti, anche dai guadagni dei mesi passati\.$/,'This removes $1 packs and $2 payments, also from past months’ earnings.'],
 [/^1 cliente · qui registri un anticipo$/,'1 client · record an advance here'],[/^(\d+) clienti · qui registri un anticipo$/,'$1 clients · record an advance here'],
 [/^\+1 · (.+)$/,'+1 · $1'],[/^(.+): (\d+) ripiegamenti$/,'$1: $2 packs'],[/^Modifica (.+)$/,'Edit $1'],
 [/^(Giornata|Settimana|Mese|Tutto) · (.+)$/,(m,a,b)=>({Giornata:'Day',Settimana:'Week',Mese:'Month',Tutto:'All'}[a])+' · '+b],
@@ -722,6 +732,7 @@ function repair(d){
   if(!isObj(d.dayClients)){dayClients={};entries.forEach(e=>{const l=dayClients[e.day]||(dayClients[e.day]=[]);if(!l.includes(e.clientId))l.push(e.clientId)})}
   const out={...d,clients,entries,payments,planned,dayClients,dayDone:idMap(d.dayDone),set};
   if(d.autoOpen!==undefined)out.autoOpen=idMap(d.autoOpen);
+  if(d.reopened!==undefined)out.reopened=idMap(d.reopened);
   if(!['auto','light','dark'].includes(out.theme))delete out.theme;
   if(out.closedTo!==undefined&&!isDay(out.closedTo))delete out.closedTo;
   if(out.weekendSeen!==undefined&&!isDay(out.weekendSeen))delete out.weekendSeen;
@@ -737,10 +748,13 @@ const THEMES=window.THEMES;
 if(!THEMES[S.atmos])S.atmos=({azzurro:'cielo',verde:'pino',rosa:'rosa'})[S.set.accent]||'tramonto';
 S.look2=1;delete S.set.accent;
 const cfg=()=>S.set;
-const APP_VERSION='2.2.2';
+const APP_VERSION='2.2.3';
 let view={folds:{tot:true},tab:'conta',day:today(),range:'day',editing:null,adding:false,confirm:null,importOpen:false,calMonth:today().slice(0,7),calSel:today()};
 
 const clientById=id=>S.clients.find(c=>c.id===id);
+/* 2.2.3: a client with packs or payments is archived, not deleted, so past earnings never change */
+const activeClients=()=>S.clients.filter(c=>!c.archived);
+const hasHistory=id=>entriesOf(id).length>0||S.payments.some(p=>p.clientId===id);
 /* 2.2.2: indexes rebuilt only after a change (save, render or a reload from another window), so a tap stays quick with years of data */
 let IX=null;function dirty(){IX=null}
 function ix(){if(IX)return IX;const day={},bal={},cli={};
@@ -762,7 +776,7 @@ function summarize(list){
   return {rows,n:list.length,tot:list.reduce((s,e)=>s+e.price,0)};
 }
 
-let toastT;function toast(m,undo){const t=document.getElementById('toast');t.textContent=tr(m);t.classList.toggle('has-undo',!!undo);
+let toastT;function toast(m,undo){const t=document.getElementById('toast');t.textContent='';const x=document.createElement('span');x.textContent=tr(m);t.appendChild(x);t.classList.toggle('has-undo',!!undo);
   if(undo){const u=document.createElement('button');u.type='button';u.textContent=isEN()?'Undo':'Annulla';u.onclick=()=>{t.hidden=true;undo()};t.appendChild(u)}
   t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,undo?4500:1800)}
 function removePack(e){if(!e)return;S.entries=S.entries.filter(x=>x!==e);save();render();toast('Tolto 1 ripiegamento',()=>{if(!S.entries.includes(e))S.entries.push(e);save();render()})}
@@ -802,7 +816,7 @@ function applySkin(){
 }
 try{matchMedia('(prefers-color-scheme: light)').addEventListener('change',applySkin)}catch(e){}
 function backupDue(){const d=cfg().backupDays;return d>0&&!S.sample&&S.entries.length>0&&(!S.lastBackup||Date.now()-S.lastBackup>d*864e5)}
-function backupJSON(){return JSON.stringify({app:'Packing',saved:new Date().toISOString(),clients:S.clients,entries:S.entries,planned:S.planned,payments:S.payments,dayClients:S.dayClients,dayDone:S.dayDone,autoOpen:S.autoOpen||{},set:S.set,theme:S.theme,atmos:S.atmos||'tramonto'},null,1)}
+function backupJSON(){return JSON.stringify({app:'Packing',saved:new Date().toISOString(),clients:S.clients,entries:S.entries,planned:S.planned,payments:S.payments,dayClients:S.dayClients,dayDone:S.dayDone,autoOpen:S.autoOpen||{},reopened:S.reopened||{},set:S.set,theme:S.theme,atmos:S.atmos||'tramonto'},null,1)}
 function backupName(){return 'packing-backup-'+today()+'.json'}
 function downloadBackup(){
   try{const url=URL.createObjectURL(new Blob([backupJSON()],{type:'application/json'}));const l=document.createElement('a');l.href=url;l.download=backupName();document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
@@ -818,16 +832,20 @@ async function shareBackup(){
 const PREV_KEY=KEY+'.prima-del-ripristino';
 function cleanImport(d){
   if(!isObj(d)||!Array.isArray(d.clients)||!Array.isArray(d.entries))throw new Error('bad');
-  const r=repair({clients:d.clients,entries:d.entries,payments:d.payments,planned:d.planned,dayClients:d.dayClients,dayDone:d.dayDone,autoOpen:d.autoOpen,set:isObj(d.set)?d.set:S.set,theme:d.theme||S.theme});
+  const r=repair({clients:d.clients,entries:d.entries,payments:d.payments,planned:d.planned,dayClients:d.dayClients,dayDone:d.dayDone,autoOpen:d.autoOpen,reopened:d.reopened,set:isObj(d.set)?d.set:S.set,theme:d.theme||S.theme});
   const ids=new Set(r.clients.map(c=>c.id));
-  return {clients:r.clients,entries:r.entries.filter(e=>ids.has(e.clientId)),payments:r.payments.filter(p=>ids.has(p.clientId)),planned:r.planned,dayClients:r.dayClients,dayDone:r.dayDone,autoOpen:r.autoOpen||{},
+  return {clients:r.clients,entries:r.entries.filter(e=>ids.has(e.clientId)),payments:r.payments.filter(p=>ids.has(p.clientId)),planned:r.planned,dayClients:r.dayClients,dayDone:r.dayDone,autoOpen:r.autoOpen||{},reopened:r.reopened||{},
     set:r.set,theme:r.theme,atmos:THEMES[d.atmos]?d.atmos:(S.atmos||'tramonto'),look2:1,saved:typeof d.saved==='string'&&!isNaN(Date.parse(d.saved))?d.saved:''};
 }
-function askImport(d){view.pendingImport=cleanImport(d);view.importOpen=false;view.tab='set';render();const el=document.getElementById('importConfirm');el&&el.scrollIntoView({behavior:'smooth',block:'center'})}
+function askImport(d){view.pendingImport=cleanImport(d);view.noCopy=false;view.importOpen=false;view.tab='set';render();const el=document.getElementById('importConfirm');el&&el.scrollIntoView({behavior:'smooth',block:'center'})}
 function applyImport(){
   const n=view.pendingImport;if(!n)return;
-  try{localStorage.setItem(PREV_KEY,JSON.stringify({at:Date.now(),data:S}))}catch(e){}
-  const {saved,...data}=n;S={...data,lastBackup:Date.now(),weekendSeen:S.weekendSeen};view.pendingImport=null;
+  let kept=false;const copyNow=()=>{try{localStorage.setItem(PREV_KEY,JSON.stringify({at:Date.now(),data:S}));kept=true}catch(e){}};
+  copyNow();
+  /* 2.2.3: no room for the safety copy: say it and ask again instead of going on silently */
+  if(!kept&&!view.noCopy){view.noCopy=true;render();const el=document.getElementById('importConfirm');el&&el.scrollIntoView({block:'center'});return}
+  if(!kept)try{localStorage.removeItem(PREV_KEY)}catch(e){}
+  const {saved,...data}=n;S={...data,lastBackup:Date.now(),weekendSeen:S.weekendSeen};view.pendingImport=null;view.noCopy=false;
   closePast();save();applySkin();render();toast('Backup ripristinato');
 }
 /* 2.2.1: the copy kept by a restore lasts 7 days; undoing asks first and swaps (the data it replaces becomes the new copy, so nothing is lost) */
@@ -835,7 +853,9 @@ const PREV_DAYS=7;
 function prevCopy(){try{const r=localStorage.getItem(PREV_KEY);if(!r)return null;const p=JSON.parse(r);
   if(!isObj(p)||!isObj(p.data)||!(Date.now()-fin(p.at,0)<PREV_DAYS*864e5)){localStorage.removeItem(PREV_KEY);return null}return p}catch(e){return null}}
 function undoImport(){const p=prevCopy();view.confirmUndo=false;if(!p){render();return}
-  try{localStorage.setItem(PREV_KEY,JSON.stringify({at:Date.now(),data:S}))}catch(e){}
+  /* 2.2.3: free the old copy before writing the new one, and go back if the swap does not fit */
+  const cur=S;try{localStorage.removeItem(PREV_KEY);localStorage.setItem(KEY,JSON.stringify(p.data));localStorage.setItem(PREV_KEY,JSON.stringify({at:Date.now(),data:cur}))}
+  catch(e){S=cur;save();try{localStorage.setItem(PREV_KEY,JSON.stringify(p))}catch(x){}render();toast('Spazio insufficiente: salva prima un file di backup');return}
   S=repair(p.data);closePast();save();applySkin();render();toast('Dati precedenti ripristinati')}
 function dayIds(d){
   const ids=[...(S.dayClients[d]||[])];
@@ -844,10 +864,13 @@ function dayIds(d){
 }
 function closePast(){const t=today(),from=S.closedTo||'';if(from===t)return;
   const days=new Set([...Object.keys(S.dayClients||{}),...S.entries.map(e=>e.day)]);
-  days.forEach(d=>{if(d<t&&d>=from){const ids=dayIds(d);if(ids.length){const done=S.dayDone[d]||[],left=ids.filter(id=>!done.includes(id));
+  const re=S.reopened||{};
+  days.forEach(d=>{if(d<t&&(d>=from||re[d])){const ids=dayIds(d);if(ids.length){const done=S.dayDone[d]||[],left=ids.filter(id=>!done.includes(id)&&!(re[d]||[]).includes(id));
     if(left.length){S.autoOpen=S.autoOpen||{};S.autoOpen[d]=[...new Set([...(S.autoOpen[d]||[]),...left])]}
     S.dayDone[d]=[...new Set([...done,...ids])]}}});
-  S.closedTo=t;save()}
+  delete S.reopened;S.closedTo=t;save()}
+/* 2.2.3: a client reopened (or added) on a past day is closed again by the next closePast without counting as «left open», so the weekend keeps its star */
+function markLate(d,id){if(d>=today()||((S.autoOpen||{})[d]||[]).includes(id))return;const m=S.reopened||(S.reopened={}),l=m[d]||(m[d]=[]);if(!l.includes(id))l.push(id)}
 /* 2.2 weekend: a day is closed when every client of that day was marked «Finito» by hand.
    Days that closePast had to close (left open overnight) are remembered in S.autoOpen  and count as open; since 2.2.2 they are saved in backups too. */
 function dayState(d){const ids=dayIds(d);if(!ids.length)return 'empty';
@@ -866,10 +889,12 @@ function checkWeekend(){const sun=sundayBefore(today());if((S.weekendSeen||'')>=
   if(!first&&weekendState(sun)==='closed')view.weekNote=weekStreak(sun)}
 function searchResults(raw){
   const q=raw.trim().toLowerCase(),active=new Set(dayIds(view.day));
-  const list=S.clients.filter(c=>!active.has(c.id)&&(!q||(c.name+' '+(c.note||'')).toLowerCase().includes(q))).sort((a,b)=>a.name.localeCompare(b.name,isEN()?'en':'it'));
-  let html=list.map(c=>`<button class="res" data-act="dayAdd" data-id="${esc(c.id)}"><span class="grow"><span data-u>${esc(c.name)}</span>${c.note?`<br><span class="muted small clip1" data-u>${esc(c.note.split('\n')[0])}</span>`:''}</span><span class="muted small">${eur(c.price)}</span></button>`).join('');
+  const list=S.clients.filter(c=>!active.has(c.id)&&(!c.archived||q)&&(!q||(c.name+' '+(c.note||'')).toLowerCase().includes(q))).sort((a,b)=>a.name.localeCompare(b.name,isEN()?'en':'it'));
+  let html=list.map(c=>`<button class="res" data-act="dayAdd" data-id="${esc(c.id)}"><span class="grow"><span data-u>${esc(c.name)}</span>${c.archived?' <span class="pill cred">Archiviato</span>':''}${c.note?`<br><span class="muted small clip1" data-u>${esc(c.note.split('\n')[0])}</span>`:''}</span><span class="muted small">${eur(c.price)}</span></button>`).join('');
+  const here=q?S.clients.filter(c=>active.has(c.id)&&c.name.toLowerCase().includes(q)):[];
+  if(here.length)html+=`<div class="muted small pad-row"><span>Già nella giornata:</span> <span data-u>${here.map(c=>esc(c.name)).join(', ')}</span></div>`;
   if(q&&!S.clients.some(c=>c.name.toLowerCase()===q))html+=`<button class="res new" data-act="createFromSearch">+ Nuovo cliente «${esc(raw.trim())}» a ${eur(cfg().price)}</button>`;
-  if(!html)html=`<div class="muted small pad-row">${S.clients.length?'Tutti i clienti sono già nella giornata.':'Scrivi un nome per creare il primo cliente.'}</div>`;
+  if(!html)html=`<div class="muted small pad-row">${activeClients().length?'Tutti i clienti sono già nella giornata.':'Scrivi un nome per creare il primo cliente.'}</div>`;
   return html;
 }
 function renderConta(){
@@ -963,7 +988,8 @@ function rankDetail(r,i,kind,inline){
   const prevKey=kind==='all'?null:rankPeriod(kind,-1).key;
   let trend='';
   if(prevKey!==null){const p=rankStats(prevKey).find(x=>x.id===r.id);const pl=rankPeriod(kind,-1).short;
-    if(!p)trend=`<span class="up">▲ nuovo rispetto a ${pl}</span>`;
+    if(p&&!p.tot)trend=''; /* nothing to compare with */
+    else if(!p)trend=`<span class="up">▲ nuovo rispetto a ${pl}</span>`;
     else{const pct=Math.round((r.tot-p.tot)/p.tot*100);trend=pct>0?`<span class="up">▲ +${pct}% rispetto a ${pl}</span>`:pct<0?`<span class="dn">▼ ${pct}% rispetto a ${pl}</span>`:`<span class="muted small">= come ${pl}</span>`}}
   const due=Math.max(0,balance(r.id).due),days=r.days.size,c=clientById(r.id);
   return `<div class="rdet" id="rdet-${esc(r.id)}">
@@ -1069,12 +1095,11 @@ function cliLedger(c){
 /* 2.2.1: «+ Nuovo cliente» at the top and a filter once the list is long */
 function cliRows(){
   const q=(view.cliQ||'').trim().toLowerCase();
-  const list=S.clients.filter(c=>!q||c.id===view.editCli||c.id===view.confirm||(c.name+' '+(c.note||'')).toLowerCase().includes(q));
+  const list=activeClients().filter(c=>!q||c.id===view.editCli||c.id===view.confirm||(c.name+' '+(c.note||'')).toLowerCase().includes(q));
   if(!list.length)return `<div class="pad-row muted small">Nessun cliente trovato.</div>`;
   return list.map(c=>{
     if(view.confirm===c.id){
-      const n=entriesOf(c.id).length;
-      return `<div class="row wrap"><span class="grow">Eliminare <b data-u>${esc(c.name)}</b>${n?` e i suoi ${n} ripiegamenti`:''}?</span>
+      return `<div class="row wrap"><span class="grow">Eliminare <b data-u>${esc(c.name)}</b>?</span>
       <div class="actions"><button class="btn danger" data-act="delCli" data-id="${esc(c.id)}">Elimina</button><button class="btn ghost" data-act="cancelDel">Annulla</button></div></div>`}
     if(view.editCli!==c.id){
       return `<div class="crow"><button class="crow-btn" data-act="editCli" data-id="${esc(c.id)}" aria-label="Modifica ${esc(c.name)}"><span class="grow"><span class="nm" data-u>${esc(c.name)}</span>
@@ -1084,14 +1109,23 @@ function cliRows(){
       <label class="f">Prezzo<span class="eurin"><input type="text" inputmode="decimal" class="price-in" id="cp-${esc(c.id)}" data-cprice="${esc(c.id)}" value="${c.price}"><span aria-hidden="true">€</span></span></label></div>
       ${cliLedger(c)}
       <div class="inset"><textarea class="note-in" id="cn-${esc(c.id)}" data-cnote="${esc(c.id)}" rows="2" placeholder="Note fisse: vela, preferenze, accordi…">${esc(c.note||'')}</textarea>
-      <div class="actions mt-1"><button class="btn primary" data-act="editCli" data-id="">Fatto</button><button class="btn" data-act="payFrom" data-id="${esc(c.id)}">+ Pagamento o anticipo</button><button class="btn ghost danger push" data-act="askDel" data-id="${esc(c.id)}">Elimina</button></div></div></div>`}).join('');
+      <div class="actions mt-1"><button class="btn primary" data-act="editCli" data-id="">Fatto</button><button class="btn" data-act="payFrom" data-id="${esc(c.id)}">+ Pagamento o anticipo</button>${hasHistory(c.id)?`<button class="btn ghost push" data-act="archive" data-id="${esc(c.id)}">Archivia</button>`:`<button class="btn ghost danger push" data-act="askDel" data-id="${esc(c.id)}">Elimina</button>`}</div></div></div>`}).join('');
+}
+function archivedRows(){
+  return S.clients.filter(c=>c.archived).sort((a,b)=>a.name.localeCompare(b.name,isEN()?'en':'it')).map(c=>{
+    if(view.confirm===c.id)return `<div class="row wrap"><span class="grow">Eliminare per sempre <b data-u>${esc(c.name)}</b>?<br><span class="muted small">Spariscono ${entriesOf(c.id).length} ripiegamenti e ${S.payments.filter(p=>p.clientId===c.id).length} pagamenti, anche dai guadagni dei mesi passati.</span></span>
+      <div class="actions"><button class="btn danger" data-act="delCli" data-id="${esc(c.id)}">Elimina</button><button class="btn ghost" data-act="cancelDel">Annulla</button></div></div>`;
+    return `<div class="crow arch"><div class="row"><span class="grow"><span class="nm" data-u>${esc(c.name)}</span>${cliLedger(c)}</span></div>
+      <div class="actions inset"><button class="btn small" data-act="unarchive" data-id="${esc(c.id)}">Riprendi</button><button class="btn ghost danger small push" data-act="askDel" data-id="${esc(c.id)}">Elimina per sempre</button></div></div>`}).join('');
 }
 function renderCli(){
+  const act=activeClients().length,arch=S.clients.length-act;
   return `<div class="hrow"><h2>Clienti</h2>${view.adding?'':`<button class="btn small ${view.editCli?'':'primary'}" data-act="addOpen">+ Nuovo cliente</button>`}</div>
   <p class="muted small hint">Tocca un cliente per cambiare nome, prezzo o note. Il prezzo vale per i nuovi ripiegamenti.</p>
   ${view.adding?addForm():''}
-  ${S.clients.length>5?`<input type="search" id="cliSearch" class="cli-q" value="${esc(view.cliQ||'')}" placeholder="Cerca cliente" aria-label="Cerca cliente" autocomplete="off" enterkeyhint="done">`:''}
-  ${S.clients.length?`<div class="card" id="cliList">${cliRows()}</div>`:`<div class="empty">Nessun cliente.</div>`}
+  ${act>5?`<input type="search" id="cliSearch" class="cli-q" value="${esc(view.cliQ||'')}" placeholder="Cerca cliente" aria-label="Cerca cliente" autocomplete="off" enterkeyhint="done">`:''}
+  ${act?`<div class="card" id="cliList">${cliRows()}</div>`:`<div class="empty">Nessun cliente.</div>`}
+  ${arch?fold('arch','Archiviati',`${arch} ${arch===1?'cliente':'clienti'} · lo storico resta nei guadagni`,`<div class="card">${archivedRows()}</div>`):''}
   <p class="muted small hint">Backup, prezzo per i nuovi clienti e metodi di pagamento sono nelle Impostazioni (ingranaggio in alto).</p>`;
 }
 
@@ -1128,9 +1162,9 @@ function renderSet(){
   <h2>Prezzi</h2>
   <div class="card"><div class="form">
     <label class="f">Prezzo standard per i nuovi clienti (€)<input type="text" inputmode="decimal" id="set-price" data-set="price" value="${c.price}"></label>
-    ${view.confirmPrice?`<div class="banner solid">Mettere ${eur(c.price)} a tutti i ${S.clients.length} clienti? I ripiegamenti già segnati non cambiano.
+    ${view.confirmPrice?`<div class="banner solid">Mettere ${eur(c.price)} a tutti i ${activeClients().length} clienti? I ripiegamenti già segnati non cambiano.
       <span class="actions"><button class="btn primary" data-act="priceAllDo">Conferma</button><button class="btn ghost" data-act="priceAllNo">Annulla</button></span></div>`
-    :`<div class="actions"><button class="btn" data-act="priceAllAsk" ${S.clients.length?'':'disabled'}>Applica a tutti i clienti</button></div>`}
+    :`<div class="actions"><button class="btn" data-act="priceAllAsk" ${activeClients().length?'':'disabled'}>Applica a tutti i clienti</button></div>`}
   </div></div>
 
   <h2>Metodi di pagamento</h2>
@@ -1164,8 +1198,8 @@ function renderSet(){
   ${view.pendingImport?(()=>{const n=view.pendingImport,dt=n.saved?fmtDay(dayKey(new Date(n.saved))):'';return `<div class="card warn" id="importConfirm"><div class="form">
     <b>Ripristinare questo backup?</b>
     <span class="small">${dt?`Backup del ${dt} · `:''}${n.clients.length} clienti · ${n.entries.length} ripiegamenti · ${n.payments.length} pagamenti</span>
-    <span class="muted small">I dati attuali verranno sostituiti. Ne tengo una copia, così puoi annullare il ripristino.</span>
-    <div class="actions"><button class="btn primary" data-act="importYes">Ripristina</button><button class="btn ghost" data-act="importNo">Annulla</button></div></div></div>`})():''}
+    ${view.noCopy?`<span class="small c-warn">Sul telefono non c'è spazio per la copia dei dati attuali: se continui non potrai annullare il ripristino. Salva prima un file di backup.</span>`:`<span class="muted small">I dati attuali verranno sostituiti. Ne tengo una copia, così puoi annullare il ripristino.</span>`}
+    <div class="actions"><button class="btn primary" data-act="importYes">${view.noCopy?'Ripristina senza copia':'Ripristina'}</button><button class="btn ghost" data-act="importNo">Annulla</button></div></div></div>`})():''}
   ${(()=>{const p=prevCopy();if(!p)return '';const dt=fmtDay(dayKey(new Date(p.at)));
     return view.confirmUndo?`<div class="card warn"><div class="form"><b>Tornare ai dati del ${dt}?</b>
     <span class="muted small">I dati di adesso vengono messi da parte: se cambi idea, li riprendi con lo stesso tasto.</span>
@@ -1219,7 +1253,7 @@ function tipsSection(){
   const mm=tipsSum(p=>p.day.startsWith(m)),yy=tipsSum(p=>p.day.startsWith(y)),all=tipsSum(()=>true);
   const by={};S.payments.forEach(p=>{if(p.tip&&clientById(p.clientId))by[p.clientId]=(by[p.clientId]||0)+p.tip});
   const top=Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,3);
-  const opts=[...S.clients].sort((a,b)=>a.name.localeCompare(b.name,isEN()?'en':'it')).map(c=>`<option value="${esc(c.id)}" data-u>${esc(c.name)}</option>`).join('');
+  const opts=activeClients().sort((a,b)=>a.name.localeCompare(b.name,isEN()?'en':'it')).map(c=>`<option value="${esc(c.id)}" data-u>${esc(c.name)}</option>`).join('');
   const form=view.tipOpen?`<div class="form bt">
       <div class="two"><label class="f">Cliente<select id="tipClient"><option value="">Scegli…</option>${opts}</select></label>
       <label class="f">Mancia €<input type="text" inputmode="decimal" id="tipAmount"></label></div>
@@ -1229,12 +1263,12 @@ function tipsSection(){
   <div class="card tips">
     <div class="tipgrid"><div><span class="k">Questo mese</span><b>${eur(mm)}</b></div><div><span class="k">Quest'anno</span><b>${eur(yy)}</b></div><div><span class="k">In totale</span><b>${eur(all)}</b></div></div>
     ${top.length?`<div class="tiptop">${top.map(([id,v],i)=>`<span><i class="rk mini r${i+1}">${i+1}</i><span data-u>${esc(clientById(id).name)}</span> <b>${eur(v)}</b></span>`).join('')}</div>`:''}
-    ${view.tipOpen?form:`<div class="actions inset"><button class="btn" data-act="tipOpen" ${S.clients.length?'':'disabled'}>+ Mancia senza pagamento</button></div>`}
+    ${view.tipOpen?form:`<div class="actions inset"><button class="btn" data-act="tipOpen" ${activeClients().length?'':'disabled'}>+ Mancia senza pagamento</button></div>`}
   </div>`;
 }
 
 function renderPag(){
-  const all=S.clients.map(c=>({c,...balance(c.id)}));
+  const all=S.clients.map(c=>({c,...balance(c.id)})).filter(x=>!x.c.archived||x.due!==0); /* an archived client stays here until the balance is settled */
   const list=all.filter(x=>x.due>0).sort((a,b)=>b.due-a.due);
   const others=all.filter(x=>x.due<=0).sort((a,b)=>a.c.name.localeCompare(b.c.name,isEN()?'en':'it'));
   if(others.some(x=>x.c.id===view.payFor))view.folds.others=true;
@@ -1271,7 +1305,14 @@ function renderPag(){
 }
 
 /* 2.2.1: if a screen fails, show a way out instead of a blank page (the data is not touched) */
-function render(){dirty();try{renderMain();afterRender()}catch(e){try{console.error(e)}catch(x){}
+/* 2.2.3: leaving a field by tapping a button fires «change» in the middle of the tap; redrawing then would replace the button and lose the tap.
+   renderSoon waits for that tap to finish. */
+let pressing=false,late=false,lateT;
+function renderSoon(){if(pressing)late=true;else render()}
+function endPress(){clearTimeout(lateT);pressing=false;if(late)render()}
+document.addEventListener('pointerdown',()=>{clearTimeout(lateT);pressing=true},true);
+['pointerup','pointercancel'].forEach(n=>document.addEventListener(n,()=>{clearTimeout(lateT);lateT=setTimeout(endPress,400)},true));
+function render(){late=false;dirty();try{renderMain();afterRender()}catch(e){try{console.error(e)}catch(x){}
   document.getElementById('app').innerHTML=`<div class="card warn"><div class="form"><b>Questa pagina non si apre: qualcosa non va nei dati salvati.</b>
   <span class="small">I dati non sono stati cancellati. Per sicurezza invia subito un backup; poi puoi ripristinarne uno dalle Impostazioni (ingranaggio in alto).</span>
   <div class="actions"><button class="btn primary" data-act="shareBackup">Invia backup</button></div></div></div>`;translateDom()}}
@@ -1290,6 +1331,8 @@ function renderMain(){
 function afterRender(){if(view.liveWeek){view.liveWeek=false;if(S.weekendSeen!==today()){S.weekendSeen=today();save()}}}
 function fitNumbers(){document.querySelectorAll('.totals .v,.tips .tipgrid b').forEach(el=>{el.style.fontSize='';let f=parseFloat(getComputedStyle(el).fontSize);
   while(el.scrollWidth>el.clientWidth+1&&f>16){f-=2;el.style.fontSize=f+'px'}});
+  /* 2.2.3: the numbers of one strip keep the same size, so they stay on one line */
+  document.querySelectorAll('.totals').forEach(t=>{const v=[...t.querySelectorAll('.v')],m=Math.min(...v.map(e=>parseFloat(getComputedStyle(e).fontSize)));v.forEach(e=>{if(parseFloat(getComputedStyle(e).fontSize)>m)e.style.fontSize=m+'px'})});
   /* long dates and card labels shrink a little before they would be cut */
   const rg=document.createRange(),wide=el=>{rg.selectNodeContents(el);return rg.getBoundingClientRect().width>el.clientWidth+.1};
   document.querySelectorAll('.daybar .daylabel .date,.totals .k').forEach(el=>{el.style.fontSize='';let f=parseFloat(getComputedStyle(el).fontSize),min=el.classList.contains('k')?8.5:15;
@@ -1343,9 +1386,16 @@ document.addEventListener('click',ev=>{
     case 'editCli':view.editCli=id||null;view.confirm=null;render();break;
     case 'askDel':view.confirm=id;render();break;
     case 'cancelDel':view.confirm=null;render();break;
-    case 'delCli':S.clients=S.clients.filter(c=>c.id!==id);S.entries=S.entries.filter(e=>e.clientId!==id);S.payments=S.payments.filter(p=>p.clientId!==id);
-      for(const m of [S.dayClients,S.dayDone])for(const d in m){m[d]=m[d].filter(x=>x!==id);if(!m[d].length)delete m[d]}
-      view.confirm=null;save();render();break;
+    case 'archive':{const c=clientById(id);if(!c)break;const d=today(),l=S.dayClients[d]||[],was=l.includes(id)&&!entriesOn(d).some(e=>e.clientId===id);
+      c.archived=true;if(was)S.dayClients[d]=l.filter(x=>x!==id);view.editCli=null;save();render();
+      toast(c.name+' archiviato',()=>{const k=clientById(id);if(!k)return;delete k.archived;if(was){const m=S.dayClients[d]||(S.dayClients[d]=[]);if(!m.includes(id))m.push(id)}save();render()});break}
+    case 'unarchive':{const c=clientById(id);if(!c)break;delete c.archived;save();render();toast(c.name+' di nuovo tra i clienti');break}
+    case 'delCli':{const c=clientById(id);if(!c)break;
+      const keep={clients:S.clients,entries:S.entries,payments:S.payments,maps:['dayClients','dayDone','autoOpen','reopened'].map(k=>[k,S[k]?JSON.stringify(S[k]):null])};
+      S.clients=S.clients.filter(c=>c.id!==id);S.entries=S.entries.filter(e=>e.clientId!==id);S.payments=S.payments.filter(p=>p.clientId!==id);
+      for(const m of [S.dayClients,S.dayDone,S.autoOpen||{},S.reopened||{}])for(const d in m){m[d]=m[d].filter(x=>x!==id);if(!m[d].length)delete m[d]}
+      view.confirm=null;save();render();
+      toast(c.name+' eliminato',()=>{S.clients=keep.clients;S.entries=keep.entries;S.payments=keep.payments;keep.maps.forEach(([k,v])=>{if(v)S[k]=JSON.parse(v)});save();render()});break}
     case 'calPrev':case 'calNext':{const[y,m]=view.calMonth.split('-').map(Number);const d=new Date(y,m-1+(a==='calNext'?1:-1),1);view.calMonth=d.getFullYear()+'-'+pad(d.getMonth()+1);render();break}
     case 'monthPick':{const[y,m]=b.dataset.k.split('-').map(Number);const last=dayKey(new Date(y,m,0));view.day=last>today()?today():last;view.range='month';view.folds.tot=true;render();const fe=document.getElementById('fold-tot');fe&&fe.scrollIntoView({behavior:'smooth',block:'start'});break}
     case 'setLang':S.set.lang=b.dataset.v;document.documentElement.lang=S.set.lang;save();render();toast(S.set.lang==='en'?'Language: English':'Lingua: italiano');break;
@@ -1358,7 +1408,7 @@ document.addEventListener('click',ev=>{
       if(S.set.defMethod===m)S.set.defMethod=S.set.methods[0];save();render();toast(m+' tolto');break}
     case 'priceAllAsk':view.confirmPrice=true;render();break;
     case 'priceAllNo':view.confirmPrice=false;render();break;
-    case 'priceAllDo':S.clients.forEach(c=>c.price=S.set.price);view.confirmPrice=false;save();render();toast('Prezzo aggiornato per tutti');break;
+    case 'priceAllDo':activeClients().forEach(c=>c.price=S.set.price);view.confirmPrice=false;save();render();toast('Prezzo aggiornato per tutti');break;
     case 'wipeAsk':view.confirmWipe=true;render();break;
     case 'wipeNo':view.confirmWipe=false;render();break;
     case 'wipeDo':S={clients:[],entries:[],planned:{},payments:[],dayClients:{},dayDone:{},set:S.set,theme:S.theme,atmos:S.atmos,look2:1};view.confirmWipe=false;save();render();toast('Dati cancellati');break;
@@ -1370,14 +1420,14 @@ document.addEventListener('click',ev=>{
     case 'shareBackup':shareBackup();break;
     case 'saveBackup':downloadBackup();break;
     case 'doneOn':{const l=S.dayDone[view.day]||(S.dayDone[view.day]=[]);if(!l.includes(id))l.push(id);if(S.autoOpen&&S.autoOpen[view.day]){S.autoOpen[view.day]=S.autoOpen[view.day].filter(x=>x!==id);if(!S.autoOpen[view.day].length)delete S.autoOpen[view.day]}save();const c=clientById(id);render();toast((c?c.name:'')+' spostato tra i finiti');break}
-    case 'doneOff':{S.dayDone[view.day]=(S.dayDone[view.day]||[]).filter(x=>x!==id);save();const c=clientById(id);render();toast((c?c.name:'')+' riaperto');break}
+    case 'doneOff':{S.dayDone[view.day]=(S.dayDone[view.day]||[]).filter(x=>x!==id);markLate(view.day,id);save();const c=clientById(id);render();toast((c?c.name:'')+' riaperto');break}
     case 'pickOpen':view.pickOpen=true;view.pickQ='';render();break;
     case 'pickClose':view.pickOpen=false;view.pickQ='';render();break;
-    case 'dayAdd':{const l=S.dayClients[view.day]||(S.dayClients[view.day]=[]);if(!l.includes(id))l.push(id);save();const c=clientById(id);render();toast((c?c.name:'Cliente')+' aggiunto');break}
+    case 'dayAdd':{const l=S.dayClients[view.day]||(S.dayClients[view.day]=[]);if(!l.includes(id))l.push(id);const c=clientById(id);if(c)delete c.archived;markLate(view.day,id);view.pickQ='';save();render();toast((c?c.name:'Cliente')+' aggiunto');break}
     case 'dayRemove':{S.dayClients[view.day]=(S.dayClients[view.day]||[]).filter(x=>x!==id);S.dayDone[view.day]=(S.dayDone[view.day]||[]).filter(x=>x!==id);save();render();break}
     case 'createFromSearch':{const name=(document.getElementById('search').value||'').trim();if(!name)break;view.pickQ='';
       if(S.sample)S={clients:[],entries:[],planned:S.planned,payments:[],dayClients:{},dayDone:{},set:S.set,theme:S.theme,atmos:S.atmos,look2:1};
-      const c={id:uid(),name,price:cfg().price};S.clients.push(c);(S.dayClients[view.day]||(S.dayClients[view.day]=[])).push(c.id);save();render();toast(name+' aggiunto');break}
+      const c={id:uid(),name,price:cfg().price};S.clients.push(c);(S.dayClients[view.day]||(S.dayClients[view.day]=[])).push(c.id);markLate(view.day,c.id);save();render();toast(name+' aggiunto');break}
     case 'payFrom':view.tab='pag';view.editCli=null;b.dataset.act='payOpen';/* falls through */
     case 'payOpen':view.payFor=id;view.payMethod=cfg().methods.includes(view.payMethod)?view.payMethod:(cfg().methods.includes(cfg().defMethod)?cfg().defMethod:cfg().methods[0]);render();const pa=document.getElementById('payAmount');if(pa)pa.scrollIntoView({block:'center'});break;
     case 'payClose':view.payFor=null;render();break;
@@ -1386,9 +1436,9 @@ document.addEventListener('click',ev=>{
       const adv=balance(id).due<=0;
       let tip=num(document.getElementById('payTip').value);tip=isNaN(tip)||tip<0?0:Math.min(tip,v);
       S.payments.push({id:uid(),clientId:id,day:today(),ts:Date.now(),amount:v,tip,method:view.payMethod||cfg().defMethod});dirty();
-      let moved=false;if(balance(id).due<=0&&dayIds(today()).includes(id)){const l=S.dayDone[today()]||(S.dayDone[today()]=[]);if(!l.includes(id)){l.push(id);moved=true}}
+      let moved=false;if(!adv&&balance(id).due<=0&& /* 2.2.3: an advance is not a settlement, the client stays open */dayIds(today()).includes(id)){const l=S.dayDone[today()]||(S.dayDone[today()]=[]);if(!l.includes(id)){l.push(id);moved=true}}
       save();view.payFor=null;render();
-      if(moved&&!adv){const d=today();toast('Saldato: spostato tra i finiti di oggi',()=>{S.dayDone[d]=(S.dayDone[d]||[]).filter(x=>x!==id);save();render()});break}
+      if(moved){const d=today();toast('Saldato: spostato tra i finiti di oggi',()=>{S.dayDone[d]=(S.dayDone[d]||[]).filter(x=>x!==id);save();render()});break}
       toast(adv&&!tip?'Anticipo registrato':(tip?`Pagamento registrato, mancia ${eur(tip)}`:'Pagamento registrato'));break}
     case 'tipOpen':view.tipOpen=true;view.payMethod=cfg().methods.includes(cfg().defMethod)?cfg().defMethod:cfg().methods[0];render();break;
     case 'tipClose':view.tipOpen=false;render();break;
@@ -1401,7 +1451,7 @@ document.addEventListener('click',ev=>{
     case 'calGo':view.day=view.calSel;view.tab='conta';render();break;
     case 'icsAll':{const keys=Object.keys(S.planned).filter(x=>x>=today()).sort();
       try{const url=URL.createObjectURL(new Blob([icsText(keys)],{type:'text/calendar'}));const l=document.createElement('a');l.href=url;l.download='packing-giorni.ics';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);toast('File calendario creato')}catch(e){toast('Esportazione non disponibile qui')}break}
-    case 'exportData':copy(JSON.stringify({clients:S.clients,entries:S.entries,planned:S.planned,payments:S.payments,dayClients:S.dayClients,dayDone:S.dayDone,autoOpen:S.autoOpen||{},set:S.set,theme:S.theme,atmos:S.atmos||'tramonto'}),'Backup copiato');break;
+    case 'exportData':copy(JSON.stringify({clients:S.clients,entries:S.entries,planned:S.planned,payments:S.payments,dayClients:S.dayClients,dayDone:S.dayDone,autoOpen:S.autoOpen||{},reopened:S.reopened||{},set:S.set,theme:S.theme,atmos:S.atmos||'tramonto'}),'Backup copiato');break;
     case 'importOpen':view.importOpen=true;render();break;
     case 'importClose':view.importOpen=false;render();break;
     case 'importDo':{try{askImport(JSON.parse(document.getElementById('importBox').value))}catch(e){toast('Testo non valido: incolla il backup completo')}break}
@@ -1429,17 +1479,18 @@ document.addEventListener('submit',ev=>{
 });
 document.addEventListener('change',ev=>{
   const t=ev.target,v=num(t.value);
-  if(t.dataset.price){const e=S.entries.find(x=>x.id===t.dataset.price);if(e&&!isNaN(v)&&v>=0){e.price=v;save();render()}}
+  if(t.dataset.price){const e=S.entries.find(x=>x.id===t.dataset.price);if(e&&!isNaN(v)&&v>=0){e.price=v;save();renderSoon()}}
   if(t.dataset.cprice){const c=clientById(t.dataset.cprice);if(c&&!isNaN(v)&&v>=0){c.price=v;save();toast('Prezzo aggiornato')}}
   if(t.id==='importFile'&&t.files&&t.files[0]){const r=new FileReader();r.onload=()=>{try{askImport(JSON.parse(r.result))}catch(e){toast('File non valido: scegli un backup di Packing')}t.value=''};r.readAsText(t.files[0]);return}
-  if(t.id==='planToggle'){if(t.checked)S.planned[view.calSel]=S.planned[view.calSel]||'';else delete S.planned[view.calSel];save();render();return}
-  if(t.id==='planNote'){S.planned[view.calSel]=t.value.trim();save();render();return}
+  if(t.id==='planToggle'){if(t.checked)S.planned[view.calSel]=S.planned[view.calSel]||'';else delete S.planned[view.calSel];save();renderSoon();return}
+  if(t.id==='planNote'){S.planned[view.calSel]=t.value.trim();save();renderSoon();return}
   if(t.dataset.set==='name'){S.set.name=t.value.trim();save();toast('Nome salvato');return}
-  if(t.dataset.set==='price'){const v=num(t.value);if(!isNaN(v)&&v>=0){S.set.price=v;save();render();toast('Prezzo standard: '+eur(v))}return}
+  if(t.dataset.set==='price'){const v=num(t.value);if(!isNaN(v)&&v>=0){S.set.price=v;save();renderSoon();toast('Prezzo standard: '+eur(v))}return}
   if(t.dataset.toggle){S.set[t.dataset.toggle]=t.checked;save();return}
   if(t.dataset.cnote){const c=clientById(t.dataset.cnote);if(c){c.note=t.value.trim();save();toast('Nota salvata')}return}
   if(t.dataset.name){const c=clientById(t.dataset.name);const n=t.value.trim();if(c&&n){c.name=n;save()}}
 });
+document.addEventListener('click',endPress); /* after the main click handler */
 let lastToday=today();
 function checkDay(){const t=today();if(t===lastToday)return;
   if(view.day===lastToday)view.day=t;if(view.calSel===lastToday)view.calSel=t;if(view.calMonth===lastToday.slice(0,7))view.calMonth=t.slice(0,7);
