@@ -518,6 +518,15 @@ html[data-atmos=tramonto][data-mode=light] .fest.week{background-image:url("data
 .payrow .pd{display:flex;flex-direction:column;line-height:1.3}
 .payrow .pd>span{white-space:nowrap}
 .payrow .pill{justify-self:end}
+.pbtns{display:flex;gap:var(--s-15);justify-self:end}
+.bill{white-space:pre-wrap;overflow-wrap:anywhere;font-size:var(--fs-meta);line-height:1.5;background:var(--panel-2);border-radius:var(--r-s);padding:var(--s-3) var(--s-35);max-height:46vh;overflow-y:auto;-webkit-user-select:text;user-select:text}
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;min-height:44px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-s);padding:var(--s-25) var(--s-3);color:var(--fg);font:inherit;font-size:var(--fs-body);text-align:left}
+input[type=date]::-webkit-date-and-time-value{text-align:left}
+.tonow{align-self:center}
+#billBox .btn.primary{flex:1 0 100%;justify-content:center}
+.paybox .two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:var(--s-25)}
+.foldbody .daybar{background:none}
+.hbtns{display:flex;gap:var(--s-15);flex:none}
 .payrow .btn{justify-self:end;padding:var(--s-15) var(--s-3);font-size:var(--fs-meta)}
 /* Calendar: counts in the atmosphere colour, a legend for every mark */
 .cal .d .n{color:var(--accent)}
@@ -572,6 +581,9 @@ const fmtDay=k=>{const s=parseDay(k).toLocaleDateString(LOC(),{weekday:'long',da
 const isEN=()=>{try{return S.set.lang==='en'}catch(e){return false}};
 const LOC=()=>isEN()?'en-GB':'it-IT';
 const EN={
+'Conto':'Account','Manda il conto':'Send account','Dall\'ultimo saldo':'Since last settled','Invia su WhatsApp':'Send on WhatsApp','Altre app':'Other apps','Copia':'Copy','Chiudi':'Close','Conto copiato':'Account copied',
+'Questa settimana':'This week','Settimana precedente':'Previous week','Settimana successiva':'Next week',
+'Data':'Date','Salva data':'Save date','Cambia la data del pagamento':'Change payment date','Data del pagamento cambiata':'Payment date changed','Controlla la data: non può essere futura':'Check the date: it can’t be in the future',
 'Archivia':'Archive','Archiviato':'Archived','Archiviati':'Archived','Riprendi':'Bring back','Elimina per sempre':'Delete forever','Eliminare per sempre':'Delete forever','Già nella giornata:':'Already on this day:',
 'Ripristina senza copia':'Restore without a copy','Spazio insufficiente: salva prima un file di backup':'Not enough space: save a backup file first',
 'Sul telefono non c\'è spazio per la copia dei dati attuali: se continui non potrai annullare il ripristino. Salva prima un file di backup.':'There is no room on the phone for a copy of the current data: if you go on, you can’t undo the restore. Save a backup file first.',
@@ -653,7 +665,7 @@ const ENP=[
 [/^\+ Nuovo cliente «(.+)» a (.+)$/,'+ New client “$1” at $2'],[/^di cui mancia (.+)$/,'of which tip $1'],[/^(\d+) (?:ripiegamenti|ripiegamento)$/,'$1 packs'],
 [/^(.+) · (Contanti|Bonifico|Altro)$/,(m,a,b)=>a+' · '+EN[b]],
 [/^Aggiungi un ripiegamento per (.+), ne ha (\d+)$/,'Add a pack for $1, has $2'],[/^Aggiungi un ripiegamento per (.+)$/,'Add a pack for $1'],[/^Togli l'ultimo ripiegamento di (.+)$/,'Remove the last pack of $1'],[/^Togli (.+) dalla giornata$/,'Remove $1 from the day'],
-[/^Dettagli di (.+)$/,'Details of $1'],[/^Togli (.+)$/,'Remove $1'],[/^Elimina (?!ripiegamento delle )(.+)$/,'Delete $1'],
+[/^Conto di (.+)$/,'Account for $1'],[/^Dettagli di (.+)$/,'Details of $1'],[/^Togli (.+)$/,'Remove $1'],[/^Elimina (?!ripiegamento delle )(.+)$/,'Delete $1'],
 // toasts
 [/^Backup del (.+) · (\d+) clienti · (\d+) ripiegamenti · (\d+) pagamenti$/,'Backup of $1 · $2 clients · $3 packs · $4 payments'],[/^(\d+) clienti · (\d+) ripiegamenti · (\d+) pagamenti$/,'$1 clients · $2 packs · $3 payments'],[/^Annulla l'ultimo ripristino \(dati del (.+)\)$/,'Undo last restore (data from $1)'],[/^Finiti oggi · (\d+)$/,'Finished today · $1'],[/^Finiti · (\d+)$/,'Finished · $1'],[/^(.+) spostato tra i finiti$/,'$1 moved to finished'],[/^(.+) riaperto$/,'$1 reopened'],[/^Segna (.+) come finito$/,'Mark $1 as finished'],[/^(.+) aggiunto$/,'$1 added'],[/^(.+) tolto$/,'$1 removed'],[/^(.+) c'è già$/,'$1 already exists'],[/^Prezzo standard: (.+)$/,'Standard price: $1'],[/^Mancia registrata: (.+)$/,'Tip recorded: $1'],
 [/^Pagamento registrato, mancia (.+)$/,'Payment recorded, tip $1'],
@@ -748,7 +760,7 @@ const THEMES=window.THEMES;
 if(!THEMES[S.atmos])S.atmos=({azzurro:'cielo',verde:'pino',rosa:'rosa'})[S.set.accent]||'tramonto';
 S.look2=1;delete S.set.accent;
 const cfg=()=>S.set;
-const APP_VERSION='2.2.3';
+const APP_VERSION='2.3';
 let view={folds:{tot:true},tab:'conta',day:today(),range:'day',editing:null,adding:false,confirm:null,importOpen:false,calMonth:today().slice(0,7),calSel:today()};
 
 const clientById=id=>S.clients.find(c=>c.id===id);
@@ -763,13 +775,30 @@ function ix(){if(IX)return IX;const day={},bal={},cli={};
   return IX={day,bal,cli}}
 const entriesOn=day=>(ix().day[day]||[]).slice();
 const entriesOf=cid=>(ix().cli[cid]||[]).slice();
-function inRange(e){
-  if(view.range==='day')return e.day===view.day;
-  if(view.range==='all')return true;
-  const d=parseDay(view.day),x=parseDay(e.day);
-  if(view.range==='month')return x.getFullYear()===d.getFullYear()&&x.getMonth()===d.getMonth();
-  if(view.range==='week'){const m=new Date(d);m.setDate(d.getDate()-((d.getDay()+6)%7));const s=new Date(m);s.setDate(m.getDate()+7);return x>=m&&x<s}
-}
+/* 2.3: the totals have their own day (view.sumDay), so browsing past weeks and months never moves the Count page to a past day */
+const sumDay=()=>view.sumDay||view.day;
+const addDays=(k,n)=>{const d=parseDay(k);return dayKey(new Date(d.getFullYear(),d.getMonth(),d.getDate()+n))};
+function period(){const k=sumDay();
+  if(view.range==='day')return {from:k,to:k};
+  if(view.range==='week'){const from=addDays(k,-((parseDay(k).getDay()+6)%7));return {from,to:addDays(from,6)}}
+  if(view.range==='month'){const[y,m]=k.split('-').map(Number);return {from:k.slice(0,7)+'-01',to:dayKey(new Date(y,m,0))}}
+  return {from:'',to:'9999'}}
+function periodLabel(){const {from,to}=period(),a=parseDay(from),b=parseDay(to),f=(d,o)=>d.toLocaleDateString(LOC(),o),yr=b.getFullYear()!==new Date().getFullYear()?{year:'numeric'}:{};
+  if(view.range==='day')return fmtDay(from);
+  if(view.range==='month'){const t=f(a,{month:'long',year:'numeric'});return t.charAt(0).toUpperCase()+t.slice(1)}
+  return (a.getMonth()===b.getMonth()?a.getDate():f(a,{day:'numeric',month:'short'}))+' – '+f(b,{day:'numeric',month:a.getMonth()===b.getMonth()?'long':'short',...yr})}
+function inPeriod(){const {from,to}=period();return e=>e.day>=from&&e.day<=to}
+function shiftPeriod(n){const {from,to}=period(),t=today();
+  const k=n>0?addDays(to,1):addDays(from,-1),[y,m]=k.split('-').map(Number);
+  const d=view.range==='month'?dayKey(new Date(y,m,0)):view.range==='week'?addDays(sumDay(),7*n):k;
+  if(k>t)return;view.sumDay=d>t?t:d;render()}
+function sumNav(){if(view.range==='all')return '';
+  const {from,to}=period(),t=today(),now=t>=from&&t<=to,first=S.entries.reduce((m,e)=>!m||e.day<m?e.day:m,'');
+  const [cur,name,prev,next]={day:['Giornata di oggi','Giornata','Giorno precedente','Giorno successivo'],week:['Questa settimana','Settimana','Settimana precedente','Settimana successiva'],month:['Questo mese','Mese','Mese precedente','Mese successivo']}[view.range];
+  return `<div class="daybar"><button class="navbtn" data-act="sumPrev" aria-label="${prev}" ${!first||from<=first?'disabled':''}>‹</button>
+    <div class="daylabel"><div class="eyebrow">${now?cur:name}</div><div class="date">${periodLabel()}</div></div>
+    <button class="navbtn" data-act="sumNext" aria-label="${next}" ${to>=t?'disabled':''}>›</button></div>
+  ${now?'':`<button class="btn ghost small tonow" data-act="sumToday">Torna a oggi</button>`}`}
 function summarize(list){
   const by={};list.forEach(e=>{const b=by[e.clientId]||(by[e.clientId]={n:0,tot:0});b.n++;b.tot+=e.price});
   const rows=Object.entries(by).map(([id,v])=>({name:(clientById(id)||{name:'Cliente eliminato'}).name,...v})).sort((a,b)=>b.n-a.n);
@@ -781,7 +810,7 @@ let toastT;function toast(m,undo){const t=document.getElementById('toast');t.tex
   t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,undo?4500:1800)}
 function removePack(e){if(!e)return;S.entries=S.entries.filter(x=>x!==e);save();render();toast('Tolto 1 ripiegamento',()=>{if(!S.entries.includes(e))S.entries.push(e);save();render()})}
 
-function dayBar(plain){
+function dayBar(){
   const sum=summarize(entriesOn(view.day));
   const isToday=view.day===today();
   const nav=`<div class="daybar">
@@ -789,7 +818,6 @@ function dayBar(plain){
     <div class="daylabel"><div class="eyebrow">${isToday?'Giornata di oggi':'Giornata'}</div><div class="date">${fmtDay(view.day)}</div></div>
     <button class="navbtn" data-act="next" aria-label="Giorno successivo" ${isToday?'disabled':''}>›</button>
   </div>`;
-  if(plain)return nav;
   return `<div class="dayhead">${nav}<div class="aband" aria-hidden="true"></div>
   <div class="totals t2"><div><div class="k">Ripiegamenti</div><div class="v">${sum.n}</div></div><div><div class="k">Guadagno</div><div class="v eur">${eur(sum.tot)}</div></div></div></div>
   ${!isToday?`<div class="banner">Stai guardando un giorno passato.<button data-act="today">Torna a oggi</button></div>`:''}`;
@@ -1062,7 +1090,7 @@ function fold(key,title,sub,body){
 }
 const noHead=h=>h.replace(/^\s*<h2>[^<]*<\/h2>/,'');
 function renderRiep(){
-  const list=S.entries.filter(inRange);
+  const list=S.entries.filter(inPeriod());
   const sum=summarize(list);
   const R=[['day','Giornata'],['week','Settimana'],['month','Mese'],['all','Tutto']];
   const seg=`<div class="seg fill">${R.map(([k,l])=>`<button data-act="range" data-r="${k}" aria-pressed="${view.range===k}">${l}</button>`).join('')}</div>`;
@@ -1081,7 +1109,7 @@ function renderRiep(){
     detail=`<button class="fold" data-act="toggleDetail" aria-expanded="${open}"><span class="grow"><span class="fold-t">Dettaglio giornata</span><br><span class="muted small">${list.length} ripiegamenti · orari e prezzi singoli</span></span><svg class="chev" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
     ${open?`<p class="muted small hint">Per un caso particolare cambia il prezzo del singolo ripiegamento.</p><div class="card">${items}</div>`:''}`;
   }
-  return `${view.range==='day'?dayBar(true):''}${seg}${table}${detail}`;
+  return `${seg}${sumNav()}${table}${detail}`;
 }
 
 // One accounting line per client: packs, average price per pack, balance.
@@ -1109,7 +1137,7 @@ function cliRows(){
       <label class="f">Prezzo<span class="eurin"><input type="text" inputmode="decimal" class="price-in" id="cp-${esc(c.id)}" data-cprice="${esc(c.id)}" value="${c.price}"><span aria-hidden="true">€</span></span></label></div>
       ${cliLedger(c)}
       <div class="inset"><textarea class="note-in" id="cn-${esc(c.id)}" data-cnote="${esc(c.id)}" rows="2" placeholder="Note fisse: vela, preferenze, accordi…">${esc(c.note||'')}</textarea>
-      <div class="actions mt-1"><button class="btn primary" data-act="editCli" data-id="">Fatto</button><button class="btn" data-act="payFrom" data-id="${esc(c.id)}">+ Pagamento o anticipo</button>${hasHistory(c.id)?`<button class="btn ghost push" data-act="archive" data-id="${esc(c.id)}">Archivia</button>`:`<button class="btn ghost danger push" data-act="askDel" data-id="${esc(c.id)}">Elimina</button>`}</div></div></div>`}).join('');
+      <div class="actions mt-1"><button class="btn primary" data-act="editCli" data-id="">Fatto</button><button class="btn" data-act="payFrom" data-id="${esc(c.id)}">+ Pagamento o anticipo</button>${hasHistory(c.id)?`<button class="btn" data-act="billFrom" data-id="${esc(c.id)}">Manda il conto</button><button class="btn ghost push" data-act="archive" data-id="${esc(c.id)}">Archivia</button>`:`<button class="btn ghost danger push" data-act="askDel" data-id="${esc(c.id)}">Elimina</button>`}</div></div></div>`}).join('');
 }
 function archivedRows(){
   return S.clients.filter(c=>c.archived).sort((a,b)=>a.name.localeCompare(b.name,isEN()?'en':'it')).map(c=>{
@@ -1257,6 +1285,7 @@ function tipsSection(){
   const form=view.tipOpen?`<div class="form bt">
       <div class="two"><label class="f">Cliente<select id="tipClient"><option value="">Scegli…</option>${opts}</select></label>
       <label class="f">Mancia €<input type="text" inputmode="decimal" id="tipAmount"></label></div>
+      ${dateField('tipDay',today())}
       <div class="seg">${cfg().methods.map(x=>`<button data-act="payMethod" data-m="${esc(x)}" aria-pressed="${view.payMethod===x}">${esc(tm(x))}</button>`).join('')}</div>
       <div class="actions"><button class="btn primary" data-act="tipDo">Registra mancia</button><button class="btn ghost" data-act="tipClose">Annulla</button></div></div>`:'';
   return `<h2>Mance</h2>
@@ -1267,37 +1296,86 @@ function tipsSection(){
   </div>`;
 }
 
+function totSub(){const {from,to}=period(),t=today(),now=t>=from&&t<=to;
+  return (now?{day:'Giornata',week:'Settimana',month:'Mese',all:'Tutto'}[view.range]:periodLabel())+' · '+eur(summarize(S.entries.filter(inPeriod())).tot)}
+
+/* 2.3: the account of one client, as a text to send. It starts after the last day the balance was settled (or in advance), or covers everything;
+   what was left before that day is carried over, so the lines always add up to the balance shown in the app. Notes are never included. */
+function billStart(cid){const m={};
+  entriesOf(cid).forEach(e=>m[e.day]=(m[e.day]||0)+e.price);
+  S.payments.forEach(p=>{if(p.clientId===cid)m[p.day]=(m[p.day]||0)-(p.amount-(p.tip||0))});
+  const days=Object.keys(m).sort();let run=0,out={from:'',carry:0};
+  days.slice(0,-1).forEach(d=>{run=Math.round((run+m[d])*100)/100;if(run<=0)out={from:addDays(d,1),carry:run}});
+  return out}
+const shortDay=k=>{const s=parseDay(k).toLocaleDateString(LOC(),{weekday:'short',day:'numeric',month:'short',...(k.slice(0,4)!==today().slice(0,4)?{year:'numeric'}:{})});return s.charAt(0).toUpperCase()+s.slice(1)};
+function billText(cid,all){
+  const c=clientById(cid),E=isEN(),{from,carry}=all?{from:'',carry:0}:billStart(cid);
+  const cap=t=>t.charAt(0).toUpperCase()+t.slice(1),day=shortDay;
+  const month=k=>cap(parseDay(k+'-01').toLocaleDateString(LOC(),{month:'long',year:'numeric'}));
+  /* one line per day; a long account goes by month, so the message stays readable */
+  const group=l=>{const by=len=>{const g={};l.forEach(x=>(g[x.day.slice(0,len)]||(g[x.day.slice(0,len)]=[])).push(x));return Object.keys(g).sort().map(k=>[len===10?day(k):month(k),g[k]])};const d=by(10);return d.length>20?by(7):d};
+  const packs=entriesOf(cid).filter(e=>e.day>=from),pays=S.payments.filter(p=>p.clientId===cid&&p.day>=from&&p.amount-(p.tip||0)!==0);
+  const sum=(l,f)=>l.reduce((a,x)=>a+f(x),0),net=p=>p.amount-(p.tip||0),packN=n=>n+(E?(n===1?' pack':' packs'):(n===1?' ripiegamento':' ripiegamenti'));
+  const name=c.name.replace(/\s*\((esempio|example)\)$/,''),me=cfg().name;
+  const out=[(E?'Account for ':'Conto di ')+name,(E?'Packs':'Ripiegamenti')+(me?(E?' by ':' di ')+me:'')+(E?', up to ':', al ')+parseDay(today()).toLocaleDateString(LOC(),{day:'numeric',month:'long',year:'numeric'})];
+  if(packs.length){out.push('');group(packs).forEach(([k,l])=>{const same=l.every(e=>e.price===l[0].price);
+      out.push(`${k}: ${same?`${l.length} × ${eur(l[0].price)}`:packN(l.length)} = ${eur(sum(l,e=>e.price))}`)});
+    out.push(`${E?'Total':'Totale'}: ${packN(packs.length)}, ${eur(sum(packs,e=>e.price))}`)}
+  if(carry<0||pays.length){out.push('',E?'Payments received':'Pagamenti ricevuti');
+    if(carry<0)out.push(`${E?'Earlier advance':'Anticipo precedente'}: ${eur(-carry)}`);
+    group(pays).forEach(([k,l])=>{const tip=sum(l,p=>p.tip||0),how=[...new Set(l.map(p=>tm(p.method)))].join(', ');
+      out.push(`${k}: ${eur(sum(l,net))}${how?` (${how})`:''}${tip?(E?`, plus ${eur(tip)} tip, thank you!`:`, più ${eur(tip)} di mancia, grazie!`):''}`)})}
+  const due=balance(cid).due;
+  out.push('',due>0?`${E?'To pay':'Da pagare'}: ${eur(due)}`:due<0?`${E?'Advance left':'Anticipo rimasto'}: ${eur(-due)}`:(E?'All settled, thank you!':'Tutto saldato, grazie!'));
+  return out.join('\n')}
+function billBox(cid){
+  const part=!!billStart(cid).from,text=billText(cid,!part||view.billAll);let url='';try{url='https://wa.me/?text='+encodeURIComponent(text)}catch(e){}
+  return `<div class="paybox" id="billBox">
+    ${part?`<div class="seg fill"><button data-act="billAll" data-v="" aria-pressed="${!view.billAll}">Dall'ultimo saldo</button><button data-act="billAll" data-v="1" aria-pressed="${!!view.billAll}">Tutto</button></div>`:''}
+    <div class="bill" data-u>${esc(text)}</div>
+    <div class="actions">${url?`<a class="btn primary" href="${esc(url)}" target="_blank" rel="noopener">Invia su WhatsApp</a>`:''}
+      ${navigator.share?`<button class="btn" data-act="billShare" data-id="${esc(cid)}">Altre app</button>`:`<button class="btn" data-act="billCopy" data-id="${esc(cid)}">Copia</button>`}<button class="btn ghost" data-act="billClose">Chiudi</button></div>
+  </div>`}
+/* 2.3: the day of a payment; not in the future */
+const dateField=(id,day)=>`<label class="f">Data<input type="date" id="${id}" value="${day}" min="2000-01-01" max="${today()}" required></label>`;
+function dateValue(id){const v=(document.getElementById(id)||{}).value;if(isDay(v)&&v>='2000-01-01'&&v<=today())return v;toast('Controlla la data: non può essere futura');return ''}
+/* the time of day is kept, so payments of the same day stay in order */
+const tsOn=(day,ts)=>{const d=parseDay(day),t=new Date(ts);d.setHours(t.getHours(),t.getMinutes(),t.getSeconds(),t.getMilliseconds());return d.getTime()};
+
 function renderPag(){
   const all=S.clients.map(c=>({c,...balance(c.id)})).filter(x=>!x.c.archived||x.due!==0); /* an archived client stays here until the balance is settled */
   const list=all.filter(x=>x.due>0).sort((a,b)=>b.due-a.due);
   const others=all.filter(x=>x.due<=0).sort((a,b)=>a.c.name.localeCompare(b.c.name,isEN()?'en':'it'));
-  if(others.some(x=>x.c.id===view.payFor))view.folds.others=true;
+  if(others.some(x=>x.c.id===view.payFor||x.c.id===view.billFor))view.folds.others=true;
   const totDue=list.reduce((s,x)=>s+Math.max(0,x.due),0);
   const debtors=list.filter(x=>x.due>0).length;
   const payRow=({c,owed,paid,due})=>{
     const pill=due>0?`<span class="pill due">Deve ${eur(due)}</span>`:due<0?`<span class="pill cred">Anticipo ${eur(-due)}</span>`:`<span class="pill ok">In pari</span>`;
-    const open=view.payFor===c.id;
-    return `<div><div class="row payrow"><span class="pn" data-u>${esc(c.name)}</span>${pill}<span class="muted small pd"><span>Lavoro ${eur(owed)}</span><span>Pagato ${eur(paid)}</span></span>${open?'':`<button class="btn small" data-act="payOpen" data-id="${esc(c.id)}">+ Pagamento</button>`}</div>
+    const open=view.payFor===c.id,bill=view.billFor===c.id&&hasHistory(c.id);
+    return `<div><div class="row payrow"><span class="pn" data-u>${esc(c.name)}</span>${pill}<span class="muted small pd"><span>Lavoro ${eur(owed)}</span><span>Pagato ${eur(paid)}</span></span>${open||bill?'':`<span class="pbtns">${hasHistory(c.id)?`<button class="btn small ghost" data-act="billOpen" data-id="${esc(c.id)}" aria-label="Conto di ${esc(c.name)}">Conto</button>`:''}<button class="btn small" data-act="payOpen" data-id="${esc(c.id)}">+ Pagamento</button></span>`}</div>
+    ${bill?billBox(c.id):''}
     ${open?`<div class="paybox">
       <div class="two"><label class="f">Importo ricevuto €<input type="text" inputmode="decimal" id="payAmount" data-due="${due>0?due:'adv'}" value="${due>0?due:''}"></label>
       <label class="f">di cui mancia €<input type="text" inputmode="decimal" id="payTip" value="0"></label></div>
       <span class="muted small" id="payHint">${due>0?`Se ricevi più di ${eur(due)}, la differenza va nelle mance. Se era un anticipo, metti 0.`:'Non deve niente: l\'importo resta come anticipo e si scala dai prossimi ripiegamenti.'}</span>
+      ${dateField('payDay',today())}
       <div class="seg">${cfg().methods.map(m=>`<button data-act="payMethod" data-m="${esc(m)}" aria-pressed="${view.payMethod===m}">${esc(tm(m))}</button>`).join('')}</div>
       <div class="actions"><button class="btn primary" data-act="payDo" data-id="${esc(c.id)}">${due>0?'Registra pagamento':'Registra anticipo'}</button><button class="btn ghost" data-act="payClose">Annulla</button></div>
     </div>`:''}</div>`};
   const sep='<div class="bt"></div>';
   const rows=list.map(payRow).join(sep);
   const otherRows=others.map(payRow).join(sep);
-  const hist=[...S.payments].sort((a,b)=>b.ts-a.ts).slice(0,30).map(p=>{const c=clientById(p.clientId);
-    return `<div class="row"><span class="grow"><span${c?' data-u':''}>${esc(c?c.name:'Cliente eliminato')}</span><br><span class="muted small">${fmtDay(p.day)} · ${esc(tm(p.method))}${p.tip?` · <span class="tipc">${p.tip===p.amount?'mancia':'di cui mancia '+eur(p.tip)}</span>`:''}</span></span><span class="num">${eur(p.amount)}</span>
-    <button class="minus inline" data-act="delPay" data-id="${esc(p.id)}" aria-label="Elimina pagamento">×</button></div>`}).join('');
+  const hist=[...S.payments].sort((a,b)=>a.day===b.day?b.ts-a.ts:a.day<b.day?1:-1).slice(0,30).map(p=>{const c=clientById(p.clientId),ed=view.payEdit===p.id;
+    return `<div class="row"><span class="grow"><span${c?' data-u':''}>${esc(c?c.name:'Cliente eliminato')}</span><br><span class="muted small">${ed?'':`${shortDay(p.day)} · `}${esc(tm(p.method))}${p.tip?` · <span class="tipc">${p.tip===p.amount?'mancia':'di cui mancia '+eur(p.tip)}</span>`:''}</span></span><span class="num">${eur(p.amount)}</span>
+    ${ed?'':`<span class="hbtns"><button class="minus inline" data-act="payEdit" data-id="${esc(p.id)}" aria-label="Cambia la data del pagamento"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/></svg></button><button class="minus inline" data-act="delPay" data-id="${esc(p.id)}" aria-label="Elimina pagamento">×</button></span>`}</div>
+    ${ed?`<div class="paybox">${dateField('payEditDay',p.day)}<div class="actions"><button class="btn primary" data-act="payEditDo" data-id="${esc(p.id)}">Salva data</button><button class="btn ghost" data-act="payEditNo">Annulla</button></div></div>`:''}`}).join('');
   return `<div class="totals"><div><div class="k">Da incassare</div><div class="v due">${eur(totDue)}</div></div><div><div class="k">In debito</div><div class="v">${debtors}</div></div></div>
   <h2>Clienti in debito</h2>
   <p class="muted small hint">Il saldo considera tutti i ripiegamenti segnati meno i pagamenti ricevuti.</p>
   ${list.length?`<div class="card">${rows}</div>`:`<div class="empty">Nessuno ti deve soldi. Tutti i clienti sono in pari.</div>`}
   ${others.length?fold('others','Clienti in pari o in anticipo',`${others.length} ${others.length===1?'cliente':'clienti'} · qui registri un anticipo`,`<div class="card">${otherRows}</div>`):''}
   <h2>Riepilogo</h2>
-  ${fold('tot','Totali per cliente',{day:'Giornata',week:'Settimana',month:'Mese',all:'Tutto'}[view.range]+' · '+eur(summarize(S.entries.filter(inRange)).tot),renderRiep())}
+  ${fold('tot','Totali per cliente',totSub(),renderRiep())}
   ${fold('rank','Classifica clienti','',noHead(rankSection()))}
   ${fold('chart','Guadagni per mese','',noHead(monthChart()))}
   ${fold('tips','Mance','',noHead(tipsSection()))}
@@ -1347,14 +1425,14 @@ function copy(text,msg){
   function fallback(){const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){toast('Copia non riuscita')}t.remove()}
 }
 function summaryText(){
-  const list=S.entries.filter(inRange),s=summarize(list);
-  const E=isEN(),label={day:fmtDay(view.day),week:(E?'Week of ':'Settimana del ')+fmtDay(view.day),month:parseDay(view.day).toLocaleDateString(LOC(),{month:'long',year:'numeric'}),all:E?'All time':'Totale complessivo'}[view.range];
+  const list=S.entries.filter(inPeriod()),s=summarize(list);
+  const E=isEN(),label=view.range==='all'?(E?'All time':'Totale complessivo'):(view.range==='week'?(E?'Week ':'Settimana '):'')+periodLabel();
   return `${E?'Packs':'Ripiegamenti'}${cfg().name?(E?' by ':' di ')+cfg().name:''} – ${label}\n`+s.rows.map(r=>`${r.name}: ${r.n} × = ${eur(r.tot)}`).join('\n')+`\n${E?'TOTAL':'TOTALE'}: ${s.n} ${E?'packs':'ripiegamenti'} = ${eur(s.tot)}`;
 }
 
 document.addEventListener('click',ev=>{
   if(ev.target.closest('#setBtn')){view.tab='set';view.adding=false;view.confirm=null;view.confirmWipe=false;view.confirmPrice=false;render();window.scrollTo(0,0);return}
-  const tab=ev.target.closest('.tabs button');if(tab){const tt=document.getElementById('toast');if(tt)tt.hidden=true;view.pickOpen=false;view.cliQ='';view.tab=tab.dataset.tab;view.adding=false;view.confirm=null;view.editCli=null;render();window.scrollTo(0,0);return}
+  const tab=ev.target.closest('.tabs button');if(tab){const tt=document.getElementById('toast');if(tt)tt.hidden=true;view.pickOpen=false;view.cliQ='';view.sumDay=view.billFor=view.payEdit=null;view.tab=tab.dataset.tab;view.adding=false;view.confirm=null;view.editCli=null;render();window.scrollTo(0,0);return}
   const b=ev.target.closest('[data-act]');if(!b)return;
   const a=b.dataset.act,id=b.dataset.id;
   switch(a){
@@ -1379,6 +1457,21 @@ document.addEventListener('click',ev=>{
     case 'addOpen':view.adding=true;render();break;
     case 'addClose':view.adding=false;render();break;
     case 'range':view.range=b.dataset.r;render();break;
+    case 'sumPrev':shiftPeriod(-1);break;
+    case 'sumNext':shiftPeriod(1);break;
+    case 'sumToday':view.sumDay=today();render();break;
+    case 'billFrom':view.tab='pag';view.editCli=null;/* falls through */
+    case 'billOpen':{view.billFor=id;view.billAll=false;view.payFor=null;render();const el=document.getElementById('billBox');el&&el.scrollIntoView({block:'center'});break}
+    case 'billClose':view.billFor=null;render();break;
+    case 'billAll':view.billAll=!!b.dataset.v;render();break;
+    case 'billCopy':copy(document.querySelector('#billBox .bill').textContent,'Conto copiato');break;
+    case 'billShare':{const text=document.querySelector('#billBox .bill').textContent;navigator.share({text}).catch(e=>{if(e&&e.name!=='AbortError')copy(text,'Conto copiato')});break}
+    case 'payEdit':view.payEdit=id;render();break;
+    case 'payEditNo':view.payEdit=null;render();break;
+    case 'payEditDo':{const p=S.payments.find(x=>x.id===id),day=dateValue('payEditDay');if(!p||!day)break;const old={day:p.day,ts:p.ts};view.payEdit=null;
+      if(day===old.day){render();break}
+      p.day=day;p.ts=tsOn(day,p.ts);save();render();
+      toast('Data del pagamento cambiata',()=>{const q=S.payments.find(x=>x.id===id);if(q)Object.assign(q,old);save();render()});break}
     case 'copySum':copy(summaryText(),'Riepilogo copiato');break;
     case 'delEntry':removePack(S.entries.find(e=>e.id===id));break;
     case 'logDel':removePack(S.entries.find(e=>e.id===id));break;
@@ -1397,7 +1490,7 @@ document.addEventListener('click',ev=>{
       view.confirm=null;save();render();
       toast(c.name+' eliminato',()=>{S.clients=keep.clients;S.entries=keep.entries;S.payments=keep.payments;keep.maps.forEach(([k,v])=>{if(v)S[k]=JSON.parse(v)});save();render()});break}
     case 'calPrev':case 'calNext':{const[y,m]=view.calMonth.split('-').map(Number);const d=new Date(y,m-1+(a==='calNext'?1:-1),1);view.calMonth=d.getFullYear()+'-'+pad(d.getMonth()+1);render();break}
-    case 'monthPick':{const[y,m]=b.dataset.k.split('-').map(Number);const last=dayKey(new Date(y,m,0));view.day=last>today()?today():last;view.range='month';view.folds.tot=true;render();const fe=document.getElementById('fold-tot');fe&&fe.scrollIntoView({behavior:'smooth',block:'start'});break}
+    case 'monthPick':{const[y,m]=b.dataset.k.split('-').map(Number);const last=dayKey(new Date(y,m,0));view.sumDay=last>today()?today():last;view.range='month';view.folds.tot=true;render();const fe=document.getElementById('fold-tot');fe&&fe.scrollIntoView({behavior:'smooth',block:'start'});break}
     case 'setLang':S.set.lang=b.dataset.v;document.documentElement.lang=S.set.lang;save();render();toast(S.set.lang==='en'?'Language: English':'Lingua: italiano');break;
     case 'setTheme':S.theme=b.dataset.v;save();applySkin();render();break;
     case 'importPick':{const f=document.getElementById('importFile');f&&f.click();break}
@@ -1429,13 +1522,14 @@ document.addEventListener('click',ev=>{
       if(S.sample)S={clients:[],entries:[],planned:S.planned,payments:[],dayClients:{},dayDone:{},set:S.set,theme:S.theme,atmos:S.atmos,look2:1};
       const c={id:uid(),name,price:cfg().price};S.clients.push(c);(S.dayClients[view.day]||(S.dayClients[view.day]=[])).push(c.id);markLate(view.day,c.id);save();render();toast(name+' aggiunto');break}
     case 'payFrom':view.tab='pag';view.editCli=null;b.dataset.act='payOpen';/* falls through */
-    case 'payOpen':view.payFor=id;view.payMethod=cfg().methods.includes(view.payMethod)?view.payMethod:(cfg().methods.includes(cfg().defMethod)?cfg().defMethod:cfg().methods[0]);render();const pa=document.getElementById('payAmount');if(pa)pa.scrollIntoView({block:'center'});break;
+    case 'payOpen':view.payFor=id;view.billFor=null;view.payMethod=cfg().methods.includes(view.payMethod)?view.payMethod:(cfg().methods.includes(cfg().defMethod)?cfg().defMethod:cfg().methods[0]);render();const pa=document.getElementById('payAmount');if(pa)pa.scrollIntoView({block:'center'});break;
     case 'payClose':view.payFor=null;render();break;
     case 'payMethod':view.payMethod=b.dataset.m;document.querySelectorAll('[data-act="payMethod"]').forEach(x=>x.setAttribute('aria-pressed',x===b));break;
     case 'payDo':{const v=num(document.getElementById('payAmount').value);if(isNaN(v)||v<=0){toast('Inserisci un importo');break}
+      const day=dateValue('payDay');if(!day)break;
       const adv=balance(id).due<=0;
       let tip=num(document.getElementById('payTip').value);tip=isNaN(tip)||tip<0?0:Math.min(tip,v);
-      S.payments.push({id:uid(),clientId:id,day:today(),ts:Date.now(),amount:v,tip,method:view.payMethod||cfg().defMethod});dirty();
+      S.payments.push({id:uid(),clientId:id,day,ts:tsOn(day,Date.now()),amount:v,tip,method:view.payMethod||cfg().defMethod});dirty();
       let moved=false;if(!adv&&balance(id).due<=0&& /* 2.2.3: an advance is not a settlement, the client stays open */dayIds(today()).includes(id)){const l=S.dayDone[today()]||(S.dayDone[today()]=[]);if(!l.includes(id)){l.push(id);moved=true}}
       save();view.payFor=null;render();
       if(moved){const d=today();toast('Saldato: spostato tra i finiti di oggi',()=>{S.dayDone[d]=(S.dayDone[d]||[]).filter(x=>x!==id);save();render()});break}
@@ -1444,7 +1538,8 @@ document.addEventListener('click',ev=>{
     case 'tipClose':view.tipOpen=false;render();break;
     case 'tipDo':{const cid=document.getElementById('tipClient').value,v=num(document.getElementById('tipAmount').value);
       if(!cid){toast('Scegli il cliente');break}if(isNaN(v)||v<=0){toast('Inserisci un importo');break}
-      S.payments.push({id:uid(),clientId:cid,day:today(),ts:Date.now(),amount:v,tip:v,method:view.payMethod||cfg().defMethod});view.tipOpen=false;save();render();toast('Mancia registrata: '+eur(v));break}
+      const day=dateValue('tipDay');if(!day)break;
+      S.payments.push({id:uid(),clientId:cid,day,ts:tsOn(day,Date.now()),amount:v,tip:v,method:view.payMethod||cfg().defMethod});view.tipOpen=false;save();render();toast('Mancia registrata: '+eur(v));break}
     case 'delPay':{const p=S.payments.find(x=>x.id===id);if(!p)break;S.payments=S.payments.filter(x=>x!==p);save();render();
       toast('Pagamento eliminato',()=>{if(!S.payments.includes(p))S.payments.push(p);save();render()});break}
     case 'calPick':view.calSel=b.dataset.k;render();break;
@@ -1493,12 +1588,12 @@ document.addEventListener('change',ev=>{
 document.addEventListener('click',endPress); /* after the main click handler */
 let lastToday=today();
 function checkDay(){const t=today();if(t===lastToday)return;
-  if(view.day===lastToday)view.day=t;if(view.calSel===lastToday)view.calSel=t;if(view.calMonth===lastToday.slice(0,7))view.calMonth=t.slice(0,7);
+  if(view.day===lastToday)view.day=t;if(view.sumDay===lastToday)view.sumDay=t;if(view.calSel===lastToday)view.calSel=t;if(view.calMonth===lastToday.slice(0,7))view.calMonth=t.slice(0,7);
   lastToday=t;closePast();checkWeekend();render()}
 /* 2.2.2: the app open twice (installed + browser tab): take the data the other window saved instead of overwriting it */
 function reloadFromStorage(){let r;try{r=localStorage.getItem(KEY)}catch(e){return}
   if(!r||r===lastSaved)return;try{S=repair(JSON.parse(r));lastSaved=r}catch(e){return}
-  if(!THEMES[S.atmos])S.atmos='tramonto';view.payFor=null;view.pendingImport=null;dirty();applySkin();render()}
+  if(!THEMES[S.atmos])S.atmos='tramonto';view.payFor=view.billFor=view.payEdit=null;view.pendingImport=null;dirty();applySkin();render()}
 window.addEventListener('storage',e=>{if(e.key===KEY)reloadFromStorage()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){reloadFromStorage();checkDay()}});
 window.addEventListener('focus',checkDay);setInterval(checkDay,60000);
