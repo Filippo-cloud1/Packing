@@ -3,7 +3,7 @@
 <h1 align="center">Packing</h1>
 
 <p align="center"><b>A simple counter app for parachute riggers and packers.</b><br>
-Version 2.2.3 · works offline · Italian &amp; English</p>
+Version 2.3 · works offline · Italian &amp; English</p>
 
 Packing helps you keep track of how many parachutes you pack, for whom, and how much each client owes you — right from your phone, even without an internet connection.
 
@@ -24,9 +24,10 @@ Packing helps you keep track of how many parachutes you pack, for whom, and how 
 - **Day log** – Every pack of the day with its time, client and price, newest first; delete a single pack with ×.
 - **Who owes you, while you count** – An «Owes €…» badge on each client's tile, and on the Clients page a line with packs, average price and balance.
 - **Earnings at a glance** – See today's packs and earnings, with a default price per pack (e.g. €6) and custom prices per client or per single pack.
-- **Money page** – What you're owed, payments and tips, plus collapsible summaries: totals per client by day, week, month or all time, plus a monthly earnings chart.
+- **Money page** – What you're owed, payments and tips, plus collapsible summaries: totals per client by day, week, month or all time, with arrows to browse past periods, plus a monthly earnings chart.
 - **Client ranking** – A podium of your top clients by earnings; tap a client to see packs, working days, average per day, amount owed and trend vs the previous period.
-- **Payments & clients owing** – Record payments with method (cash, bank transfer, PayPal, etc.) and instantly see who still owes you money.
+- **Payments & clients owing** – Record payments with method (cash, bank transfer, PayPal, etc.) and date, correct the date later, and instantly see who still owes you money.
+- **Client account** – Send one client their own account on WhatsApp or any other app: packs day by day, payments received and what is left to pay, with no other names or private notes.
 - **Tips** – Extra money is tracked separately as tips, with monthly, yearly and total counters.
 - **Calendar** – Mark your working days, add notes, and send them to Google Calendar or any phone calendar (.ics).
 - **Finished clients** – Move clients who are done jumping to the bottom of the day with one tap (automatic when they pay in full).
@@ -61,7 +62,8 @@ When a new version is published here, the app updates itself the next time you o
 
 | Version | Date | What changed |
 |---|---|---|
-| **2.2.3** | 21 Dec 2026 | Clients with history are archived instead of deleted, so past earnings never change; an advance no longer marks the client as finished; no more lost taps after editing a price; reopened days keep the weekend star; lower cards on the Count page |
+| **2.3** | 22 Dec 2026 | One client’s account to send on WhatsApp; arrows in Totals for past weeks and months; payment date can be chosen and corrected |
+| 2.2.3 | 21 Dec 2026 | Clients with history are archived instead of deleted, so past earnings never change; an advance no longer marks the client as finished; no more lost taps after editing a price; reopened days keep the weekend star; lower cards on the Count page |
 | 2.2.2 | 3 Dec 2026 | App open in two windows no longer loses packs; weekend streaks survive a restore; «Undo» on the «Settled» message; «1.000» means one thousand; faster with years of data; better screen-reader and keyboard support |
 | 2.2.1 | 30 Nov 2026 | Safer restore (undo within 7 days), no more blank screen on startup, damaged backups repaired; lighter Count header, client shortcuts, clearer Money and Clients pages |
 | 2.2 «Festa del weekend» | 29 Nov 2026 | Bigger celebration when every client is closed Friday to Sunday, weekend streaks, star on full weekends in the Calendar; smooth light launch |
