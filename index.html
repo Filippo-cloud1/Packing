@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#F1F6FA">
+<meta name="theme-color" content="#FBF5ED">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -760,7 +760,7 @@ const THEMES=window.THEMES;
 if(!THEMES[S.atmos])S.atmos=({azzurro:'cielo',verde:'pino',rosa:'rosa'})[S.set.accent]||'tramonto';
 S.look2=1;delete S.set.accent;
 const cfg=()=>S.set;
-const APP_VERSION='2.3';
+const APP_VERSION='2.3.1';
 let view={folds:{tot:true},tab:'conta',day:today(),range:'day',editing:null,adding:false,confirm:null,importOpen:false,calMonth:today().slice(0,7),calSel:today()};
 
 const clientById=id=>S.clients.find(c=>c.id===id);

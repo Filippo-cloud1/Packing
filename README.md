@@ -3,7 +3,7 @@
 <h1 align="center">Packing</h1>
 
 <p align="center"><b>A simple counter app for parachute riggers and packers.</b><br>
-Version 2.3 · works offline · Italian &amp; English</p>
+Version 2.3.1 · works offline · Italian &amp; English</p>
 
 Packing helps you keep track of how many parachutes you pack, for whom, and how much each client owes you — right from your phone, even without an internet connection.
 
@@ -62,7 +62,8 @@ When a new version is published here, the app updates itself the next time you o
 
 | Version | Date | What changed |
 |---|---|---|
-| **2.3** | 22 Dec 2026 | One client’s account to send on WhatsApp; arrows in Totals for past weeks and months; payment date can be chosen and corrected |
+| **2.3.1** | 22 Dec 2026 | Launch screen and phone navigation bar in the app's cream instead of light blue |
+| 2.3 | 22 Dec 2026 | One client’s account to send on WhatsApp; arrows in Totals for past weeks and months; payment date can be chosen and corrected |
 | 2.2.3 | 21 Dec 2026 | Clients with history are archived instead of deleted, so past earnings never change; an advance no longer marks the client as finished; no more lost taps after editing a price; reopened days keep the weekend star; lower cards on the Count page |
 | 2.2.2 | 3 Dec 2026 | App open in two windows no longer loses packs; weekend streaks survive a restore; «Undo» on the «Settled» message; «1.000» means one thousand; faster with years of data; better screen-reader and keyboard support |
 | 2.2.1 | 30 Nov 2026 | Safer restore (undo within 7 days), no more blank screen on startup, damaged backups repaired; lighter Count header, client shortcuts, clearer Money and Clients pages |
